@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Minha agenda</title>
 <meta name="claude:search" content="Aplicativo pessoal de agenda e rotina para celular. A pessoa adiciona compromissos e atividades que se repetem, vê o dia em uma linha do tempo com o que está acontecendo agora, marca como feito e arrasta para mudar a ordem. Visual colorido, com cor de destaque personalizável, modo claro e escuro. Parecido com um planner diário ou app de hábitos.">
 <meta name="theme-color" content="#ff5a3c">
@@ -21,7 +21,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f12;--card:#191a1f;--ink:#f1f1f3;--mute:#9b9ea7;--line:#2a2c33;--soft:#23252b;--shadow:0 1px 2px rgba(0,0,0,.4)}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0e0f12;--card:#191a1f;--ink:#f1f1f3;--mute:#9b9ea7;--line:#2a2c33;--soft:#23252b;--shadow:0 1px 2px rgba(0,0,0,.4)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+html,body{touch-action:manipulation;overscroll-behavior-x:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -63,7 +63,7 @@ button{cursor:pointer;border:0;background:none}
 </header>
 
 <style>
-main{padding-bottom:calc(env(safe-area-inset-bottom) + 120px)}
+main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .view{display:none}.view.on{display:block}
 .week{display:flex;align-items:center;gap:6px;margin:18px 0 6px}
 .week .nav{width:36px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute);flex:none}
@@ -160,9 +160,12 @@ main{padding-bottom:calc(env(safe-area-inset-bottom) + 120px)}
 .box p{color:var(--mute);font-size:14px;margin:0 0 12px}
 .field{display:grid;gap:6px;margin-bottom:14px}
 .field>label,.flabel{font-size:13px;font-weight:600;color:var(--mute)}
-.inp{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;outline:none}
+.inp{display:block;max-width:100%;-webkit-appearance:none;appearance:none;width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;outline:none}
 textarea.inp{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
 .inp:focus{border-color:var(--acc)}
+input[type=date].inp,input[type=time].inp{min-width:0;text-align:left;line-height:46px}
+.inp::-webkit-date-and-time-value{text-align:left;margin:0}
+.inp::-webkit-datetime-edit{padding:0}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 3px var(--card)}
 .sw button.on{border-color:var(--ink)}
@@ -173,7 +176,11 @@ textarea.inp{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
 .btn.pri{background:var(--acc);color:#fff}
 .btn.dng{color:#e5484d}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btns .btn{flex:1 1 140px}
+.btns .btn{flex:1 1 140px;white-space:nowrap}
+.fold summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:28px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary h3{margin:0}.fold summary svg{color:var(--mute);transition:transform .2s}
+.fold[open] summary svg{transform:rotate(180deg)}
 </style>
 <section class="view" id="v-ajustes">
  <div class="pg"><div><h2>Ajustes</h2><p>Deixe o app com a sua cara.</p></div></div>
@@ -183,17 +190,18 @@ textarea.inp{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
   <div class="field"><span class="flabel">Cor do app</span><div class="sw" id="sAcc"></div></div>
   <div class="field" style="margin:0"><span class="flabel">Tema</span><div class="seg" id="sTheme"><button data-v="auto">Automático</button><button data-v="light">Claro</button><button data-v="dark">Escuro</button></div></div>
  </div>
- <div class="box">
-  <h3>Cópia de segurança</h3>
-  <p>Seus dados ficam só neste aparelho e neste navegador. Faça uma cópia de vez em quando, ou para passar para outro aparelho.</p>
-  <div class="btns"><button class="btn pri" id="bExport">Copiar meus dados</button><button class="btn" id="bDown">Baixar arquivo</button></div>
+ <details class="box fold">
+  <summary><h3>Cópia de segurança</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <p style="margin-top:12px">Seus dados ficam só neste aparelho e neste navegador. Faça uma cópia de vez em quando, ou para passar para outro aparelho.</p>
+  <div class="btns"><button class="btn pri" id="bExport">Copiar dados</button><button class="btn" id="bDown">Baixar arquivo</button></div>
   <div class="field" style="margin:14px 0 0"><label for="impTxt">Restaurar: cole aqui o texto copiado ou escolha o arquivo</label><textarea class="inp" id="impTxt" rows="3"></textarea></div>
   <div class="btns" style="margin-top:8px"><label class="btn" for="impFile">Escolher arquivo</label><input type="file" id="impFile" accept=".json,application/json" hidden><button class="btn" id="bImport">Restaurar</button></div>
- </div>
- <div class="box">
-  <h3>Zona de limpeza</h3>
+ </details>
+ <details class="box fold">
+  <summary><h3>Limpeza</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div style="height:12px"></div>
   <div class="btns"><button class="btn" id="bClearDone">Limpar compromissos passados</button><button class="btn dng" id="bReset">Apagar tudo</button></div>
- </div>
+ </details>
 </section>
 </main>
 
@@ -217,8 +225,10 @@ textarea.inp{height:auto;min-height:80px;padding:12px 14px;resize:vertical}
 <style>
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:620px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);overscroll-behavior:contain}
+.sheet{overflow-x:hidden;scrollbar-width:none;width:100%;position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:620px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);overscroll-behavior:contain}
 .sheet.on{transform:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet .field,.sheet .two>*{min-width:0}
 .grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
 .sheet h3{font-size:21px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
 .sheet .x{width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
@@ -305,7 +315,7 @@ const CATS=[
 ];
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[6];
 const svg=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-const ACCS=[['#ff5a3c','#ffe3dc'],['#2f6bff','#dfe8ff'],['#12a389','#d6f5ec'],['#7b4dff','#e9e1ff'],['#e8407a','#ffe0ea'],['#f08c00','#ffecd1'],['#15161a','#e6e6e8']];
+const ACCS=[['#ff5a3c','#ffe3dc'],['#2f6bff','#dfe8ff'],['#12a389','#d6f5ec'],['#7b4dff','#e9e1ff'],['#e8407a','#ffe0ea'],['#f08c00','#ffecd1'],['#0ea5e9','#d9f2fd']];
 
 function seed(){
  const t=today(),it=(o)=>({id:uid(),kind:'routine',date:'',days:[],start:'',end:'',cat:'pessoal',notes:'',active:true,sample:true,created:Date.now(),...o});
