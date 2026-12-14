@@ -1,0 +1,11 @@
+# Minha agenda
+
+App pessoal de agenda e rotina, feito para o celular.
+
+## Como publicar no GitHub Pages
+1. Crie um repositório (ex.: `agenda`) e envie todos os arquivos desta pasta.
+2. No repositório: **Settings → Pages → Branch: main / (root) → Save**.
+3. Abra `https://SEU-USUARIO.github.io/agenda/` no celular.
+4. iPhone (Safari): Compartilhar → **Adicionar à Tela de Início**. Android (Chrome): menu ⋮ → **Instalar app**.
+
+Os dados ficam salvos no próprio celular. Use **Ajustes → Copiar meus dados** para fazer backup.
