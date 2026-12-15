@@ -224,6 +224,7 @@ input[type=date].inp,input[type=time].inp{min-width:0;text-align:left;line-heigh
 .fold summary h3{margin:0}.fold summary svg{color:var(--mute);transition:transform .2s}
 .fold[open] summary svg{transform:rotate(180deg)}
 </style>
+<section class="view" id="v-notas"><div id="ntWrap"></div></section>
 <section class="view" id="v-busca">
  <div class="pg"><div><h2>Buscar</h2><p>Ache qualquer compromisso, hábito ou contato.</p></div></div>
  <div class="quick" style="margin-top:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="color:var(--mute);flex:none"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6"/></svg><input id="bq" type="search" placeholder="Ex.: dentista, Pedro, Swoop" aria-label="Buscar" autocomplete="off" enterkeyhint="search"></div>
@@ -240,7 +241,7 @@ input[type=date].inp,input[type=time].inp{min-width:0;text-align:left;line-heigh
  </div>
  <details class="box fold">
   <summary><h3>Cópia manual (arquivo)</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
-  <p style="margin-top:12px">Seus dados ficam só neste aparelho e neste navegador. Faça uma cópia de vez em quando, ou para passar para outro aparelho.</p>
+  <p style="margin-top:12px">Reserva extra: guarda agenda, rotina e o texto das notas num arquivo. Os arquivos enviados (PDF, fotos…) não vão nele: eles ficam no backup na nuvem.</p>
   <div class="btns"><button class="btn pri" id="bExport">Copiar dados</button><button class="btn" id="bDown">Baixar arquivo</button></div>
   <div class="field" style="margin:14px 0 0"><label for="impTxt">Restaurar: cole aqui o texto copiado ou escolha o arquivo</label><textarea class="inp" id="impTxt" rows="3"></textarea></div>
   <div class="btns" style="margin-top:8px"><label class="btn" for="impFile">Escolher arquivo</label><input type="file" id="impFile" accept=".json,application/json" hidden><button class="btn" id="bImport">Restaurar</button></div>
@@ -347,7 +348,7 @@ body.hj main.wrap{padding-right:44px}
  <a href="#proximos" data-t="proximos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="16.5" cy="13" r="1.2"/><circle cx="7.5" cy="17" r="1.2"/><circle cx="12" cy="17" r="1.2"/></g></svg>Calendário</a>
  <button class="fab" id="fab" aria-label="Novo item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
  <a href="#caixinhas" data-t="caixinhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>Caixinhas</a>
- <a href="#busca" data-t="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.6-4.6"/></svg>Buscar</a>
+ <a href="#notas" data-t="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10l3 3v15H6z"/><path d="M4 7h3M4 12h3M4 17h3M10 9h6M10 13h6M10 17h4"/></svg>Notas</a>
  </nav></div>
 
 <style>
@@ -412,6 +413,7 @@ body.hj main.wrap{padding-right:44px}
   <div class="field" style="margin-bottom:8px"><label for="fLast">Último contato</label><input class="inp" type="date" id="fLast"></div>
   <a class="btn" id="fWa" target="_blank" rel="noopener" hidden style="width:100%;margin-top:6px">Abrir conversa no WhatsApp</a>
  </details>
+ <div class="field"><span class="flabel">Notas e pastas anexadas</span><div class="atts" id="fAtt" style="margin:0"></div></div>
  <div class="field"><label for="fNotes">Anotação (opcional)</label><textarea class="inp" id="fNotes" rows="2" maxlength="400" placeholder="Sala, link, o que levar…"></textarea></div>
  <div class="note" id="fNote" hidden>Este item se repete: a mudança vale para todas as vezes em que ele aparece.</div>
  <div class="btns"><button type="button" class="btn dng" id="fDel" hidden>Excluir</button><button class="btn pri" id="fSave">Salvar</button></div>
@@ -441,6 +443,69 @@ body.hj main.wrap{padding-right:44px}
 </style>
 <div class="scrim" id="vwScrim"></div>
 <div class="sheet vw" id="vw" role="dialog" aria-modal="true" aria-label="Detalhes do item"><div class="grab"></div><div id="vwBody"></div></div>
+<style>
+/* bloco de notas */
+.crumb{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:18px 0 4px;color:var(--mute)}
+.crumb button{font-size:13px;font-weight:600;color:var(--mute);padding:6px 6px;border-radius:8px}
+.crumb button:last-child{color:var(--ink)}
+.nth{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:2px 0 12px}
+.nth h2{font-size:28px;font-weight:800;overflow-wrap:anywhere}
+.nth p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.ib2{width:44px;height:44px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
+.nacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+.nacts .btn{background:var(--card);box-shadow:var(--shadow);font-size:14px;padding:0 8px;gap:6px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fcard{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px;text-align:left;display:grid;gap:2px;position:relative;min-height:112px;align-content:start}
+.fcard i{color:var(--acc);margin-bottom:6px}
+.fcard b{font:700 16px/1.2 Sora,sans-serif;overflow-wrap:anywhere}
+.fcard small{font-size:12px;color:var(--mute)}
+.fcard em{position:absolute;top:12px;right:12px;color:var(--mute)}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nrow{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 14px 10px 10px;min-height:60px}
+.nrow i{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--mute)}
+.nrow i svg{width:20px;height:20px}
+.nrow b{display:block;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrow small{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrow em{font-style:normal;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:4px}
+.nrow em.up{color:#12a389}.nrow em.pd{color:#f08c00}
+.nrow.sel{outline:2px solid var(--acc);outline-offset:-2px}.nrow.sel em{color:var(--acc)}
+.pkr{display:flex;gap:8px;align-items:center}.pkr .nrow{flex:1}
+.lnk,.atts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lnk>span{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:4px;margin-right:2px}
+.achip{height:34px;padding:0 12px;border-radius:99px;background:var(--acc2);color:#3a1d14;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.achip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .tm em.clipem{display:inline-flex;align-items:center;gap:3px;background:var(--acc2);color:#3a1d14}
+.achip.add{background:var(--soft);color:var(--ink)}
+.achip .rm{margin-left:2px;opacity:.6;font-size:16px;line-height:1}
+.rr .rat{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px 60px;margin-top:-6px}
+.rr .rat .achip{height:30px;font-size:12px}
+body.noscroll{overflow:hidden}
+.ned{position:fixed;inset:0;z-index:46;background:var(--bg);transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain}
+.ned.on{transform:none}
+.ned .in{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 40px)}
+.ned .bar3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ned .bar3 button{width:44px;height:44px;border-radius:14px;background:var(--card);box-shadow:var(--shadow);display:grid;place-items:center;flex:none}
+.ned .bar3 small{flex:1;font-size:13px;color:var(--mute);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ned .ttl{width:100%;border:0;background:none;outline:none;font:800 26px/1.2 Sora,sans-serif;padding:8px 0}
+.ned .bdy{width:100%;border:0;background:none;outline:none;resize:none;font:17px/1.6 Inter,sans-serif;padding:4px 0;min-height:240px;overflow:hidden}
+.ned .meta{font-size:12px;color:var(--mute);margin:6px 0 12px}
+.fvp{margin:6px 0 4px;color:var(--mute);font-size:14px}
+.fvp img{display:block;max-width:100%;max-height:50vh;margin:0 auto;border-radius:14px}
+.tg2 em.okc{background:#d6f5ec;color:#0b6b5a}
+#pk{z-index:48}#pkScrim{z-index:47}#fv{z-index:44}#fvScrim{z-index:43}
+#pk h3{font-size:19px;margin-bottom:4px}
+</style>
+<div class="ned" id="ned" role="dialog" aria-label="Nota"><div class="in">
+ <div class="bar3"><button id="nedBack" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><small id="nedPath">Notas</small><button id="nedMenu" aria-label="Opções da nota"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>
+ <input class="ttl" id="nedT" placeholder="Título" maxlength="120">
+ <div class="meta" id="nedW"></div>
+ <div class="lnk" id="nedL"></div>
+ <textarea class="bdy" id="nedB" placeholder="Escreva aqui…"></textarea>
+</div></div>
+<div class="scrim" id="fvScrim"></div>
+<div class="sheet vw" id="fv" role="dialog" aria-label="Arquivo"><div class="grab"></div><div id="fvBody"></div></div>
+<div class="scrim" id="pkScrim"></div>
+<div class="sheet" id="pk" role="dialog" aria-label="Escolher"><div class="grab"></div><div id="pkBody"></div></div>
 <div class="scrim" id="dlgScrim"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="btns" id="dlgB"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB"></button></div>
@@ -488,7 +553,7 @@ const BXC=['#e8407a','#f08c00','#12a389','#3b6cf6','#8b5cf6','#e5484d','#0ea5e9'
 const defBoxes=()=>[['Aniversários',0],['Swoop Club',1],['Raiz',2],['Prospecção',3]].map(([n,k])=>({id:uid(),name:n,color:BXC[k]}));
 function seed(){
  const t=today(),it=(o)=>({id:uid(),kind:'routine',date:'',days:[],start:'',end:'',cat:'pessoal',notes:'',active:true,sample:true,created:Date.now(),...o});
- return {v:1,name:'Faria',accent:0,theme:'auto',done:{},skip:{},order:{},boxes:defBoxes(),items:[
+ return {v:1,name:'Faria',accent:0,theme:'auto',done:{},skip:{},order:{},boxes:defBoxes(),folders:[],notes:[],files:[],items:[
   it({title:'Academia',days:[1,3,5],start:'06:30',end:'07:30',cat:'treino'}),
   it({title:'Aulas na faculdade',days:[1,2,3,4,5],start:'08:00',end:'12:00',cat:'estudo',notes:'Levar o notebook'}),
   it({title:'Almoço',days:[0,1,2,3,4,5,6],start:'12:00',end:'13:00',cat:'pessoal'}),
@@ -502,6 +567,8 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.items))S=seed();
 if(!Array.isArray(S.boxes))S.boxes=defBoxes();
+function fixS(){for(const k of['folders','notes','files'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.boxes))S.boxes=defBoxes();for(const k of['done','skip','order'])S[k]=S[k]||{}}
+fixS();
 const boxOf=id=>S.boxes.find(b=>b.id===id);
 const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
 function yearMatch(i,d){const md=i.date.slice(5),dm=d.slice(5);return md===dm||(md==='02-29'&&dm==='02-28'&&!isLeap(+d.slice(0,4)))}
@@ -533,7 +600,7 @@ const dm=d=>{const x=pd(d);return x.getDate()+'/'+(x.getMonth()+1)};
 const ago=d=>{const n=Math.round((pd(today())-pd(d))/864e5);return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'};
 const inDays=d=>{const n=Math.round((pd(d)-pd(today()))/864e5);return n===0?'hoje':n===1?'amanhã':n<0?'há '+(-n)+' dias':'em '+n+' dias'};
 for(const k of ['done','skip','order'])S[k]=S[k]||{};
-const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};cloudQueue()};
+const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){setTimeout(()=>toast('A memória do app está cheia: '+(cloudOn()?'o backup na nuvem continua salvando.':'ligue o backup na nuvem!')),50)};cloudQueue()};
 let undoSnap=null;
 const snap=()=>{undoSnap=JSON.stringify(S)};
 
@@ -564,7 +631,7 @@ function timeLbl(i){if(!i.start)return isRep(i)&&i.kind!=='routine'?'Dia todo':'
 function card(i,d,opts={}){
  const c=catOf(i.cat),dn=d&&isDone(d,i.id);
  const bx=boxOf(i.box);
- const tag=(isRep(i)?'<em>'+repLbl(i)+'</em>':'')+(bx&&!opts.noBox?`<em style="background:${bx.color};color:#fff">${esc(bx.name)}</em>`:'');
+ const na=attsOf(i).length;const tag=(isRep(i)?'<em>'+repLbl(i)+'</em>':'')+(na?`<em class="clipem"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>${na}</em>`:'')+(bx&&!opts.noBox?`<em style="background:${bx.color};color:#fff">${esc(bx.name)}</em>`:'');
  const ct=(i.contact||i.last)?`<div class="nt">${i.contact?esc(i.contact):''}${i.contact&&i.last?' · ':''}${i.last?'último contato '+esc(ago(i.last)):''}</div>`:'';
  const extra=opts.days?`<div class="wk">${[1,2,3,4,5,6,0].map(w=>`<span class="${i.days.includes(w)?'on':''}">${WL[w]}</span>`).join('')}</div>`:'';
  const on=i.active!==false;
@@ -697,15 +764,16 @@ function boxEdit(b,cb){
   if(a.dataset.a==='del'){close();ask('Excluir a caixinha “'+b.name+'”?','Os itens dela continuam na sua agenda, só saem da caixinha.',[{t:'Excluir caixinha',v:1,cls:'dng'}]).then(ok=>{if(!ok)return;snap();S.boxes=S.boxes.filter(x=>x!==b);S.items.forEach(i=>{if(i.box===b.id)i.box=''});curBox=null;save();render();toast('Caixinha excluída',true)})}
  };
 }
-function render(){applyLook();renderHeader();renderWeek();renderDay();renderRtPanel();if(view==='proximos'){renderCal();renderUp()}if(view==='rotina')renderRt();if(view==='caixinhas')renderBx();if(view==='ajustes')renderSet();if(view==='busca')renderBusca()}
+function render(){applyLook();renderHeader();renderWeek();renderDay();renderRtPanel();if(view==='proximos'){renderCal();renderUp()}if(view==='rotina')renderRt();if(view==='caixinhas')renderBx();if(view==='ajustes')renderSet();if(view==='busca')renderBusca();if(view==='notas')renderNotas()}
 
 function route(){
- const h=(location.hash||'#hoje').slice(1);const nv=['hoje','proximos','caixinhas','rotina','busca','ajustes'].includes(h)?h:'hoje';if(nv!==view)curBox=null;view=nv;
- if(view!=='hoje')setRt(false);closeView();$('#rtTab').hidden=view!=='hoje';document.body.classList.toggle('hj',view==='hoje');
+ const h=(location.hash||'#hoje').slice(1);const nv=['hoje','proximos','caixinhas','rotina','busca','notas','ajustes'].includes(h)?h:'hoje';if(nv!==view)curBox=null;view=nv;
+ if(view!=='hoje')setRt(false);closeView();if(edNote&&view!=='notas')closeNote();$('#rtTab').hidden=view!=='hoje';document.body.classList.toggle('hj',view==='hoje');
  if(view==='proximos'){calM=sel.slice(0,7);calPick=sel}
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===view));
  render();window.scrollTo(0,0);
+ if(view==='notas'&&pendNote){const id=pendNote;pendNote=null;openNote(id)}
 }
 addEventListener('hashchange',route);
 
@@ -754,7 +822,7 @@ function renderRtPanel(){
  $('#rtBar').style.width=(rt.length?dn/rt.length*100:0)+'%';
  $('#rtCount').textContent=rt.length?dn+' de '+rt.length:'';
  $('#rtItems').innerHTML=rt.length?rt.map(i=>{const c=catOf(i.cat),d=isDone(sel,i.id);
-  return `<li class="rr${d?' done':''}" data-id="${esc(i.id)}"><button class="tgl" data-r="done" aria-pressed="${d}"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>${esc(i.title)}</b><small><i style="background:${c.c}"></i>${i.start?esc(timeLbl(i)):'Qualquer hora'}</small></span></button><button class="ed" data-r="edit" aria-label="Editar ${esc(i.title)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></li>`}).join('')
+  return `<li class="rr${d?' done':''}" data-id="${esc(i.id)}"><button class="tgl" data-r="done" aria-pressed="${d}"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>${esc(i.title)}</b><small><i style="background:${c.c}"></i>${i.start?esc(timeLbl(i)):'Qualquer hora'}</small></span></button><button class="ed" data-r="edit" aria-label="Editar ${esc(i.title)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button>${attsOf(i).length?`<div class="rat">${attsOf(i).map(attChip).join('')}</div>`:''}</li>`}).join('')
   :`<li class="rtE"><b>Nada de rotina neste dia</b>Coloque aqui o que você faz sempre: tomar creatina, ouvir um podcast, estudar…</li>`;
 }
 function setRt(o){rtOpen=o;RP.style.transition='';RP.style.transform='';RS.style.transition='';RS.style.opacity='';RP.classList.toggle('on',o);RS.classList.toggle('on',o);if(o)renderRtPanel()}
@@ -814,6 +882,7 @@ function paintView(){
   <h2 class="vwT${dn?' dn':''}">${esc(i.title)}</h2>`;
  html+=rows.map(([k,b,s])=>`<div class="vwR"><i>${vsvg(k)}</i><div><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</div></div>`).join('');
  if(i.notes)html+=`<div class="vwR" style="align-items:start"><i>${vsvg('note')}</i><div><small style="margin:0 0 2px">Anotações</small><div class="vwN">${linkify(i.notes)}</div></div></div>`;
+ {const at=attsOf(i);if(at.length)html+=`<div class="vwR" style="align-items:start"><i>${ni('clip',20)}</i><div><small style="margin:0 0 6px">Anexos</small><div class="atts" style="margin:0">${at.map(attChip).join('')}</div></div></div>`}
  if(i.contact){const n=(i.contact.match(/\d/g)||[]).join(''),ph=n.length>=10&&n.length<=13,em=/^\S+@\S+\.\S+$/.test(i.contact.trim());
   const acts=(ph?`<a class="wa" href="https://wa.me/${n.length<=11?'55'+n:n}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+${n.length<=11?'55'+n:n}">Ligar</a>`:'')+(em?`<a href="mailto:${esc(i.contact.trim())}">E-mail</a>`:'');
   html+=`<div class="vwR" style="align-items:start"><i>${vsvg('user')}</i><div><small style="margin:0 0 2px">Contato</small><b>${esc(i.contact)}</b>${acts?`<div class="vwC">${acts}</div>`:''}</div></div>`}
@@ -852,7 +921,7 @@ let cTimer=null,cBusy=false,cState='',lastCheck=0;
 const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const fmtWhen=t=>{if(!t)return 'data desconhecida';const x=new Date(t),d=ds(x),n=Math.round((pd(today())-pd(d))/864e5);return (n===0?'hoje':n===1?'ontem':x.getDate()+'/'+(x.getMonth()+1))+' às '+pad(x.getHours())+':'+pad(x.getMinutes())};
-function gh(path,opt={}){return fetch('https://api.github.com/repos/'+C.repo+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+C.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}})}
+function gh(path,opt={}){return fetch('https://api.github.com/repos/'+C.repo+path,{...opt,cache:'no-store',headers:{Accept:opt.accept||'application/vnd.github+json',Authorization:'Bearer '+C.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}})}
 const ghErr=r=>r.status===401?'A chave é inválida ou venceu. Crie uma nova e cole aqui.':r.status===404?'Não achei o repositório, ou a chave não tem acesso a ele.':r.status===403?'A chave não tem permissão para salvar (precisa de “Contents: Read and write”).':'O GitHub respondeu com erro ('+r.status+'). Tento de novo depois.';
 const netErr='Sem internet agora. O backup é feito assim que a conexão voltar.';
 async function cloudGet(){
@@ -862,7 +931,7 @@ async function cloudGet(){
  const j=await r.json();let data=null;try{data=JSON.parse(b64d(j.content||''))}catch(_){}
  return{sha:j.sha,data};
 }
-function setCS(st){cState=st;
+function setCS(st){if(st==='ok'&&S.files&&S.files.some(f=>!f.up&&!noLocal.has(f.id)))st='wait';cState=st;
  const ic=$('#cloudI');if(ic){ic.className='cloudI '+(cloudOn()?st||'ok':'off');ic.setAttribute('aria-label',!cloudOn()?'Backup na nuvem desligado':st==='err'?'Problema no backup':st==='busy'||st==='wait'?'Salvando na nuvem':'Tudo salvo na nuvem')}
  const el=$('#cStat');if(!el)return;
  el.className='cstat '+st;
@@ -871,7 +940,9 @@ function setCS(st){cState=st;
 async function cloudPush(){
  if(!cloudOn()||cBusy)return;clearTimeout(cTimer);
  if(!navigator.onLine){C.err=netErr;saveC();setCS('wait');return}
- cBusy=true;setCS('busy');const ver=S.updatedAt;
+ cBusy=true;setCS('busy');
+ try{await pushFiles()}catch(e){cBusy=false;C.dirty=true;C.err=e instanceof TypeError?netErr:(e.message||'Não consegui enviar os arquivos.');saveC();setCS(C.err===netErr?'wait':'err');return}
+ const ver=S.updatedAt;
  const body=sha=>JSON.stringify({message:'Backup '+new Date().toLocaleString('pt-BR'),content:b64e(JSON.stringify(S,null,1)),...(sha?{sha}:{})});
  try{
   let r=await gh('/contents/'+CPATH,{method:'PUT',body:body(C.sha)});
@@ -882,7 +953,7 @@ async function cloudPush(){
  }catch(e){cBusy=false;C.dirty=true;C.err=e instanceof TypeError?netErr:(e.message||'Não consegui salvar.');saveC();setCS(C.err===netErr?'wait':'err')}
 }
 function cloudQueue(keep){if(!cloudOn())return;if(!keep){C.dirty=true;saveC()}clearTimeout(cTimer);cTimer=setTimeout(cloudPush,6000);if(!cBusy)setCS('wait')}
-function applyRemote(d){snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};if(!Array.isArray(S.boxes))S.boxes=defBoxes();
+function applyRemote(d){snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};fixS();
  C.lastSyncAt=S.updatedAt;C.dirty=false;C.err='';saveC();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCS('ok')}
 async function cloudCheck(force){
  if(!cloudOn()||cBusy)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();
@@ -956,6 +1027,210 @@ document.addEventListener('click',async e=>{
 addEventListener('online',()=>{if(C.dirty)cloudPush()});
 document.addEventListener('visibilitychange',()=>{if(!cloudOn())return;if(document.hidden){if(C.dirty)cloudPush()}else cloudCheck()});
 
+/* ===================== BLOCO DE NOTAS ===================== */
+/* arquivos ficam no IndexedDB do aparelho e cada um vai separado para o GitHub */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('agenda-faria-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>{p=null;rej(r.error)}}));
+ const tx=(m,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)}));
+ return{get:k=>tx('readonly',s=>s.get(k)),put:(k,v)=>tx('readwrite',s=>s.put(v,k))}})();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
+const MAXF=20*1024*1024;
+const fsize=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1).replace('.',',')+' MB';
+const safeName=n=>(n||'arquivo').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.-]+/g,'_').slice(-80);
+const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+const bufB64=buf=>{const b=new Uint8Array(buf);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
+const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fOf=id=>S.folders.find(f=>f.id===id),nOf=id=>S.notes.find(n=>n.id===id),flOf=id=>S.files.find(f=>f.id===id);
+const nodeOf=a=>a&&(a.t==='f'?fOf(a.id):a.t==='n'?nOf(a.id):null);
+const attsOf=i=>(i.att||[]).filter(nodeOf);
+const pathOf=id=>{const r=[];let f=fOf(id),g=0;while(f&&g++<50){r.unshift(f);f=fOf(f.parent)}return r};
+const descF=id=>{const s=new Set([id]);let ch=true;while(ch){ch=false;for(const f of S.folders)if(!s.has(f.id)&&s.has(f.parent)){s.add(f.id);ch=true}}return s};
+const linkedItems=(t,id)=>S.items.filter(i=>(i.att||[]).some(a=>a.t===t&&a.id===id));
+const NI={
+ folder:'<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>',
+ note:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
+ file:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ clip:'<path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',
+ up:'<path d="M12 16V5M7 10l5-5 5 5M5 19h14"/>',
+ dots:'<circle cx="12" cy="5.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="18.5" r="1.6" fill="currentColor"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',chev:'<path d="M9 5l7 7-7 7"/>',
+ ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',wait:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>'
+};
+const ni=(k,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${NI[k]}</svg>`;
+const fIcon=f=>/^image\//.test(f.type)?'img':'file';
+const attChip=a=>{const n=nodeOf(a);if(!n)return '';return `<button type="button" class="achip" data-open="${a.t}:${esc(a.id)}">${ni(a.t==='f'?'folder':'note',15,2.2)}<span>${esc(a.t==='f'?n.name:(n.title||'Nota sem título'))}</span></button>`};
+
+let ntCur='',pendNote=null;
+function openNode(t,id){
+ closeView();setRt(false);
+ if(t==='f'){ntCur=id;pendNote=null}else{const n=nOf(id);if(!n)return;ntCur=n.folder||'';pendNote=id}
+ if(view==='notas'){render();scrollTo(0,0);if(pendNote){openNote(pendNote);pendNote=null}}else location.hash='#notas';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();e.stopPropagation();const[t,id]=b.dataset.open.split(':');openNode(t,id)},true);
+
+function renderNotas(){
+ const W=$('#ntWrap');if(ntCur&&!fOf(ntCur))ntCur='';
+ const cur=fOf(ntCur),path=pathOf(ntCur);
+ const subs=S.folders.filter(f=>(f.parent||'')===ntCur).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+ const notes=S.notes.filter(n=>(n.folder||'')===ntCur).sort((a,b)=>(b.updated||0)-(a.updated||0));
+ const files=S.files.filter(f=>(f.folder||'')===ntCur).sort((a,b)=>b.created-a.created);
+ const crumbs=`<nav class="crumb"><button data-nf="">Notas</button>${path.map(f=>`${ni('chev',14,2.4)}<button data-nf="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</nav>`;
+ const cnt=f=>{const a=S.folders.filter(x=>x.parent===f.id).length,b=S.notes.filter(x=>x.folder===f.id).length,c=S.files.filter(x=>x.folder===f.id).length;const p=[];if(a)p.push(a+(a>1?' pastas':' pasta'));if(b)p.push(b+(b>1?' notas':' nota'));if(c)p.push(c+(c>1?' arquivos':' arquivo'));return p.join(' · ')||'Vazia'};
+ const linked=cur?linkedItems('f',cur.id):[];
+ W.innerHTML=`${crumbs}<div class="nth"><div><h2>${cur?esc(cur.name):'Bloco de notas'}</h2>${cur?'':'<p>Suas pastas, notas e arquivos. Você pode anexar qualquer pasta ou nota a um compromisso ou à rotina.</p>'}</div>${cur?`<button class="ib2" id="nfMenu" aria-label="Opções da pasta">${ni('dots',22)}</button>`:''}</div>
+ ${!cloudOn()?`<div class="banner"><span>O backup na nuvem está desligado. Ligue para não perder suas notas e arquivos.</span><a class="chip" href="#ajustes" style="background:#fff;color:#3a1d14">Ligar backup</a></div>`:''}
+ ${linked.length?`<div class="lnk"><span>${ni('clip',15,2.2)} Anexada em</span>${linked.map(i=>`<button class="achip" data-li="${esc(i.id)}">${esc(i.title)}</button>`).join('')}</div>`:''}
+ <div class="nacts"><button class="btn" id="nNewF">${ni('folder',18)}Pasta</button><button class="btn" id="nNewN">${ni('note',18)}Nota</button><label class="btn" for="nFile">${ni('up',18)}Arquivo</label><input type="file" id="nFile" multiple hidden></div>
+ ${subs.length?`<div class="sec">Pastas<span>${subs.length}</span></div><div class="fgrid">${subs.map(f=>`<button class="fcard" data-nf="${esc(f.id)}"><i>${ni('folder',24,2)}</i><b>${esc(f.name)}</b><small>${cnt(f)}</small>${linkedItems('f',f.id).length?`<em>${ni('clip',12,2.4)}</em>`:''}</button>`).join('')}</div>`:''}
+ ${notes.length?`<div class="sec">Notas<span>${notes.length}</span></div><ul class="nlist">${notes.map(n=>`<li><button class="nrow" data-nn="${esc(n.id)}"><i>${ni('note',20)}</i><span><b>${esc(n.title||'Nota sem título')}</b><small>${esc((n.body||'').replace(/\s+/g,' ').slice(0,90)||'Vazia')}</small></span><em>${linkedItems('n',n.id).length?ni('clip',14,2.4):''}${esc(dm(ds(new Date(n.updated||n.created))))}</em></button></li>`).join('')}</ul>`:''}
+ ${files.length?`<div class="sec">Arquivos<span>${files.length}</span></div><ul class="nlist">${files.map(f=>`<li><button class="nrow" data-nfl="${esc(f.id)}"><i>${ni(fIcon(f),20)}</i><span><b>${esc(f.name)}</b><small>${fsize(f.size)}</small></span><em class="${f.up?'up':'pd'}" title="${f.up?'Salvo no GitHub':'Aguardando envio'}">${ni(f.up?'ok':'wait',16,2.4)}</em></button></li>`).join('')}</ul>`:''}
+ ${!subs.length&&!notes.length&&!files.length?`<div class="empty" style="margin-top:14px"><h3>${cur?'Pasta vazia':'Comece criando uma pasta'}</h3>Use os botões acima para criar uma pasta, escrever uma nota ou enviar um arquivo.</div>`:''}`;
+}
+function promptName(title,val,btn){return new Promise(res=>{$('#dlgT').textContent=title;$('#dlgP').hidden=true;
+ $('#dlgB').innerHTML=`<input class="inp" id="dlgIn" maxlength="60" value="${esc(val||'')}"><button class="btn pri" data-k="ok">${esc(btn)}</button><button class="btn" data-k="-1">Cancelar</button>`;
+ $('#dlg').classList.add('on');$('#dlgScrim').classList.add('on');setTimeout(()=>{const i=$('#dlgIn');i.focus();i.select()},150);
+ const done=v=>{$('#dlg').classList.remove('on');$('#dlgScrim').classList.remove('on');$('#dlgP').hidden=false;res(v)};
+ $('#dlgIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const v=$('#dlgIn').value.trim();if(v)done(v)}};
+ $('#dlgB').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k==='-1')return done(null);const v=$('#dlgIn').value.trim();if(!v){$('#dlgIn').focus();return}done(v)}})}
+async function delFolder(f){
+ const ids=descF(f.id),nf=ids.size-1,nn=S.notes.filter(n=>ids.has(n.folder)).length,nfl=S.files.filter(x=>ids.has(x.folder)).length;
+ const what=[nf&&nf+(nf>1?' subpastas':' subpasta'),nn&&nn+(nn>1?' notas':' nota'),nfl&&nfl+(nfl>1?' arquivos':' arquivo')].filter(Boolean).join(', ');
+ const ok=await ask('Excluir a pasta “'+f.name+'”?',(what?'Junto vão '+what+'. ':'')+'Você pode desfazer logo em seguida'+(cloudOn()?', e o histórico do GitHub guarda uma cópia.':'.'),[{t:'Excluir pasta',v:1,cls:'dng'}]);if(!ok)return;
+ snap();S.folders=S.folders.filter(x=>!ids.has(x.id));S.notes=S.notes.filter(n=>!ids.has(n.folder));S.files=S.files.filter(x=>!ids.has(x.folder));ntCur=f.parent||'';save();render();toast('Pasta excluída',true)}
+$('#ntWrap').addEventListener('click',async e=>{
+ const t=e.target;let b;
+ if(b=t.closest('[data-nf]')){ntCur=b.dataset.nf;render();scrollTo(0,0);return}
+ if(b=t.closest('[data-nn]'))return openNote(b.dataset.nn);
+ if(b=t.closest('[data-nfl]'))return openFile(b.dataset.nfl);
+ if(b=t.closest('[data-li]')){const it=S.items.find(x=>x.id===b.dataset.li);if(it)openView(it,nextOcc(it));return}
+ if(t.closest('#nNewF')){const n=await promptName('Nova pasta'+(fOf(ntCur)?' em “'+fOf(ntCur).name+'”':''),'','Criar pasta');if(!n)return;snap();S.folders.push({id:uid(),name:n,parent:ntCur,created:Date.now()});save();render();toast('Pasta criada');return}
+ if(t.closest('#nNewN'))return newNote();
+ if(t.closest('#nfMenu')){const f=fOf(ntCur);if(!f)return;
+  const v=await ask(f.name,'',[{t:'Renomear',v:'ren'},{t:'Anexar a um compromisso ou à rotina',v:'att'},{t:'Mover para outra pasta',v:'mv'},{t:'Excluir pasta',v:'del',cls:'dng'}]);
+  if(v==='ren'){const n=await promptName('Renomear pasta',f.name,'Salvar');if(n){snap();f.name=n;save();render()}}
+  if(v==='att')pickItem({t:'f',id:f.id});
+  if(v==='mv')pickNode('move',dest=>{if(descF(f.id).has(dest)){toast('Não dá para mover uma pasta para dentro dela mesma');return}snap();f.parent=dest;save();render();toast('Pasta movida')},{exclude:f.id});
+  if(v==='del')delFolder(f);
+ }
+});
+$('#ntWrap').addEventListener('change',async e=>{
+ if(e.target.id!=='nFile')return;const list=[...e.target.files];e.target.value='';let n=0;
+ for(const f of list){if(f.size>MAXF){toast('“'+f.name+'” passa de 20 MB e não foi adicionado');continue}
+  try{const id=uid(),buf=await f.arrayBuffer();await idb.put(id,{buf,type:f.type||'application/octet-stream'});
+   S.files.push({id,name:f.name,type:f.type||'application/octet-stream',size:f.size,folder:ntCur,created:Date.now(),up:false});n++}
+  catch(err){toast('Não consegui guardar “'+f.name+'” neste aparelho')}}
+ if(n){save();render();toast(n+(n>1?' arquivos adicionados':' arquivo adicionado')+(cloudOn()?' · enviando para o backup':''))}
+});
+
+/* editor de nota */
+let edNote=null,edT;
+function newNote(){snap();const n={id:uid(),folder:ntCur,title:'',body:'',created:Date.now(),updated:Date.now()};S.notes.push(n);save();openNote(n.id,true)}
+function openNote(id,isNew){const n=nOf(id);if(!n)return;edNote=n;
+ $('#nedPath').textContent=['Notas',...pathOf(n.folder).map(f=>f.name)].join(' › ');
+ $('#nedT').value=n.title||'';$('#nedB').value=n.body||'';paintNedLinks();
+ $('#ned').classList.add('on');document.body.classList.add('noscroll');autoH();
+ if(isNew)setTimeout(()=>$('#nedT').focus(),250)}
+function paintNedLinks(){const n=edNote;if(!n)return;const li=linkedItems('n',n.id);
+ $('#nedL').innerHTML=(li.length?`<span>${ni('clip',15,2.2)} Anexada em</span>${li.map(i=>`<button class="achip" data-li2="${esc(i.id)}">${esc(i.title)}</button>`).join('')}`:'')+`<button class="achip add" id="nedAtt">+ Anexar a um compromisso</button>`;
+ $('#nedW').textContent=n.updated?'Editada '+fmtWhen(n.updated):''}
+function autoH(){const b=$('#nedB');b.style.height='auto';b.style.height=Math.max(b.scrollHeight,240)+'px'}
+function nedInput(){const n=edNote;if(!n)return;n.title=$('#nedT').value;n.body=$('#nedB').value;n.updated=Date.now();autoH();clearTimeout(edT);edT=setTimeout(()=>{save();$('#nedW').textContent='Salvo'},500)}
+$('#nedT').addEventListener('input',nedInput);$('#nedB').addEventListener('input',nedInput);
+function closeNote(){if(!edNote)return;clearTimeout(edT);const n=edNote;
+ if(!n.title.trim()&&!n.body.trim()&&!linkedItems('n',n.id).length){S.notes=S.notes.filter(x=>x!==n)}
+ save();edNote=null;$('#ned').classList.remove('on');document.body.classList.remove('noscroll');document.activeElement&&document.activeElement.blur();render()}
+$('#nedBack').onclick=closeNote;
+$('#ned').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-li2]');if(b){const it=S.items.find(x=>x.id===b.dataset.li2);if(it){closeNote();openView(it,nextOcc(it))}return}
+ if(e.target.closest('#nedAtt')){pickItem({t:'n',id:edNote.id},paintNedLinks);return}
+ if(e.target.closest('#nedMenu')){const n=edNote;const v=await ask(n.title||'Nota sem título','',[{t:'Anexar a um compromisso ou à rotina',v:'att'},{t:'Mover para outra pasta',v:'mv'},{t:'Excluir nota',v:'del',cls:'dng'}]);
+  if(v==='att')pickItem({t:'n',id:n.id},paintNedLinks);
+  if(v==='mv')pickNode('move',dest=>{n.folder=dest;save();$('#nedPath').textContent=['Notas',...pathOf(dest).map(f=>f.name)].join(' › ');ntCur=dest;toast('Nota movida')});
+  if(v==='del'){snap();S.notes=S.notes.filter(x=>x!==n);edNote=null;$('#ned').classList.remove('on');document.body.classList.remove('noscroll');save();render();toast('Nota excluída',true)}}
+});
+
+/* arquivos: abrir, compartilhar, baixar do GitHub quando não está no aparelho */
+async function getBlob(f){
+ let r=null;try{r=await idb.get(f.id)}catch(_){}
+ if(r)return new Blob([r.buf],{type:r.type||f.type});
+ if(!(f.up&&f.path&&cloudOn()))throw new Error(f.up?'Ligue o backup na nuvem para baixar este arquivo.':'Este arquivo ainda não chegou ao backup (foi adicionado em outro aparelho).');
+ const res=await gh('/contents/'+encPath(f.path),{accept:'application/vnd.github.raw'});if(!res.ok)throw new Error(ghErr(res));
+ const buf=await res.arrayBuffer();try{await idb.put(f.id,{buf,type:f.type})}catch(_){}
+ return new Blob([buf],{type:f.type});
+}
+let fvUrl='';
+async function openFile(id){const f=flOf(id);if(!f)return;
+ const B=$('#fvBody');$('#fv').classList.add('on');$('#fvScrim').classList.add('on');
+ B.innerHTML=`<div class="vwH"><span class="ic" style="background:var(--ink);color:var(--bg)">${ni(fIcon(f),22)}</span><div class="tg2"><em>${fsize(f.size)}</em><em class="${f.up?'okc':''}">${f.up?'Salvo no GitHub':cloudOn()?'Enviando para o backup…':'Só neste aparelho'}</em></div><button class="x" data-fv="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></div><h2 class="vwT">${esc(f.name)}</h2><div id="fvPrev" class="fvp">Carregando…</div>
+ <div class="btns"><button class="btn pri" data-fv="share">Abrir / compartilhar</button><button class="btn" data-fv="mv">Mover</button><button class="btn dng" data-fv="del">Excluir</button></div>`;
+ try{const blob=await getBlob(f);if(fvUrl)URL.revokeObjectURL(fvUrl);fvUrl=URL.createObjectURL(blob);
+  $('#fvPrev').innerHTML=/^image\//.test(f.type)?`<img src="${fvUrl}" alt="">`:`<p>Toque em “Abrir / compartilhar” para ver o arquivo ou salvar no app Arquivos.</p>`}
+ catch(err){$('#fvPrev').innerHTML=`<p class="cstat err">${esc(err instanceof TypeError?'Sem internet para baixar o arquivo agora.':err.message)}</p>`}
+ $('#fvBody').onclick=async e=>{const b=e.target.closest('[data-fv]');if(!b)return;const a=b.dataset.fv;
+  if(a==='close')return closeFile();
+  if(a==='share'){try{const blob=await getBlob(f),file=new File([blob],f.name,{type:f.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]}).catch(()=>{})}
+    else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;l.target='_blank';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}
+   catch(err){toast(err instanceof TypeError?'Sem internet agora':err.message)}}
+  if(a==='mv'){closeFile();pickNode('move',dest=>{snap();f.folder=dest;save();render();toast('Arquivo movido')})}
+  if(a==='del'){const ok=await ask('Excluir “'+f.name+'”?','Você pode desfazer logo em seguida'+(f.up?', e uma cópia continua no seu repositório do GitHub.':'.'),[{t:'Excluir arquivo',v:1,cls:'dng'}]);if(!ok)return;closeFile();snap();S.files=S.files.filter(x=>x!==f);save();render();toast('Arquivo excluído',true)}};
+}
+function closeFile(){$('#fv').classList.remove('on');$('#fvScrim').classList.remove('on')}
+$('#fvScrim').onclick=closeFile;
+
+/* seletor: escolher pasta/nota (anexar ou mover) */
+let pkCb=null,pkMode='',pkAt='',pkOpt={};
+function pickNode(mode,cb,opt={}){pkMode=mode;pkCb=cb;pkOpt=opt;pkAt=mode==='move'?'':ntCur&&fOf(ntCur)?ntCur:'';paintPk();$('#pk').classList.add('on');$('#pkScrim').classList.add('on')}
+function closePk(){$('#pk').classList.remove('on');$('#pkScrim').classList.remove('on');pkCb=null}
+function paintPk(){
+ const subs=S.folders.filter(f=>(f.parent||'')===pkAt&&f.id!==pkOpt.exclude).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+ const notes=pkMode==='attach'?S.notes.filter(n=>(n.folder||'')===pkAt).sort((a,b)=>(b.updated||0)-(a.updated||0)):[];
+ const cur=fOf(pkAt);
+ $('#pkBody').innerHTML=`<h3><span>${pkMode==='move'?'Mover para…':'Anexar nota ou pasta'}</span><button type="button" class="x" data-pk="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></h3>
+ <nav class="crumb"><button data-pkf="">Notas</button>${pathOf(pkAt).map(f=>`${ni('chev',14,2.4)}<button data-pkf="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</nav>
+ <ul class="nlist">${subs.map(f=>`<li class="pkr"><button class="nrow" data-pkf="${esc(f.id)}"><i>${ni('folder',20)}</i><span><b>${esc(f.name)}</b><small>Abrir</small></span><em>${ni('chev',16,2.4)}</em></button>${pkMode==='attach'?`<button class="chip acc" data-pks="f:${esc(f.id)}">Anexar</button>`:''}</li>`).join('')}
+ ${notes.map(n=>`<li><button class="nrow" data-pks="n:${esc(n.id)}"><i>${ni('note',20)}</i><span><b>${esc(n.title||'Nota sem título')}</b><small>Toque para anexar</small></span></button></li>`).join('')}</ul>
+ ${!subs.length&&!notes.length?`<p class="fhint" style="text-align:center;padding:18px 0">${S.folders.length||S.notes.length?'Nada aqui dentro.':'Você ainda não tem pastas nem notas. Crie na aba Notas.'}</p>`:''}
+ <div class="btns" style="margin-top:14px">${pkMode==='move'?`<button class="btn pri" data-pks="m:${esc(pkAt)}">Mover para ${cur?'“'+esc(cur.name)+'”':'Notas (início)'}</button>`:cur?`<button class="btn pri" data-pks="f:${esc(cur.id)}">Anexar a pasta “${esc(cur.name)}”</button>`:''}</div>`;
+}
+$('#pkScrim').onclick=closePk;
+$('#pkBody').onclick=e=>{let b;
+ if(e.target.closest('[data-pk="close"]'))return closePk();
+ if(b=e.target.closest('[data-pks]')){const[t,id]=b.dataset.pks.split(':');const cb=pkCb;closePk();cb&&cb(t==='m'?id:{t,id});return}
+ if(b=e.target.closest('[data-pkf]')){pkAt=b.dataset.pkf;paintPk()}
+};
+/* seletor: escolher compromisso/rotina para anexar uma nota ou pasta */
+function pickItem(node,after){pkMode='item';pkCb=null;
+ const t=today(),list=S.items.filter(i=>i.kind!=='once'||i.date>=addD(t,-30)).map(i=>({i,d:nextOcc(i)})).sort((a,b)=>inRt(a.i)-inRt(b.i)||a.d.localeCompare(b.d));
+ const paint=q=>{const Q=norm(q);const L=list.filter(x=>!Q||norm(x.i.title).includes(Q));
+  $('#pkList').innerHTML=L.length?L.map(({i,d})=>{const on=(i.att||[]).some(a=>a.t===node.t&&a.id===node.id);return `<li><button class="nrow${on?' sel':''}" data-pi="${esc(i.id)}"><i style="background:${catOf(i.cat).c};color:#fff">${svg(catOf(i.cat).i)}</i><span><b>${esc(i.title)}</b><small>${inRt(i)?'Rotina · '+esc(repLbl(i)):esc(dm(d)+' · '+inDays(d))}${i.start?' · '+esc(fmtT(i.start)):''}</small></span><em>${on?ni('ok',18,2.6):''}</em></button></li>`}).join(''):'<p class="fhint" style="text-align:center;padding:18px 0">Nenhum compromisso encontrado.</p>'};
+ $('#pkBody').innerHTML=`<h3><span>Anexar em qual compromisso?</span><button type="button" class="x" data-pk="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></h3>
+  <input class="inp" id="pkQ" placeholder="Procurar compromisso ou hábito" autocomplete="off" style="margin-bottom:10px"><ul class="nlist" id="pkList"></ul><div class="btns" style="margin-top:14px"><button class="btn pri" data-pk="close">Pronto</button></div>`;
+ paint('');$('#pkQ').oninput=e=>paint(e.target.value);
+ $('#pkBody').onclick=e=>{if(e.target.closest('[data-pk="close"]')){closePk();restorePk();after&&after();render();return}
+  const b=e.target.closest('[data-pi]');if(!b)return;const it=S.items.find(x=>x.id===b.dataset.pi);if(!it)return;snap();
+  const has=(it.att||[]).some(a=>a.t===node.t&&a.id===node.id);it.att=has?it.att.filter(a=>!(a.t===node.t&&a.id===node.id)):[...(it.att||[]),node];save();paint($('#pkQ').value);toast(has?'Anexo removido':'Anexado em “'+it.title+'”')};
+ $('#pk').classList.add('on');$('#pkScrim').classList.add('on');
+}
+const pkClick=$('#pkBody').onclick;const restorePk=()=>{$('#pkBody').onclick=pkClick};
+$('#pkScrim').addEventListener('click',restorePk);
+
+/* envio dos arquivos para o GitHub (antes do agenda.json) */
+const noLocal=new Set();
+async function pushFiles(){
+ const pend=S.files.filter(f=>!f.up);let k=0;
+ for(const f of pend){k++;let rec=null;try{rec=await idb.get(f.id)}catch(_){}
+  if(!rec){noLocal.add(f.id);continue}
+  const el=$('#cStat');if(el)el.textContent='Enviando arquivos ('+k+' de '+pend.length+')…';
+  const path='files/'+f.id+'-'+safeName(f.name);
+  let r=await gh('/contents/'+encPath(path),{method:'PUT',body:JSON.stringify({message:'Arquivo: '+f.name,content:bufB64(rec.buf)})});
+  if(r.status===422){const g=await gh('/contents/'+encPath(path));if(g.ok){const j=await g.json();f.path=path;f.sha=j.sha;f.up=true;persistLocal();continue}}
+  if(!r.ok)throw new Error(ghErr(r)+' (arquivo “'+f.name+'”)');
+  const j=await r.json();f.path=path;f.sha=j.content&&j.content.sha;f.up=true;persistLocal();
+  if(view==='notas'&&!edNote)renderNotas();
+ }
+}
+
 /* toast + dialog */
 let tt;
 function toast(msg,undo){$('#toastT').textContent=msg;$('#toastB').textContent=undo?'Desfazer':'';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2200)}
@@ -967,7 +1242,7 @@ function ask(title,text,buttons){return new Promise(res=>{$('#dlgT').textContent
 $('#dlgScrim').onclick=()=>{const c=document.querySelector('#dlgB [data-k="-1"],#dlgB [data-a="cancel"]');c&&c.click()};
 
 /* sheet */
-let flane=null,lastRep='routine',editing=null,fk='once',fdays=[],fcat='pessoal',fbox='';
+let fatt=[],flane=null,lastRep='routine',editing=null,fk='once',fdays=[],fcat='pessoal',fbox='';
 $('#fCat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}"><i style="background:${c.c}">${svg(c.i,2.4)}</i>${c.n}</button>`).join('');
 $('#fDays').innerHTML=[1,2,3,4,5,6,0].map(w=>`<button type="button" data-w="${w}" aria-label="${WD[w]}">${WL[w]}</button>`).join('');
 function paintBox(){$('#fBox').innerHTML=`<button type="button" data-b="" class="${fbox?'':'on'}">Nenhuma</button>`+S.boxes.map(b=>`<button type="button" data-b="${esc(b.id)}" class="${fbox===b.id?'on':''}"><i style="background:${b.color}"></i>${esc(b.name)}</button>`).join('')+`<button type="button" data-b="+">+ Nova</button>`}
@@ -990,7 +1265,7 @@ function openSheet(item,preset={}){
  const i=item||{title:'',kind:'once',date:sel,days:[pd(sel).getDay()],start:'',end:'',cat:'pessoal',notes:'',...preset};
  $('#shTitle').textContent=item?'Editar':'Novo item';
  $('#fTitle').value=i.title;$('#fDate').value=i.date||sel;$('#fStart').value=i.start;$('#fEnd').value=i.end;$('#fNotes').value=i.notes;
- flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:[pd(sel).getDay()])];fcat=i.cat;fbox=boxOf(i.box)?i.box:'';
+ fatt=(i.att||[]).filter(a=>nodeOf(a));paintAtt();flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:[pd(sel).getDay()])];fcat=i.cat;fbox=boxOf(i.box)?i.box:'';
  $('#fContact').value=i.contact||'';$('#fLast').value=i.last||'';waLink();
  $('#fMore').open=!!(i.contact||i.last||/prosp|client|contat/i.test((boxOf(fbox)||{}).name||''));paintBox();
  $('#fDel').hidden=!item;$('#fNote').hidden=!(item&&isRep(item));
@@ -1000,6 +1275,8 @@ function openSheet(item,preset={}){
 function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');document.activeElement&&document.activeElement.blur();if(reopenRt){reopenRt=false;if(view==='hoje')setTimeout(()=>setRt(true),250)}}
 $('#scrim').onclick=closeSheet;$('#shClose').onclick=closeSheet;
 $('#fKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='once'){if(fk!=='once')lastRep=fk;fk='once'}else if(fk==='once')fk=lastRep;paintSheet()};
+function paintAtt(){$('#fAtt').innerHTML=fatt.map((a,k)=>{const n=nodeOf(a);return `<button type="button" class="achip" data-fa="${k}">${ni(a.t==='f'?'folder':'note',15,2.2)}<span>${esc(a.t==='f'?n.name:(n.title||'Nota sem título'))}</span><b class="rm" aria-label="Remover">×</b></button>`}).join('')+`<button type="button" class="achip add" data-fa="+">+ Anexar nota ou pasta</button>`}
+$('#fAtt').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;if(b.dataset.fa==='+'){pickNode('attach',node=>{if(!fatt.some(a=>a.t===node.t&&a.id===node.id))fatt.push(node);paintAtt()});return}if(e.target.closest('.rm')){fatt.splice(+b.dataset.fa,1);paintAtt()}else{const a=fatt[+b.dataset.fa];closeSheet();openNode(a.t,a.id)}};
 $('#fLane').onclick=e=>{const b=e.target.closest('button');if(b){flane=b.dataset.v;paintSheet()}};
 $('#fFreq').onclick=e=>{const b=e.target.closest('button');if(b){fk=lastRep=b.dataset.f;paintSheet()}};
 $('#fDate').addEventListener('change',paintSheet);
@@ -1014,7 +1291,7 @@ $('#sheet').onsubmit=e=>{
  const title=$('#fTitle').value.trim();if(!title){$('#fTitle').focus();return}
  if(fk==='routine'&&!fdays.length){toast('Escolha pelo menos um dia da semana');return}
  let st=$('#fStart').value,en=$('#fEnd').value;if(en&&!st)en='';if(st&&en&&mins(en)<=mins(st))en='';
- const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane,box:fbox,contact:$('#fContact').value.trim(),last:$('#fLast').value};
+ const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane,box:fbox,contact:$('#fContact').value.trim(),last:$('#fLast').value};
  snap();
  if(editing){Object.assign(editing,data);delete editing.sample;toast('Alterações salvas')}
  else{S.items.push({id:uid(),active:true,created:Date.now(),...data});toast(fk==='once'?'Compromisso adicionado':fk==='routine'?'Adicionado à rotina':'Adicionado: '+repLbl({kind:fk}).toLowerCase())}
@@ -1030,7 +1307,7 @@ $('#fDel').onclick=async()=>{
  if(v==='day'){(S.skip[sel]=S.skip[sel]||[]).push(i.id)}else S.items=S.items.filter(x=>x!==i);
  save();closeSheet();render();toast('Excluído',true);
 };
-$('#fab').onclick=()=>{const b=view==='caixinhas'&&boxOf(curBox);openSheet(null,view==='rotina'?{kind:'routine'}:b?{box:b.id,kind:/anivers/i.test(b.name)?'yearly':'once',date:today()}:{})};
+$('#fab').onclick=()=>{if(view==='notas'){newNote();return}const b=view==='caixinhas'&&boxOf(curBox);openSheet(null,view==='rotina'?{kind:'routine'}:b?{box:b.id,kind:/anivers/i.test(b.name)?'yearly':'once',date:today()}:{})};
 
 /* list actions */
 document.querySelector('main').addEventListener('click',e=>{
@@ -1102,12 +1379,12 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];if(f){$('#impTxt').va
 $('#bImport').onclick=async()=>{let d;try{d=JSON.parse($('#impTxt').value)}catch(_){toast('Esse texto não é uma cópia válida');return}
  if(!d||!Array.isArray(d.items)){toast('Esse texto não é uma cópia válida');return}
  const ok=await ask('Restaurar a cópia?','Isso troca tudo que está no app agora pela cópia ('+d.items.length+' itens).',[{t:'Restaurar',v:1,cls:'pri'}]);if(!ok)return;
- snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};save();$('#impTxt').value='';render();toast('Cópia restaurada',true)};
+ snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};fixS();save();$('#impTxt').value='';render();toast('Cópia restaurada',true)};
 $('#bClearDone').onclick=async()=>{const t=today(),n=S.items.filter(i=>i.kind==='once'&&i.date<t).length;if(!n){toast('Não há compromissos passados');return}
  const ok=await ask('Limpar '+n+' compromisso'+(n>1?'s':'')+' passado'+(n>1?'s':'')+'?','A rotina não é afetada.',[{t:'Limpar',v:1,cls:'dng'}]);if(!ok)return;
  snap();S.items=S.items.filter(i=>!(i.kind==='once'&&i.date<t));for(const k of['done','skip','order'])for(const d in S[k])if(d<addD(t,-7))delete S[k][d];save();render();toast('Limpo',true)};
-$('#bReset').onclick=async()=>{const ok=await ask('Apagar tudo?','Rotina, compromissos e marcações serão apagados deste aparelho'+(cloudOn()?' e do backup na nuvem (as versões antigas continuam no histórico do GitHub).':'.'),[{t:'Apagar tudo',v:1,cls:'dng'}]);if(!ok)return;
- snap();const keep={name:S.name,accent:S.accent,theme:S.theme};S={v:1,...keep,items:[],done:{},skip:{},order:{}};save();render();toast('Tudo apagado',true)};
+$('#bReset').onclick=async()=>{const ok=await ask('Apagar tudo?','Rotina, compromissos, notas e marcações serão apagados deste aparelho'+(cloudOn()?' e do backup na nuvem (as versões antigas continuam no histórico do GitHub).':'.'),[{t:'Apagar tudo',v:1,cls:'dng'}]);if(!ok)return;
+ snap();const keep={name:S.name,accent:S.accent,theme:S.theme};S={v:1,...keep,items:[],done:{},skip:{},order:{}};fixS();save();render();toast('Tudo apagado',true)};
 
 /* atualiza o "Agora" a cada 30 s e vira o dia sozinho */
 let lastDay=today();
