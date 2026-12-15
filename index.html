@@ -40,6 +40,16 @@ button{cursor:pointer;border:0;background:none}
 .tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .tbar small{opacity:.9;font-size:15px;font-weight:500}
 .hello h1{font-size:clamp(26px,7.6vw,42px);font-weight:800}
+.cloudI{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;flex:none;position:relative}
+.cloudI path.ok,.cloudI path.bad,.cloudI path.off,.cloudI path.busy{display:none}
+.cloudI.ok path.ok,.cloudI.err path.bad,.cloudI.off path.off,.cloudI.busy path.busy,.cloudI.wait path.busy{display:inline}
+.cloudI.off{opacity:.75}
+.cloudI.err{background:#fff;color:#e5484d}
+.cstat{font-size:14px;font-weight:600;margin:0 0 10px!important;color:#12a389!important}
+.cstat.busy,.cstat.wait{color:var(--mute)!important}
+.cstat.err{color:#e5484d!important}
+.steps{margin:0 0 4px;padding-left:20px;font-size:14px;display:grid;gap:8px}
+.steps a{color:var(--acc);font-weight:600}
 .gear{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;flex:none}
 .ring{width:66px;height:66px;flex:none;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -57,7 +67,7 @@ button{cursor:pointer;border:0;background:none}
 </style>
 <header class="top">
  <div class="wrap">
-  <div class="tbar"><small id="dateLbl"></small><a href="#ajustes" class="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg></a></div>
+  <div class="tbar"><small id="dateLbl"></small><span style="display:flex;gap:8px"><a href="#ajustes" class="cloudI off" id="cloudI" aria-label="Backup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.7 4.7 0 0 0 7 18.5z"/><path class="ok" d="M9.5 13.8l2 2 3.6-3.8"/><path class="bad" d="M12 11v3.2M12 16.6h.01"/><path class="off" d="M4 4l16 16"/><path class="busy" d="M9.5 14.5h.01M12 14.5h.01M14.5 14.5h.01"/></svg></a><a href="#ajustes" class="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/></svg></a></span></div>
   <div class="row">
    <div class="hello"><h1 id="hello">Olá</h1></div>
    <div class="ring" aria-label="Progresso do dia"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="8"/><circle id="ringArc" cx="40" cy="40" r="34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition:stroke-dashoffset .5s"/></svg><b id="ringTxt">0%</b></div>
@@ -221,6 +231,7 @@ input[type=date].inp,input[type=time].inp{min-width:0;text-align:left;line-heigh
 </section>
 <section class="view" id="v-ajustes">
  <div class="pg"><div><h2>Ajustes</h2><p>Deixe o app com a sua cara.</p></div></div>
+ <div class="box" id="cloudBox"></div>
  <div class="box">
   <h3>Você</h3>
   <div class="field"><label for="sName">Como quer ser chamado</label><input class="inp" id="sName" maxlength="30"></div>
@@ -228,7 +239,7 @@ input[type=date].inp,input[type=time].inp{min-width:0;text-align:left;line-heigh
   <div class="field" style="margin:0"><span class="flabel">Tema</span><div class="seg" id="sTheme"><button data-v="auto">Automático</button><button data-v="light">Claro</button><button data-v="dark">Escuro</button></div></div>
  </div>
  <details class="box fold">
-  <summary><h3>Cópia de segurança</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <summary><h3>Cópia manual (arquivo)</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
   <p style="margin-top:12px">Seus dados ficam só neste aparelho e neste navegador. Faça uma cópia de vez em quando, ou para passar para outro aparelho.</p>
   <div class="btns"><button class="btn pri" id="bExport">Copiar dados</button><button class="btn" id="bDown">Baixar arquivo</button></div>
   <div class="field" style="margin:14px 0 0"><label for="impTxt">Restaurar: cole aqui o texto copiado ou escolha o arquivo</label><textarea class="inp" id="impTxt" rows="3"></textarea></div>
@@ -522,7 +533,7 @@ const dm=d=>{const x=pd(d);return x.getDate()+'/'+(x.getMonth()+1)};
 const ago=d=>{const n=Math.round((pd(today())-pd(d))/864e5);return n<=0?'hoje':n===1?'ontem':'há '+n+' dias'};
 const inDays=d=>{const n=Math.round((pd(d)-pd(today()))/864e5);return n===0?'hoje':n===1?'amanhã':n<0?'há '+(-n)+' dias':'em '+n+' dias'};
 for(const k of ['done','skip','order'])S[k]=S[k]||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};cloudQueue()};
 let undoSnap=null;
 const snap=()=>{undoSnap=JSON.stringify(S)};
 
@@ -641,7 +652,7 @@ function applyLook(){
  const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=a;
  if(S.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme);
 }
-function renderSet(){
+function renderSet(){renderCloud();
  $('#sName').value=S.name||'';
  $('#sAcc').innerHTML=ACCS.map(([c],k)=>`<button data-k="${k}" class="${k===S.accent?'on':''}" style="background:${c}" aria-label="Cor ${k+1}"></button>`).join('');
  document.querySelectorAll('#sTheme button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.theme));
@@ -832,6 +843,119 @@ function renderBusca(){
 $('#bq').addEventListener('input',renderBusca);
 $('#bq').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 
+/* ===== backup automático na nuvem (repositório privado no GitHub) ===== */
+const CK='agenda-faria-cloud',CPATH='agenda.json';
+let C={};try{C=JSON.parse(localStorage.getItem(CK))||{}}catch(e){}
+const saveC=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}};
+const cloudOn=()=>!!(C.repo&&C.token);
+let cTimer=null,cBusy=false,cState='',lastCheck=0;
+const b64e=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const fmtWhen=t=>{if(!t)return 'data desconhecida';const x=new Date(t),d=ds(x),n=Math.round((pd(today())-pd(d))/864e5);return (n===0?'hoje':n===1?'ontem':x.getDate()+'/'+(x.getMonth()+1))+' às '+pad(x.getHours())+':'+pad(x.getMinutes())};
+function gh(path,opt={}){return fetch('https://api.github.com/repos/'+C.repo+path,{...opt,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+C.token,'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}})}
+const ghErr=r=>r.status===401?'A chave é inválida ou venceu. Crie uma nova e cole aqui.':r.status===404?'Não achei o repositório, ou a chave não tem acesso a ele.':r.status===403?'A chave não tem permissão para salvar (precisa de “Contents: Read and write”).':'O GitHub respondeu com erro ('+r.status+'). Tento de novo depois.';
+const netErr='Sem internet agora. O backup é feito assim que a conexão voltar.';
+async function cloudGet(){
+ const r=await gh('/contents/'+CPATH);
+ if(r.status===404){const rr=await gh('');if(rr.ok)return{sha:null,data:null};throw new Error(ghErr(rr))}
+ if(!r.ok)throw new Error(ghErr(r));
+ const j=await r.json();let data=null;try{data=JSON.parse(b64d(j.content||''))}catch(_){}
+ return{sha:j.sha,data};
+}
+function setCS(st){cState=st;
+ const ic=$('#cloudI');if(ic){ic.className='cloudI '+(cloudOn()?st||'ok':'off');ic.setAttribute('aria-label',!cloudOn()?'Backup na nuvem desligado':st==='err'?'Problema no backup':st==='busy'||st==='wait'?'Salvando na nuvem':'Tudo salvo na nuvem')}
+ const el=$('#cStat');if(!el)return;
+ el.className='cstat '+st;
+ el.innerHTML=st==='busy'?'Salvando na nuvem…':st==='wait'?(C.err===netErr?esc(netErr):'Alterações novas: salvando em instantes…'):st==='err'?esc(C.err||'Não consegui salvar.'):'Tudo salvo na nuvem'+(C.lastOkAt?' · último backup '+esc(fmtWhen(C.lastOkAt)):'');
+}
+async function cloudPush(){
+ if(!cloudOn()||cBusy)return;clearTimeout(cTimer);
+ if(!navigator.onLine){C.err=netErr;saveC();setCS('wait');return}
+ cBusy=true;setCS('busy');const ver=S.updatedAt;
+ const body=sha=>JSON.stringify({message:'Backup '+new Date().toLocaleString('pt-BR'),content:b64e(JSON.stringify(S,null,1)),...(sha?{sha}:{})});
+ try{
+  let r=await gh('/contents/'+CPATH,{method:'PUT',body:body(C.sha)});
+  if(r.status===409||r.status===422){const g=await cloudGet();C.sha=g.sha;r=await gh('/contents/'+CPATH,{method:'PUT',body:body(C.sha)})}
+  if(!r.ok)throw new Error(ghErr(r));
+  const j=await r.json();C.sha=j.content&&j.content.sha;C.lastSyncAt=ver;C.lastOkAt=Date.now();C.err='';C.dirty=S.updatedAt!==ver;saveC();cBusy=false;
+  if(C.dirty)cloudQueue(true);else setCS('ok');
+ }catch(e){cBusy=false;C.dirty=true;C.err=e instanceof TypeError?netErr:(e.message||'Não consegui salvar.');saveC();setCS(C.err===netErr?'wait':'err')}
+}
+function cloudQueue(keep){if(!cloudOn())return;if(!keep){C.dirty=true;saveC()}clearTimeout(cTimer);cTimer=setTimeout(cloudPush,6000);if(!cBusy)setCS('wait')}
+function applyRemote(d){snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};if(!Array.isArray(S.boxes))S.boxes=defBoxes();
+ C.lastSyncAt=S.updatedAt;C.dirty=false;C.err='';saveC();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCS('ok')}
+async function cloudCheck(force){
+ if(!cloudOn()||cBusy)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();
+ if(!navigator.onLine){if(C.dirty){C.err=netErr;setCS('wait')}return}
+ try{const g=await cloudGet();C.sha=g.sha;saveC();const d=g.data;
+  if(d&&Array.isArray(d.items)&&(d.updatedAt||0)>(C.lastSyncAt||0)&&d.updatedAt!==S.updatedAt){
+   if(!((S.updatedAt||0)>(C.lastSyncAt||0))){applyRemote(d);toast('Atualizado com a versão da nuvem',true);return}
+   const v=await ask('Duas versões diferentes','A da nuvem é de '+fmtWhen(d.updatedAt)+' ('+d.items.length+' itens). A deste aparelho é de '+fmtWhen(S.updatedAt)+' ('+S.items.length+' itens). Qual você quer manter?',[{t:'Usar a da nuvem',v:'cloud',cls:'pri'},{t:'Manter a deste aparelho',v:'local'}]);
+   if(v==='cloud'){applyRemote(d);toast('Versão da nuvem carregada',true)}else if(v==='local')cloudPush();
+   return}
+  if(C.dirty||!d)cloudPush();else{C.err='';saveC();setCS('ok')}
+ }catch(e){C.err=e instanceof TypeError?netErr:e.message;saveC();setCS(C.err===netErr?'wait':'err')}
+}
+function renderCloud(){
+ const B=$('#cloudBox');if(!B)return;
+ if(!cloudOn()){
+  B.innerHTML=`<h3>Backup automático na nuvem</h3>
+  <p>Liga uma vez e pronto: cada mudança é salva sozinha num repositório privado do seu GitHub. Se perder o celular ou apagar o app, é só conectar de novo e tudo volta.</p>
+  <details class="more"><summary>Como criar a chave (uma vez só) <span style="color:var(--mute);font-weight:500">passo a passo</span></summary>
+   <ol class="steps">
+    <li>Crie um repositório <b>privado</b> chamado <b>agenda-dados</b>: <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>.</li>
+    <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">criar chave (fine-grained token)</a>. Nome: <b>Agenda</b>. Validade: a maior que aparecer.</li>
+    <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b>agenda-dados</b>.</li>
+    <li>Em <b>Permissions → Repository permissions</b>, ache <b>Contents</b> e mude para <b>Read and write</b>.</li>
+    <li>Toque em <b>Generate token</b>, copie a chave (começa com <b>github_pat_</b>) e cole aqui embaixo.</li>
+   </ol></details>
+  <div class="field"><label for="cRepo">Repositório</label><input class="inp" id="cRepo" value="${esc(C.repo||'faria4/agenda-dados')}" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+  <div class="field"><label for="cTok">Chave do GitHub</label><input class="inp" id="cTok" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+  <div class="btns"><button class="btn pri" id="cConn">Conectar e fazer o primeiro backup</button></div>
+  <p class="cstat err" id="cConnErr" hidden style="margin:10px 0 0"></p>`;
+  return}
+ B.innerHTML=`<h3>Backup automático na nuvem</h3>
+  <p class="cstat" id="cStat"></p>
+  <p>Salvando em <b>${esc(C.repo)}</b> (privado). Cada backup fica guardado no histórico do GitHub, então dá para voltar a uma versão antiga se precisar.</p>
+  <div class="btns"><button class="btn pri" id="cNow">Fazer backup agora</button><button class="btn" id="cPull">Puxar da nuvem</button></div>
+  <div class="btns" style="margin-top:8px"><a class="btn" href="https://github.com/${esc(C.repo)}/commits" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Ver versões antigas</a><button class="btn dng" id="cOff">Desconectar</button></div>`;
+ setCS(cState||'ok');
+}
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('#cConn,#cNow,#cPull,#cOff');if(!t)return;
+ if(t.id==='cConn'){
+  const repo=$('#cRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,''),tok=$('#cTok').value.trim(),er=$('#cConnErr');
+  const fail=m=>{er.hidden=false;er.textContent=m;t.disabled=false;t.textContent='Conectar e fazer o primeiro backup'};
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return fail('Escreva o repositório assim: seu-usuario/agenda-dados');
+  if(tok.length<20)return fail('Cole a chave inteira (começa com github_pat_).');
+  if(repo.toLowerCase()==='faria4/agenda')return fail('Use um repositório privado separado (ex.: faria4/agenda-dados). O repositório do app é público.');
+  t.disabled=true;t.textContent='Conectando…';er.hidden=true;
+  const old={...C};C={repo,token:tok};
+  try{
+   const rr=await gh('');if(!rr.ok)throw new Error(ghErr(rr));
+   const info=await rr.json();if(!info.private){C=old;return fail('Esse repositório está público. Para proteger seus dados, deixe ele privado (Settings → Danger Zone → Change visibility) e tente de novo.')}
+   const g=await cloudGet();C.sha=g.sha;saveC();
+   if(g.data&&Array.isArray(g.data.items)&&g.data.items.length){
+    const v=await ask('Já tem um backup na nuvem','Ele é de '+fmtWhen(g.data.updatedAt)+' e tem '+g.data.items.length+' itens. O que você quer fazer?',[{t:'Trazer o backup da nuvem para cá',v:'cloud',cls:'pri'},{t:'Substituir pelo que está neste aparelho',v:'local'}]);
+    if(!v){C=old;saveC();return fail('Conexão cancelada.')}
+    if(v==='cloud'){applyRemote(g.data);renderCloud();toast('Backup da nuvem carregado',true);return}
+   }
+   renderCloud();await cloudPush();toast(C.err?C.err:'Backup na nuvem ligado!');
+  }catch(err){C=old;saveC();fail(err instanceof TypeError?'Sem internet ou o GitHub não respondeu. Tente de novo.':err.message)}
+  return}
+ if(t.id==='cNow'){await cloudPush();toast(C.err?'Não consegui salvar agora':'Backup feito');return}
+ if(t.id==='cPull'){t.disabled=true;
+  try{const g=await cloudGet();t.disabled=false;if(!g.data||!Array.isArray(g.data.items)){toast('Ainda não tem backup na nuvem');return}
+   const ok=await ask('Puxar da nuvem?','Troca o que está neste aparelho pelo backup de '+fmtWhen(g.data.updatedAt)+' ('+g.data.items.length+' itens).',[{t:'Puxar da nuvem',v:1,cls:'pri'}]);
+   if(ok){applyRemote(g.data);toast('Backup da nuvem carregado',true)}}
+  catch(err){t.disabled=false;toast(err instanceof TypeError?'Sem internet agora':err.message)}
+  return}
+ if(t.id==='cOff'){const ok=await ask('Desconectar o backup?','Seus dados continuam neste aparelho e o backup que já está no GitHub não é apagado. Só para de salvar sozinho.',[{t:'Desconectar',v:1,cls:'dng'}]);
+  if(ok){C={};saveC();setCS('');renderCloud();toast('Backup na nuvem desligado')}}
+});
+addEventListener('online',()=>{if(C.dirty)cloudPush()});
+document.addEventListener('visibilitychange',()=>{if(!cloudOn())return;if(document.hidden){if(C.dirty)cloudPush()}else cloudCheck()});
+
 /* toast + dialog */
 let tt;
 function toast(msg,undo){$('#toastT').textContent=msg;$('#toastB').textContent=undo?'Desfazer':'';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?5000:2200)}
@@ -982,7 +1106,7 @@ $('#bImport').onclick=async()=>{let d;try{d=JSON.parse($('#impTxt').value)}catch
 $('#bClearDone').onclick=async()=>{const t=today(),n=S.items.filter(i=>i.kind==='once'&&i.date<t).length;if(!n){toast('Não há compromissos passados');return}
  const ok=await ask('Limpar '+n+' compromisso'+(n>1?'s':'')+' passado'+(n>1?'s':'')+'?','A rotina não é afetada.',[{t:'Limpar',v:1,cls:'dng'}]);if(!ok)return;
  snap();S.items=S.items.filter(i=>!(i.kind==='once'&&i.date<t));for(const k of['done','skip','order'])for(const d in S[k])if(d<addD(t,-7))delete S[k][d];save();render();toast('Limpo',true)};
-$('#bReset').onclick=async()=>{const ok=await ask('Apagar tudo?','Rotina, compromissos e marcações serão apagados deste aparelho.',[{t:'Apagar tudo',v:1,cls:'dng'}]);if(!ok)return;
+$('#bReset').onclick=async()=>{const ok=await ask('Apagar tudo?','Rotina, compromissos e marcações serão apagados deste aparelho'+(cloudOn()?' e do backup na nuvem (as versões antigas continuam no histórico do GitHub).':'.'),[{t:'Apagar tudo',v:1,cls:'dng'}]);if(!ok)return;
  snap();const keep={name:S.name,accent:S.accent,theme:S.theme};S={v:1,...keep,items:[],done:{},skip:{},order:{}};save();render();toast('Tudo apagado',true)};
 
 /* atualiza o "Agora" a cada 30 s e vira o dia sozinho */
@@ -990,7 +1114,7 @@ let lastDay=today();
 setInterval(()=>{const t=today();if(t!==lastDay){if(sel===lastDay)sel=t;lastDay=t;render()}else{renderHeader();if(view==='hoje'&&sel===t)renderDay()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
-route();
+route();setCS(cState);setTimeout(()=>cloudCheck(true),600);
 
 /* funciona offline quando hospedado (GitHub Pages) */
 try{if('serviceWorker' in navigator&&/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
