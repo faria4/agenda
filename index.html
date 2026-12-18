@@ -1108,7 +1108,9 @@ function openNode(t,id){
  if(t==='f'){ntCur=id;pendNote=null}else{const n=nOf(id);if(!n)return;ntCur=n.folder||'';pendNote=id}
  if(view==='notas'){render();scrollTo(0,0);if(pendNote){openNote(pendNote);pendNote=null}}else location.hash='#notas';
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();e.stopPropagation();const[t,id]=b.dataset.open.split(':');openNode(t,id)},true);
+/* nota aberta pela barra da rotina: a flechinha de voltar leva de volta para a rotina */
+let noteBack=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;e.preventDefault();e.stopPropagation();const[t,id]=b.dataset.open.split(':');noteBack=t==='n'&&b.closest('#rtPanel')?{d:sel}:null;openNode(t,id)},true);
 
 function renderNotas(){
  const W=$('#ntWrap');if(ntCur&&!fOf(ntCur))ntCur='';
@@ -1142,7 +1144,7 @@ async function delFolder(f){
 $('#ntWrap').addEventListener('click',async e=>{
  const t=e.target;let b;
  if(b=t.closest('[data-nf]')){ntCur=b.dataset.nf;render();scrollTo(0,0);return}
- if(b=t.closest('[data-nn]'))return openNote(b.dataset.nn);
+ if(b=t.closest('[data-nn]')){noteBack=null;return openNote(b.dataset.nn)}
  if(b=t.closest('[data-nfl]')){const f=flOf(b.dataset.nfl);return f&&isPdf(f)?openPdf(f):openFile(b.dataset.nfl)}
  if(b=t.closest('[data-li]')){const it=S.items.find(x=>x.id===b.dataset.li);if(it)openView(it,nextOcc(it));return}
  if(t.closest('#nNewF')){const n=await promptName('Nova pasta'+(fOf(ntCur)?' em “'+fOf(ntCur).name+'”':''),'','Criar pasta');if(!n)return;snap();S.folders.push({id:uid(),name:n,parent:ntCur,created:Date.now()});save();render();toast('Pasta criada');return}
@@ -1166,7 +1168,7 @@ $('#ntWrap').addEventListener('change',async e=>{
 
 /* editor de nota */
 let edNote=null,edT;
-function newNote(){snap();const n={id:uid(),folder:ntCur,title:'',body:'',created:Date.now(),updated:Date.now()};S.notes.push(n);save();openNote(n.id,true)}
+function newNote(){noteBack=null;snap();const n={id:uid(),folder:ntCur,title:'',body:'',created:Date.now(),updated:Date.now()};S.notes.push(n);save();openNote(n.id,true)}
 function openNote(id,isNew){const n=nOf(id);if(!n)return;edNote=n;
  $('#nedPath').textContent=['Notas',...pathOf(n.folder).map(f=>f.name)].join(' › ');
  $('#nedT').value=n.title||'';$('#nedB').value=n.body||'';paintNedLinks();
@@ -1181,7 +1183,7 @@ $('#nedT').addEventListener('input',nedInput);$('#nedB').addEventListener('input
 function closeNote(){if(!edNote)return;clearTimeout(edT);const n=edNote;
  if(!n.title.trim()&&!n.body.trim()&&!linkedItems('n',n.id).length){S.notes=S.notes.filter(x=>x!==n)}
  save();edNote=null;$('#ned').classList.remove('on');document.body.classList.remove('noscroll');document.activeElement&&document.activeElement.blur();render()}
-$('#nedBack').onclick=closeNote;
+$('#nedBack').onclick=()=>{const nb=noteBack;noteBack=null;closeNote();if(nb){sel=nb.d;if(view!=='hoje')location.hash='#hoje';setTimeout(()=>setRt(true),60)}};
 $('#ned').addEventListener('click',async e=>{
  const b=e.target.closest('[data-li2]');if(b){const it=S.items.find(x=>x.id===b.dataset.li2);if(it){closeNote();openView(it,nextOcc(it))}return}
  if(e.target.closest('#nedAtt')){pickItem({t:'n',id:edNote.id},paintNedLinks);return}
