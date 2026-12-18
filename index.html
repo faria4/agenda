@@ -411,7 +411,7 @@ body.hj main.wrap{padding-right:44px}
  </div>
  <div class="field"><span class="flabel">Caixinha</span><div class="cats" id="fBox"></div></div>
  <div class="field"><span class="flabel">Ícone</span><div class="icp" id="fCat"></div></div>
- <div class="field"><span class="flabel">Notas e pastas anexadas</span><div class="atts" id="fAtt" style="margin:0"></div></div>
+ <div class="field"><span class="flabel">Anexos (notas, pastas e arquivos)</span><div class="atts" id="fAtt" style="margin:0"></div></div>
  <div class="field"><label for="fNotes">Anotação (opcional)</label><textarea class="inp" id="fNotes" rows="2" maxlength="400" placeholder="Sala, link, o que levar…"></textarea></div>
  <div class="note" id="fNote" hidden>Este item se repete: a mudança vale para todas as vezes em que ele aparece.</div>
  <div class="btns" id="fDelWrap"><button type="button" class="btn dng" id="fDel" hidden>Excluir</button></div>
@@ -490,7 +490,7 @@ body.noscroll{overflow:hidden}
 .fvp{margin:6px 0 4px;color:var(--mute);font-size:14px}
 .fvp img{display:block;max-width:100%;max-height:50vh;margin:0 auto;border-radius:14px}
 .tg2 em.okc{background:#d6f5ec;color:#0b6b5a}
-#pk{z-index:48}#pkScrim{z-index:47}#fv{z-index:44}#fvScrim{z-index:43}
+#pk{z-index:48}#pkScrim{z-index:47}#fv{z-index:50}#fvScrim{z-index:49}
 #pk h3{font-size:19px;margin-bottom:4px}
 </style>
 <div class="ned" id="ned" role="dialog" aria-label="Nota"><div class="in">
@@ -501,7 +501,7 @@ body.noscroll{overflow:hidden}
  <textarea class="bdy" id="nedB" placeholder="Escreva aqui…"></textarea>
 </div></div>
 <style>
-.pdfv{position:fixed;inset:0;z-index:42;background:#3a3b40;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.pdfv{position:fixed;inset:0;z-index:46;background:#3a3b40;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .pdfv.on{transform:none;visibility:visible}
 .pbar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2);position:relative;z-index:1}
 .pbar button{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;flex:none;font:700 20px/1 Inter,sans-serif}
@@ -1082,7 +1082,10 @@ const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
 const bufB64=buf=>{const b=new Uint8Array(buf);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
 const persistLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const fOf=id=>S.folders.find(f=>f.id===id),nOf=id=>S.notes.find(n=>n.id===id),flOf=id=>S.files.find(f=>f.id===id);
-const nodeOf=a=>a&&(a.t==='f'?fOf(a.id):a.t==='n'?nOf(a.id):null);
+const nodeOf=a=>a&&(a.t==='f'?fOf(a.id):a.t==='n'?nOf(a.id):a.t==='a'?flOf(a.id):null);
+/* anexos: f = pasta, n = nota, a = arquivo (PDF, foto...) */
+const attIcon=(a,n)=>a.t==='f'?'folder':a.t==='n'?'note':fIcon(n);
+const attName=(a,n)=>a.t==='n'?(n.title||'Nota sem título'):n.name;
 const attsOf=i=>(i.att||[]).filter(nodeOf);
 const pathOf=id=>{const r=[];let f=fOf(id),g=0;while(f&&g++<50){r.unshift(f);f=fOf(f.parent)}return r};
 const descF=id=>{const s=new Set([id]);let ch=true;while(ch){ch=false;for(const f of S.folders)if(!s.has(f.id)&&s.has(f.parent)){s.add(f.id);ch=true}}return s};
@@ -1100,10 +1103,11 @@ const NI={
 };
 const ni=(k,s=20,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${NI[k]}</svg>`;
 const fIcon=f=>/^image\//.test(f.type)?'img':'file';
-const attChip=a=>{const n=nodeOf(a);if(!n)return '';return `<button type="button" class="achip" data-open="${a.t}:${esc(a.id)}">${ni(a.t==='f'?'folder':'note',15,2.2)}<span>${esc(a.t==='f'?n.name:(n.title||'Nota sem título'))}</span></button>`};
+const attChip=a=>{const n=nodeOf(a);if(!n)return '';return `<button type="button" class="achip" data-open="${a.t}:${esc(a.id)}">${ni(attIcon(a,n),15,2.2)}<span>${esc(attName(a,n))}</span></button>`};
 
 let ntCur='',pendNote=null;
 function openNode(t,id){
+ if(t==='a'){const f=flOf(id);if(!f)return;return isPdf(f)?openPdf(f):openFile(id)} // arquivo abre por cima, sem sair da tela
  closeView();setRt(false);
  if(t==='f'){ntCur=id;pendNote=null}else{const n=nOf(id);if(!n)return;ntCur=n.folder||'';pendNote=id}
  if(view==='notas'){render();scrollTo(0,0);if(pendNote){openNote(pendNote);pendNote=null}}else location.hash='#notas';
@@ -1157,13 +1161,15 @@ $('#ntWrap').addEventListener('click',async e=>{
   if(v==='del')delFolder(f);
  }
 });
-$('#ntWrap').addEventListener('change',async e=>{
- if(e.target.id!=='nFile')return;const list=[...e.target.files];e.target.value='';let n=0;
+async function addFiles(list,folder){const ids=[];
  for(const f of list){if(f.size>MAXF){toast('“'+f.name+'” passa de 20 MB e não foi adicionado');continue}
   try{const id=uid(),buf=await f.arrayBuffer();await idb.put(id,{buf,type:f.type||'application/octet-stream'});
-   S.files.push({id,name:f.name,type:f.type||'application/octet-stream',size:f.size,folder:ntCur,created:Date.now(),up:false});n++}
+   S.files.push({id,name:f.name,type:f.type||'application/octet-stream',size:f.size,folder:folder||'',created:Date.now(),up:false});ids.push(id)}
   catch(err){toast('Não consegui guardar “'+f.name+'” neste aparelho')}}
- if(n){save();render();toast(n+(n>1?' arquivos adicionados':' arquivo adicionado')+(cloudOn()?' · enviando para o backup':''))}
+ if(ids.length)save();return ids}
+$('#ntWrap').addEventListener('change',async e=>{
+ if(e.target.id!=='nFile')return;const list=[...e.target.files];e.target.value='';const n=(await addFiles(list,ntCur)).length;
+ if(n){render();toast(n+(n>1?' arquivos adicionados':' arquivo adicionado')+(cloudOn()?' · enviando para o backup':''))}
 });
 
 /* editor de nota */
@@ -1206,13 +1212,14 @@ let fvUrl='';
 async function openFile(id){const f=flOf(id);if(!f)return;
  const B=$('#fvBody');$('#fv').classList.add('on');$('#fvScrim').classList.add('on');
  B.innerHTML=`<div class="vwH"><span class="ic" style="background:var(--ink);color:var(--bg)">${ni(fIcon(f),22)}</span><div class="tg2"><em>${fsize(f.size)}</em><em class="${f.up?'okc':''}">${f.up?'Salvo no GitHub':cloudOn()?'Enviando para o backup…':'Só neste aparelho'}</em></div><button class="x" data-fv="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></div><h2 class="vwT">${esc(f.name)}</h2><div id="fvPrev" class="fvp">Carregando…</div>
- <div class="btns">${isPdf(f)&&!pdfOn?'<button class="btn pri" data-fv="read">Ler o PDF aqui</button>':''}<button class="btn ${isPdf(f)&&!pdfOn?'':'pri'}" data-fv="share">${isPdf(f)?'Compartilhar / salvar':'Abrir / compartilhar'}</button><button class="btn" data-fv="mv">Mover</button><button class="btn dng" data-fv="del">Excluir</button></div>`;
+ <div class="btns">${isPdf(f)&&!pdfOn?'<button class="btn pri" data-fv="read">Ler o PDF aqui</button>':''}<button class="btn ${isPdf(f)&&!pdfOn?'':'pri'}" data-fv="share">${isPdf(f)?'Compartilhar / salvar':'Abrir / compartilhar'}</button><button class="btn" data-fv="att">Anexar a um compromisso</button><button class="btn" data-fv="mv">Mover</button><button class="btn dng" data-fv="del">Excluir</button></div>${(l=>l.length?`<div class="atts" style="margin:14px 0 0"><small style="width:100%;color:var(--mute)">Anexado em</small>${l.map(i=>`<span class="achip">${esc(i.title)}</span>`).join('')}</div>`:'')(linkedItems('a',f.id))}`;
  try{const blob=await getBlob(f);if(fvUrl)URL.revokeObjectURL(fvUrl);fvUrl=URL.createObjectURL(blob);
   $('#fvPrev').innerHTML=/^image\//.test(f.type)?`<img src="${fvUrl}" alt="">`:isPdf(f)?'':`<p>Toque em “Abrir / compartilhar” para ver o arquivo ou salvar no app Arquivos.</p>`}
  catch(err){$('#fvPrev').innerHTML=`<p class="cstat err">${esc(err instanceof TypeError?'Sem internet para baixar o arquivo agora.':err.message)}</p>`}
  $('#fvBody').onclick=async e=>{const b=e.target.closest('[data-fv]');if(!b)return;const a=b.dataset.fv;
   if(a==='close')return closeFile();
   if(a==='read'){closeFile();return openPdf(f)}
+  if(a==='att'){closeFile();return pickItem({t:'a',id:f.id})}
   if(a==='share'){try{const blob=await getBlob(f),file=new File([blob],f.name,{type:f.type});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]}).catch(()=>{})}
     else{const u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=f.name;l.target='_blank';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}}
@@ -1278,15 +1285,20 @@ function closePk(){$('#pk').classList.remove('on');$('#pkScrim').classList.remov
 function paintPk(){
  const subs=S.folders.filter(f=>(f.parent||'')===pkAt&&f.id!==pkOpt.exclude).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
  const notes=pkMode==='attach'?S.notes.filter(n=>(n.folder||'')===pkAt).sort((a,b)=>(b.updated||0)-(a.updated||0)):[];
+ const files=pkMode==='attach'?S.files.filter(f=>(f.folder||'')===pkAt).sort((a,b)=>a.name.localeCompare(b.name,'pt')):[];
  const cur=fOf(pkAt);
- $('#pkBody').innerHTML=`<h3><span>${pkMode==='move'?'Mover para…':'Anexar nota ou pasta'}</span><button type="button" class="x" data-pk="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></h3>
+ $('#pkBody').innerHTML=`<h3><span>${pkMode==='move'?'Mover para…':'Anexar nota, pasta ou arquivo'}</span><button type="button" class="x" data-pk="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></h3>
  <nav class="crumb"><button data-pkf="">Notas</button>${pathOf(pkAt).map(f=>`${ni('chev',14,2.4)}<button data-pkf="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</nav>
  <ul class="nlist">${subs.map(f=>`<li class="pkr"><button class="nrow" data-pkf="${esc(f.id)}"><i>${ni('folder',20)}</i><span><b>${esc(f.name)}</b><small>Abrir</small></span><em>${ni('chev',16,2.4)}</em></button>${pkMode==='attach'?`<button class="chip acc" data-pks="f:${esc(f.id)}">Anexar</button>`:''}</li>`).join('')}
- ${notes.map(n=>`<li><button class="nrow" data-pks="n:${esc(n.id)}"><i>${ni('note',20)}</i><span><b>${esc(n.title||'Nota sem título')}</b><small>Toque para anexar</small></span></button></li>`).join('')}</ul>
- ${!subs.length&&!notes.length?`<p class="fhint" style="text-align:center;padding:18px 0">${S.folders.length||S.notes.length?'Nada aqui dentro.':'Você ainda não tem pastas nem notas. Crie na aba Notas.'}</p>`:''}
+ ${notes.map(n=>`<li><button class="nrow" data-pks="n:${esc(n.id)}"><i>${ni('note',20)}</i><span><b>${esc(n.title||'Nota sem título')}</b><small>Toque para anexar</small></span></button></li>`).join('')}
+ ${files.map(f=>`<li><button class="nrow" data-pks="a:${esc(f.id)}"><i>${ni(fIcon(f),20)}</i><span><b>${esc(f.name)}</b><small>${fsize(f.size)} · toque para anexar</small></span></button></li>`).join('')}</ul>
+ ${!subs.length&&!notes.length&&!files.length?`<p class="fhint" style="text-align:center;padding:18px 0">${S.folders.length||S.notes.length||S.files.length?'Nada aqui dentro.':(pkMode==='attach'?'Nada aqui ainda. Envie um arquivo pelo botão abaixo.':'Você ainda não tem pastas.')}</p>`:''}
+ ${pkMode==='attach'?`<label class="btn" style="width:100%;margin-top:10px">${ni('up',18)}Enviar um arquivo do celular${cur?' para “'+esc(cur.name)+'”':''}<input type="file" id="pkFile" multiple hidden></label>`:''}
  <div class="btns" style="margin-top:14px">${pkMode==='move'?`<button class="btn pri" data-pks="m:${esc(pkAt)}">Mover para ${cur?'“'+esc(cur.name)+'”':'Notas (início)'}</button>`:cur?`<button class="btn pri" data-pks="f:${esc(cur.id)}">Anexar a pasta “${esc(cur.name)}”</button>`:''}</div>`;
 }
 $('#pkScrim').onclick=closePk;
+$('#pkBody').addEventListener('change',async e=>{if(e.target.id!=='pkFile'||pkMode!=='attach')return;const list=[...e.target.files];e.target.value='';const cb=pkCb;
+ const ids=await addFiles(list,pkAt);if(!ids.length)return;closePk();for(const id of ids)cb&&cb({t:'a',id});render();toast(ids.length>1?ids.length+' arquivos anexados':'Arquivo anexado')});
 $('#pkBody').onclick=e=>{let b;
  if(e.target.closest('[data-pk="close"]'))return closePk();
  if(b=e.target.closest('[data-pks]')){const[t,id]=b.dataset.pks.split(':');const cb=pkCb;closePk();cb&&cb(t==='m'?id:{t,id});return}
@@ -1365,8 +1377,8 @@ function openSheet(item,preset={}){
 function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');document.activeElement&&document.activeElement.blur();if(reopenRt){reopenRt=false;if(view==='hoje')setTimeout(()=>setRt(true),250)}}
 $('#scrim').onclick=closeSheet;$('#shClose').onclick=closeSheet;
 $('#fKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='once'){if(fk!=='once')lastRep=fk;fk='once'}else if(fk==='once')fk=lastRep;paintSheet()};
-function paintAtt(){$('#fAtt').innerHTML=fatt.map((a,k)=>{const n=nodeOf(a);return `<button type="button" class="achip" data-fa="${k}">${ni(a.t==='f'?'folder':'note',15,2.2)}<span>${esc(a.t==='f'?n.name:(n.title||'Nota sem título'))}</span><b class="rm" aria-label="Remover">×</b></button>`}).join('')+`<button type="button" class="achip add" data-fa="+">+ Anexar nota ou pasta</button>`}
-$('#fAtt').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;if(b.dataset.fa==='+'){pickNode('attach',node=>{if(!fatt.some(a=>a.t===node.t&&a.id===node.id))fatt.push(node);paintAtt()});return}if(e.target.closest('.rm')){fatt.splice(+b.dataset.fa,1);paintAtt()}else{const a=fatt[+b.dataset.fa];closeSheet();openNode(a.t,a.id)}};
+function paintAtt(){$('#fAtt').innerHTML=fatt.map((a,k)=>{const n=nodeOf(a);return `<button type="button" class="achip" data-fa="${k}">${ni(attIcon(a,n),15,2.2)}<span>${esc(attName(a,n))}</span><b class="rm" aria-label="Remover">×</b></button>`}).join('')+`<button type="button" class="achip add" data-fa="+">+ Anexar nota, pasta ou arquivo</button>`}
+$('#fAtt').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;if(b.dataset.fa==='+'){pickNode('attach',node=>{if(!fatt.some(a=>a.t===node.t&&a.id===node.id))fatt.push(node);paintAtt()});return}if(e.target.closest('.rm')){fatt.splice(+b.dataset.fa,1);paintAtt()}else{const a=fatt[+b.dataset.fa];if(a.t!=='a')closeSheet();openNode(a.t,a.id)}};
 $('#fLane').onclick=e=>{const b=e.target.closest('button');if(b){flane=b.dataset.v;paintSheet()}};
 $('#fFreq').onclick=e=>{const b=e.target.closest('button');if(b){fk=lastRep=b.dataset.f;paintSheet()}};
 $('#fDate').addEventListener('change',paintSheet);
