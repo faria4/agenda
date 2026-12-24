@@ -115,6 +115,8 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
   <div><h2 id="dayTitle">Hoje</h2><p id="daySub"></p></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="chip" id="goToday" hidden>Ir para hoje</button><a class="chip" href="#proximos" id="goMonth" style="text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/></svg>Mês</a><button class="chip" id="sortTime" hidden>Ordenar por horário</button></div>
  </div>
+ <div id="gaNote"></div>
+ <a class="gaS" id="gaStrip" href="#garagem" hidden></a>
  <div id="sampleBanner"></div>
  <ul class="list" id="list"></ul>
 </section>
@@ -185,6 +187,56 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .more[open] summary{margin-bottom:12px}
 .more .inp{background:var(--card)}
 </style>
+<style>
+.pic{display:block}.pic svg{display:block;width:100%;height:auto}
+.lock .pic{filter:grayscale(1) brightness(.55);opacity:.45}
+:root[data-theme=dark] .lock .pic{filter:grayscale(1) brightness(1.1);opacity:.4}
+.gaS{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:12px;text-decoration:none;color:inherit}
+.gaS b{font:700 19px/1.1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.gaS small{display:block;font-size:13px;color:var(--mute);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gaB{display:block;height:7px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:8px}
+.gaB i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .4s}
+.gaN{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px;font-size:14px}
+.gaN h3{font-size:16px;margin-bottom:6px}.gaN p{margin:0 0 4px;color:var(--mute)}.gaN p b{color:var(--ink)}
+.gaN .btn{height:40px;margin-top:8px;width:100%}
+.gaT{background:#17181d;color:#fff;border-radius:26px;padding:20px;margin-top:18px}
+.gaT .lb{font-size:13px;font-weight:600;opacity:.75}
+.gaT .sc{font:800 46px/1 Sora,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 4px}
+.gaT .un{font-size:15px;opacity:.85}
+.gaT .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+.gaT .st b{display:block;font:700 18px/1.1 Sora,sans-serif}.gaT .st small{font-size:12px;opacity:.75;display:block;margin-top:3px;line-height:1.3}
+.gaD{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
+.gaD:first-of-type{border-top:0;padding-top:0}.gaD:last-child{padding-bottom:0}
+.gaD b{display:block;font-weight:600}.gaD small{display:block;font-size:13px;color:var(--mute)}
+.gaD em{font:700 16px Sora,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;text-align:right}.gaD em small{font:500 12px Inter,sans-serif}
+.gaG{width:100%;text-align:left;display:block}
+.gaG .r{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.gaG .pic{width:min(250px,80%);margin:0 auto 8px}
+.gaG .r b{font:700 17px/1.2 Sora,sans-serif;overflow-wrap:anywhere}.gaG .r span{font-size:13px;color:var(--mute);white-space:nowrap}
+.gaF{display:grid;gap:10px;margin:22px 0 12px}
+.gaF .quick{margin:0}
+.gaF .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gaF select{height:44px;width:100%;border-radius:14px;border:0;background:var(--card);box-shadow:var(--shadow);padding:0 12px;font-size:16px}
+.gaL{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gaC{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;position:relative}
+.gaC .pic{margin:6px 0 8px}
+.gaC b{font-weight:600;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.gaC small{font-size:13px;color:var(--mute)}
+.gaC em{font:700 14px Sora,sans-serif;margin-top:auto;padding-top:6px;font-variant-numeric:tabular-nums}
+.gaC i{position:absolute;top:10px;right:10px;color:var(--acc)}.gaC i svg{width:18px;height:18px;display:block}
+.gaP .pic{max-width:320px;margin:0 auto 10px}
+.gaP dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.gaP dl div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.gaP dt{font-size:12px;color:var(--mute);font-weight:600}.gaP dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.gaA{display:grid;gap:9px}
+.gaA div{display:grid;grid-template-columns:minmax(0,1fr) 38% 22px;gap:10px;align-items:center;font-size:14px}
+.gaA .gaB{margin:0}.gaA b{text-align:right;font-variant-numeric:tabular-nums}
+.gaR{margin:0;padding-left:18px;font-size:14px;display:grid;gap:7px;color:var(--mute)}.gaR b{color:var(--ink)}
+.ptRow{display:flex;justify-content:space-between;align-items:center;gap:12px}.ptRow b{display:block;font-weight:600;font-size:15px}.ptRow small{font-size:13px;color:var(--mute)}.ptRow .tg{flex:none}
+.ptRow .tg{height:32px}
+body.ga .fab{display:none}
+</style>
+<section class="view" id="v-garagem"><div id="gaWrap"></div></section>
 <section class="view" id="v-caixinhas"><div id="bxWrap"></div></section>
 
 <section class="view" id="v-rotina">
@@ -332,20 +384,21 @@ body.hj main.wrap{padding-right:44px}
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}
-.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 72px repeat(2,minmax(0,1fr));align-items:center;background:var(--card);border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:6px;pointer-events:auto;border:1px solid var(--line)}
+.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--card);border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:6px;pointer-events:auto;border:1px solid var(--line)}
 .tabs a{height:54px;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:18px}
 .tabs a svg{width:23px;height:23px}
 .tabs a.on{color:var(--acc)}
-.fab{width:62px;height:62px;border-radius:22px;background:var(--acc);color:#fff;display:grid;place-items:center;margin:-26px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fab{width:62px;height:62px;border-radius:22px;background:var(--acc);color:#fff;display:grid;place-items:center;position:fixed;right:max(16px,calc(50% - 294px));bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:20;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .fab svg{width:30px;height:30px}
 </style>
 <div class="tabs"><nav>
  <a href="#hoje" data-t="hoje" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>Hoje</a>
  <a href="#proximos" data-t="proximos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="16.5" cy="13" r="1.2"/><circle cx="7.5" cy="17" r="1.2"/><circle cx="12" cy="17" r="1.2"/></g></svg>Calendário</a>
- <button class="fab" id="fab" aria-label="Novo item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+ <a href="#garagem" data-t="garagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v-4l2.2-1L7.5 7h9l2.3 4.5 2.2 1v4z"/><path d="M5.5 11.5h13"/><circle cx="7.5" cy="17" r="1.8" fill="var(--card)"/><circle cx="16.500" cy="17" r="1.8" fill="var(--card)"/></svg>Garagem</a>
  <a href="#caixinhas" data-t="caixinhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>Caixinhas</a>
  <a href="#notas" data-t="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10l3 3v15H6z"/><path d="M4 7h3M4 12h3M4 17h3M10 9h6M10 13h6M10 17h4"/></svg>Notas</a>
  </nav></div>
+<button class="fab" id="fab" aria-label="Novo item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s}
@@ -410,6 +463,7 @@ body.hj main.wrap{padding-right:44px}
   <div class="field"><label for="fEnd">Termina</label><input class="inp" type="time" id="fEnd"></div>
  </div>
  <div class="field"><span class="flabel">Caixinha</span><div class="cats" id="fBox"></div></div>
+ <div class="field"><div class="ptRow"><div><b>Vale pontos na Garagem</b><small>Se não for feito no dia, perde pontos</small></div><button type="button" class="tg" id="fPt" role="switch" aria-label="Vale pontos na Garagem"></button></div></div>
  <div class="field"><span class="flabel">Ícone</span><div class="icp" id="fCat"></div></div>
  <div class="field"><span class="flabel">Anexos (notas, pastas e arquivos)</span><div class="atts" id="fAtt" style="margin:0"></div></div>
  <div class="field"><label for="fNotes">Anotação (opcional)</label><textarea class="inp" id="fNotes" rows="2" maxlength="400" placeholder="Sala, link, o que levar…"></textarea></div>
@@ -521,12 +575,16 @@ body.noscroll{overflow:hidden}
 </div>
 <div class="scrim" id="fvScrim"></div>
 <div class="sheet vw" id="fv" role="dialog" aria-label="Arquivo"><div class="grab"></div><div id="fvBody"></div></div>
+<div class="scrim" id="gaScrim"></div>
+<div class="sheet vw" id="gaSheet" role="dialog" aria-modal="true" aria-label="Ficha do carro"><div class="grab"></div><div id="gaBody"></div></div>
 <div class="scrim" id="pkScrim"></div>
 <div class="sheet" id="pk" role="dialog" aria-label="Escolher"><div class="grab"></div><div id="pkBody"></div></div>
 <div class="scrim" id="dlgScrim"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="btns" id="dlgB"></div></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB"></button></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hl" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><linearGradient id="gl" x2=".6" y2="1"><stop stop-color="#bfe0f5" stop-opacity=".6"/><stop offset=".6" stop-color="#bfe0f5" stop-opacity=".05"/></linearGradient></defs></svg>
+<script src="carros.js"></script>
 <script>
 {
 const KEY='agenda-faria-v1';
@@ -606,7 +664,7 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.items))S=seed();
 if(!Array.isArray(S.boxes))S.boxes=defBoxes();
-function fixS(){for(const k of['folders','notes','files'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.boxes))S.boxes=defBoxes();for(const k of['done','skip','order'])S[k]=S[k]||{};if(!Array.isArray(S.rtOrder))S.rtOrder=[]}
+function fixS(){for(const k of['folders','notes','files'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.boxes))S.boxes=defBoxes();for(const k of['done','skip','order'])S[k]=S[k]||{};if(!Array.isArray(S.rtOrder))S.rtOrder=[];if(!S.g||typeof S.g!=='object')S.g={};for(const k of['fav','log'])if(!Array.isArray(S.g[k]))S.g[k]=[]}
 fixS();
 const boxOf=id=>S.boxes.find(b=>b.id===id);
 const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
@@ -645,7 +703,7 @@ const flushSave=()=>{if(!saveT)return;clearTimeout(saveT);saveT=0;try{localStora
 const save=()=>{S.updatedAt=Date.now();if(!saveT){saveT=-1;requestAnimationFrame(()=>{if(saveT===-1)saveT=setTimeout(flushSave,0)})}cloudQueue()};
 addEventListener('pagehide',flushSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
 let undoSnap=null;
-const snap=()=>{undoSnap=JSON.stringify(S)};
+const snap=()=>{gaCommit();undoSnap=JSON.stringify(S)};
 
 let sel=today(), view='hoje';
 
@@ -669,6 +727,134 @@ const isDone=(d,id)=>(S.done[d]||[]).includes(id);
 const inRt=i=>i.kind!=='once'&&(i.lane?i.lane==='rt':i.kind==='routine');
 const agendaFor=d=>itemsFor(d).filter(i=>!inRt(i));
 const rotinaFor=d=>applyOrder(itemsFor(d).filter(inRt).sort(byStart),S.rtOrder);
+
+/* ===== Garagem: a pontuação é o nível da pessoa; libera todo carro que vale até ela =====
+   S.g guarda só os dias já fechados. Um dia fecha no fim do dia seguinte.
+   Ganhos aparecem na hora; perdas entram quando o dia fecha. */
+const GA0='2026-12-24';/* primeiro dia que conta */
+const GR={dia:100,perda:50,quebra:50,semana:200,mes:1000,estepe:3};
+const gaOk=typeof CARROS!=='undefined';
+const nf=n=>Math.round(n).toLocaleString('pt-BR');
+const ptOn=i=>i.pt??i.kind!=='yearly';
+function gaDay(d){
+ let w=0,wd=0,n=0,dn=0;
+ for(const i of itemsFor(d)){if(!ptOn(i))continue;const f=isDone(d,i.id);
+  if(!f&&i.created&&ds(new Date(i.created))>d)continue;/* criado depois: não cobra */
+  const k=i.kind==='once'?2:1;w+=k;n++;if(f){wd+=k;dn++}}
+ const p=w?wd/w:0;return{n,dn,gain:Math.round(GR.dia*p),loss:w?Math.round(GR.perda*(1-p)):0,full:n>0&&dn===n};
+}
+const gaBonus=k=>k%30===0?GR.mes:(k%30)%7===0?GR.semana:0;
+/* conta a partir do último dia gravado, sem alterar nada */
+function gaCalc(){
+ const g=S.g,t=today(),y=addD(t,-1);let total=g.total||0,run=g.run||0,sp=g.sp||'',through=g.through||addD(GA0,-1);const log=[];
+ let d=addD(through,1);if(d<GA0)d=GA0;
+ for(;d<y;d=addD(d,1)){const x=gaDay(d);let bonus=0,brk=0,used=0;
+  if(x.n){if(x.full){run++;bonus=gaBonus(run)}
+   else if(run>=GR.estepe&&sp!==d.slice(0,7)){sp=d.slice(0,7);used=1}
+   else{if(run)brk=GR.quebra;run=0}
+   total=Math.max(0,total+x.gain+bonus-x.loss-brk);log.push({d,gain:x.gain,loss:x.loss,bonus,brk,used,dn:x.dn,n:x.n,total})}
+  through=d}
+ let live=total,lr=run,ok=true;const open=[];
+ for(const o of[y,t]){if(o<GA0||o<=through)continue;const x=gaDay(o);let bonus=0;if(x.full){lr++;if(ok)bonus=gaBonus(lr)}else if(x.n)ok=false;live+=x.gain+bonus;open.push({d:o,...x,bonus})}
+ return{total,run,sp,through,log,live,liveRun:lr,open};
+}
+const gaScore=()=>gaCalc().live;
+function gaCommit(){const c=gaCalc();if(c.through===(S.g.through||''))return;Object.assign(S.g,{total:c.total,run:c.run,sp:c.sp,through:c.through,log:[...S.g.log,...c.log].slice(-60)})}
+const gaN=s=>{let k=0;for(const c of CARROS.L){if(c.pt>s)break;k++}return k};
+const gaGoal=s=>{const g=CARROS.by.get(S.g.goal);return g&&g.pt>s?g:CARROS.L.find(c=>c.pt>s)||CARROS.L[CARROS.L.length-1]};
+const pls=(n,a,b)=>nf(n)+' '+(n===1?a:b);
+
+/* aviso ao marcar */
+function gaTicked(b,d,it,msg){
+ const a=gaScore(),df=a-b,out=[];if(msg)out.push(msg);
+ if(!ptOn(it))out.push(msg?'':'Este item não vale pontos');
+ else if(d>today())out.push('Os pontos entram no dia '+dm(d));
+ else if(d<addD(today(),-1))out.push('Esse dia já fechou: os pontos não mudam');
+ else{out.push((df>=0?'+':'−')+pls(Math.abs(df),'ponto','pontos'));
+  if(gaOk&&df>0){const nw=CARROS.L.filter(c=>c.pt>b&&c.pt<=a);if(nw.length)out.push('Liberou '+nw[nw.length-1].nm+(nw.length>1?' e mais '+(nw.length-1):''))}}
+ toast(out.filter(Boolean).join(' · '));
+}
+
+/* aviso de dia fechado (guardado só neste aparelho) */
+const GK='agenda-faria-garagem';let gaReady=false,gaSeen=null;
+try{gaSeen=JSON.parse(localStorage.getItem(GK))}catch(e){}
+const gaSaveSeen=()=>{try{localStorage.setItem(GK,JSON.stringify(gaSeen))}catch(e){}};
+const gaLog=c=>[...S.g.log,...c.log];
+function gaNotice(c){
+ if(gaReady){
+  if(!gaSeen){gaSeen={through:c.through,live:c.live};gaSaveSeen()}
+  else if(c.through>gaSeen.through){const days=gaLog(c).filter(x=>x.d>gaSeen.through);
+   gaSeen={through:c.through,live:c.live,note:days.length?{from:gaSeen.live,days:days.slice(-14)}:gaSeen.note};gaSaveSeen()}
+  else if(gaSeen.live!==c.live){gaSeen.live=c.live;gaSaveSeen()}
+ }
+ const n=gaSeen&&gaSeen.note,el=$('#gaNote');if(!n){el.innerHTML='';return}
+ const sum=k=>n.days.reduce((a,x)=>a+x[k],0),gain=sum('gain'),bon=sum('bonus'),out=sum('loss')+sum('brk'),lost=CARROS.L.filter(x=>x.pt>c.live&&x.pt<=n.from).reverse();
+ const one=n.days.length===1,x=n.days[0];
+ el.innerHTML=`<div class="gaN"><h3>${one?'O dia '+dm(x.d)+' fechou':n.days.length+' dias fecharam'}</h3>
+  <p>${one?`Você fez <b>${x.dn} de ${x.n}</b>. `:''}Ganhou <b>${nf(gain+bon)}</b>${bon?' (com combo)':''} e perdeu <b>${nf(out)}</b>${sum('brk')?', com a sequência quebrada':''}.</p>
+  ${sum('used')?'<p>O <b>estepe do mês</b> salvou sua sequência.</p>':''}
+  ${lost.length?`<p>Ficou sem acesso a <b>${esc(lost[0].nm)}</b>${lost.length>1?' e mais '+pls(lost.length-1,'carro','carros'):''}. Recupere os pontos para ter de volta.</p>`:''}
+  <button class="btn" id="gaNoteX">Entendi</button></div>`;
+}
+
+const gaDayLbl=o=>o.d===today()?'Hoje':'Ontem';
+let gaTab='on',gaQ='',gaBody='',gaBr='',gaMax=30;
+const BODY=[['','Todos os tipos'],['hatch,mini','Hatches e minis'],['sedan','Sedãs'],['fast','Cupês de 4 portas'],['wagon','Peruas'],['suv,suvc,suvg','SUVs'],['jeep','Jipes'],['pickup','Caminhonetes'],['coupe','Cupês'],['conv,spider','Conversíveis'],['super','Supercarros'],['hyper','Hypercarros'],['van,furg','Vans e furgões'],['track','Carros de pista'],['trator','Tratores']];
+const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"/></svg>';
+function gaRender(){
+ const st=$('#gaStrip');if(!gaOk){st.hidden=true;if(view==='garagem')$('#gaWrap').innerHTML='<div class="empty" style="margin-top:18px"><h3>O catálogo não carregou</h3>Abra o app de novo com internet.</div>';return}
+ const c=gaCalc(),g=gaGoal(c.live);gaNotice(c);
+ const left=Math.max(0,g.pt-c.live);
+ st.hidden=false;st.classList.toggle('lock',left>0);
+ st.innerHTML=CARROS.pic(g.sh,g.col)+`<div><b>${pls(c.live,'ponto','pontos')}</b><small>${left?'Faltam '+nf(left)+' para '+esc(g.nm):'Catálogo completo'}</small><span class="gaB"><i style="width:${Math.min(100,c.live/g.pt*100)}%"></i></span></div>`;
+ if(view==='garagem')gaPage(c,g,left);
+}
+function gaPage(c,g,left){
+ const W=$('#gaWrap'),n=gaN(c.live),r=c.liveRun,sp=c.sp===today().slice(0,7);
+ const nx=[1,2,3,4,5,6,7,8,9,10].map(k=>r+k).find(k=>gaBonus(k));
+ const log=gaLog(c).slice(-14).reverse();
+ if(!$('#gaTop'))W.innerHTML=`<div id="gaTop"></div><div class="gaF"><div class="seg" id="gaSeg"><button data-g="on">Liberados</button><button data-g="off">Bloqueados</button><button data-g="fav">Favoritos</button></div>
+  <div class="quick"><input id="gaQ" type="search" placeholder="Buscar carro" aria-label="Buscar carro" autocomplete="off" enterkeyhint="search"></div>
+  <div class="two"><select id="gaBody1" aria-label="Tipo de carro">${BODY.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('')}</select><select id="gaBr" aria-label="Marca"><option value="">Todas as marcas</option>${[...new Set(CARROS.L.map(x=>x.br))].sort((a,b)=>a.localeCompare(b)).map(b=>`<option>${esc(b)}</option>`).join('')}</select></div></div>
+  <div id="gaList"></div><div id="gaEnd"></div>`;
+ $('#gaTop').innerHTML=`<div class="gaT"><div class="lb">Sua pontuação</div><div class="sc">${nf(c.live)}</div><div class="un">${nf(n)} de ${nf(CARROS.L.length)} carros liberados</div>
+   <div class="st"><div><b>${pls(r,'dia','dias')}</b><small>de sequência</small></div><div><b>+${nf(gaBonus(nx))}</b><small>em ${pls(nx-r,'dia completo','dias completos')}</small></div><div><b>${sp?'Usado':'1 livre'}</b><small>estepe do mês</small></div></div></div>
+  <div class="box">${c.open.slice().reverse().map(o=>`<button class="gaD" data-gd="${o.d}"><span><b>${gaDayLbl(o)}: ${o.n?o.dn+' de '+o.n+' feitos':'nada que valha pontos'}</b><small>${!o.n?'Não ganha nem perde':o.full?'Dia completo':gaDayLbl(o)==='Ontem'?`Ainda dá para marcar até o fim de hoje. Se ficar assim, perde ${nf(o.loss)}`:`Se ficar assim, perde ${nf(o.loss)} quando o dia fechar`}</small></span><em>+${nf(o.gain+o.bonus)}<small>pontos</small></em></button>`).join('')}</div>
+  <div class="box ${left?'lock':''}"><button class="gaG" data-gc="${esc(g.id)}">${CARROS.pic(g.sh,g.col)}<span class="r"><b>${esc(g.nm)}</b><span>${nf(c.live)} de ${nf(g.pt)}</span></span><span class="gaB"><i style="width:${Math.min(100,c.live/g.pt*100)}%"></i></span></button><p style="margin:10px 0 0">${CARROS.by.get(S.g.goal)===g?'Seu carro-alvo.':'Próximo carro a liberar. Para escolher outro alvo, toque em um carro bloqueado.'}</p></div>`;
+ $('#gaEnd').innerHTML=(log.length?`<details class="box fold"><summary><h3>Dias fechados</h3></summary><div style="height:12px"></div>${log.map(x=>{const v=x.gain+x.bonus-x.loss-x.brk;return `<div class="gaD"><span><b>${WD[pd(x.d).getDay()]}, ${dm(x.d)}</b><small>${x.dn} de ${x.n} feitos${x.bonus?' · combo +'+nf(x.bonus):''}${x.brk?' · sequência quebrada':''}${x.used?' · estepe usado':''}</small></span><em>${v<0?'−':'+'}${nf(Math.abs(v))}<small>ficou em ${nf(x.total)}</small></em></div>`}).join('')}</details>`:'')
+  +`<details class="box fold"><summary><h3>Como funcionam os pontos</h3></summary><div style="height:12px"></div><ul class="gaR"><li>Um dia completo vale <b>100 pontos</b>, divididos entre os itens do dia. Compromisso de um dia só vale o dobro de um item da rotina.</li><li>O que não for feito tira <b>metade</b> do que valeria.</li><li>Cada 7 dias completos seguidos dão <b>+200</b>; 30 seguidos dão <b>+1.000</b>.</li><li>Um dia incompleto quebra a sequência e tira mais <b>50</b>.</li><li>Uma vez por mês, o <b>estepe</b> salva sozinho uma sequência de 3 dias ou mais.</li><li>O dia fecha no <b>fim do dia seguinte</b>. Até lá, dá para marcar o que esqueceu.</li><li>Os pontos não são gastos. Se caírem, os carros acima deles ficam bloqueados até você recuperar.</li><li>Dia sem itens não conta. Itens anuais, como aniversários, não valem pontos, e você pode mudar isso ao editar cada item.</li></ul></details>`;
+ document.querySelectorAll('#gaSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===gaTab));
+ gaList(c.live);
+}
+function gaList(s){
+ const q=norm(gaQ.trim()),bs=gaBody?gaBody.split(','):null;
+ let a=CARROS.L.filter(c=>(gaTab==='fav'?S.g.fav.includes(c.id):gaTab==='on'?c.pt<=s:c.pt>s)&&(!q||norm(c.nm).includes(q))&&(!bs||bs.includes(c.sh))&&(!gaBr||c.br===gaBr));
+ if(gaTab!=='off')a.reverse();
+ $('#gaList').innerHTML=a.length?`<div class="sec" style="margin-top:0">${pls(a.length,'carro','carros')}<span>${gaTab==='off'?'do mais perto ao mais difícil':'do mais valioso ao mais simples'}</span></div><div class="gaL">${a.slice(0,gaMax).map(c=>{const ok=c.pt<=s;return `<button class="gaC${ok?'':' lock'}" data-gc="${esc(c.id)}">${CARROS.pic(c.sh,c.col)}${S.g.fav.includes(c.id)?`<i>${HEART}</i>`:''}<b>${esc(c.nm)}</b><small>${nf(c.hp)} hp · ${esc(c.mo)}</small><em>${ok?nf(c.pt)+' pontos':'Faltam '+nf(c.pt-s)}</em></button>`}).join('')}</div>${a.length>gaMax?'<button class="btn" id="gaMore" style="width:100%;margin-top:12px">Mostrar mais</button>':''}`
+ :`<div class="empty"><h3>${gaTab==='fav'&&!q&&!bs&&!gaBr?'Nenhum favorito ainda':gaTab==='on'&&!q&&!bs&&!gaBr?'Nenhum carro liberado ainda':'Nenhum carro encontrado'}</h3>${gaTab==='fav'&&!q&&!bs&&!gaBr?'Abra um carro liberado e toque em Favoritar.':gaTab==='on'&&!q&&!bs&&!gaBr?'Marque os itens do dia: o primeiro carro sai com '+CARROS.L[0].pt+' pontos.':'Tente outro nome, tipo ou marca.'}</div>`;
+}
+let gaCar=null;
+function gaOpen(id){gaCar=CARROS.by.get(id);if(!gaCar)return;gaPaint();$('#gaSheet').scrollTop=0;$('#gaSheet').classList.add('on');$('#gaScrim').classList.add('on')}
+function gaClose(){$('#gaSheet').classList.remove('on');$('#gaScrim').classList.remove('on');gaCar=null}
+function gaPaint(){
+ const c=gaCar,s=gaScore(),ok=c.pt<=s,fav=S.g.fav.includes(c.id),goal=S.g.goal===c.id;
+ $('#gaBody').innerHTML=`<div class="gaP"><div class="${ok?'':'lock'}">${CARROS.pic(c.sh,c.col)}</div><h2 class="vwT" style="margin-bottom:4px">${esc(c.nm)}</h2><p style="margin:0 0 14px;color:var(--mute)">${ok?'Liberado':'Bloqueado: faltam '+pls(c.pt-s,'ponto','pontos')}</p>
+ <dl><div><dt>Vale</dt><dd>${nf(c.pt)} pontos</dd></div><div><dt>${c.used?'Preço de mercado':'Preço de mercado, novo'}</dt><dd>US$ ${nf(c.p)}</dd></div><div><dt>Potência</dt><dd>${nf(c.hp)} hp</dd></div><div><dt>Motor</dt><dd>${esc(c.mo)}</dd></div><div><dt>Anos</dt><dd>${c.y0===c.y1?c.y0:c.y0+' a '+c.y1}</dd></div><div><dt>Marca</dt><dd>${esc(c.br)}</dd></div></dl>
+ <div class="gaA">${CARROS.FE.map((n,k)=>`<div><span>${n}</span><span class="gaB"><i style="width:${c.f[k]*10}%"></i></span><b>${c.f[k]}</b></div>`).join('')}</div>
+ <div class="btns">${ok?`<button class="btn ${fav?'':'pri'}" data-ga="fav">${fav?'Tirar dos favoritos':'Favoritar'}</button>`:`<button class="btn ${goal?'':'pri'}" data-ga="goal">${goal?'Tirar do alvo':'Definir como alvo'}</button>`}${!ok&&fav?'<button class="btn" data-ga="fav">Tirar dos favoritos</button>':''}<button class="btn" data-ga="x">Fechar</button></div></div>`;
+}
+$('#gaScrim').onclick=gaClose;
+$('#gaBody').onclick=e=>{const b=e.target.closest('[data-ga]');if(!b)return;const a=b.dataset.ga,c=gaCar;if(a==='x')return gaClose();
+ snap();if(a==='fav'){const h=S.g.fav.includes(c.id);S.g.fav=h?S.g.fav.filter(x=>x!==c.id):[...S.g.fav,c.id];toast(h?'Saiu dos favoritos':'Nos favoritos')}
+ else{const h=S.g.goal===c.id;S.g.goal=h?null:c.id;toast(h?'Alvo removido':'Novo alvo: '+c.nm)}
+ save();render();gaPaint()};
+$('#gaNote').onclick=e=>{if(e.target.closest('#gaNoteX')){delete gaSeen.note;gaSaveSeen();$('#gaNote').innerHTML=''}};
+$('#gaWrap').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-gc]'))return gaOpen(b.dataset.gc);
+ if(b=q('[data-gd]')){sel=b.dataset.gd;location.hash='hoje';return}
+ if(b=q('[data-g]')){gaTab=b.dataset.g;gaMax=30;gaRender();return}
+ if(q('#gaMore')){gaMax+=60;gaList(gaScore())}});
+$('#gaWrap').addEventListener('input',e=>{const t=e.target;if(t.id==='gaQ')gaQ=t.value;else if(t.id==='gaBody1')gaBody=t.value;else if(t.id==='gaBr')gaBr=t.value;else return;gaMax=30;gaList(gaScore())});
 
 function timeLbl(i){if(!i.start)return isRep(i)&&i.kind!=='routine'?'Dia todo':'Sem horário';return fmtT(i.start)+(i.end?' – '+fmtT(i.end):'')}
 
@@ -806,11 +992,11 @@ function boxEdit(b,cb){
   if(a.dataset.a==='del'){close();ask('Excluir a caixinha “'+b.name+'”?','Os itens dela continuam na sua agenda, só saem da caixinha.',[{t:'Excluir caixinha',v:1,cls:'dng'}]).then(ok=>{if(!ok)return;snap();S.boxes=S.boxes.filter(x=>x!==b);S.items.forEach(i=>{if(i.box===b.id)i.box=''});curBox=null;save();render();toast('Caixinha excluída',true)})}
  };
 }
-function render(){applyLook();renderHeader();renderWeek();renderDay();renderRtPanel();if(view==='proximos'){renderCal();renderUp()}if(view==='rotina')renderRt();if(view==='caixinhas')renderBx();if(view==='ajustes')renderSet();if(view==='busca')renderBusca();if(view==='notas')renderNotas()}
+function render(){applyLook();gaRender();renderHeader();renderWeek();renderDay();renderRtPanel();if(view==='proximos'){renderCal();renderUp()}if(view==='rotina')renderRt();if(view==='caixinhas')renderBx();if(view==='ajustes')renderSet();if(view==='busca')renderBusca();if(view==='notas')renderNotas()}
 
 function route(){
- const h=(location.hash||'#hoje').slice(1);const nv=['hoje','proximos','caixinhas','rotina','busca','notas','ajustes'].includes(h)?h:'hoje';if(nv!==view)curBox=null;view=nv;
- if(view!=='hoje')setRt(false);closeView();closePdf();if(edNote&&view!=='notas')closeNote();$('#rtTab').hidden=view!=='hoje';document.body.classList.toggle('hj',view==='hoje');
+ const h=(location.hash||'#hoje').slice(1);const nv=['hoje','proximos','garagem','caixinhas','rotina','busca','notas','ajustes'].includes(h)?h:'hoje';if(nv!==view)curBox=null;view=nv;
+ if(view!=='hoje')setRt(false);closeView();closePdf();if(edNote&&view!=='notas')closeNote();$('#rtTab').hidden=view!=='hoje';document.body.classList.toggle('hj',view==='hoje');document.body.classList.toggle('ga',view==='garagem');gaClose();
  if(view==='proximos'){calM=sel.slice(0,7);calPick=sel}
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===view));
@@ -871,9 +1057,9 @@ function setRt(o){rtOpen=o;RP.style.transition='';RP.style.transform='';RS.style
 $('#rtTab').onclick=()=>setRt(true);$('#rtClose').onclick=()=>setRt(false);RS.onclick=()=>setRt(false);
 $('#rtItems').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const id=b.closest('.rr').dataset.id,it=S.items.find(x=>x.id===id);if(!it)return;
  if(b.dataset.r==='edit'){setRt(false);reopenRt=true;setTimeout(()=>openSheet(it),120);return}
- const arr=S.done[sel]=S.done[sel]||[];snap();
+ const arr=S.done[sel]=S.done[sel]||[];snap();const g0=gaScore();
  if(arr.includes(id))S.done[sel]=arr.filter(x=>x!==id);else{arr.push(id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
- save();render();const r=rotinaFor(sel);if(r.length&&r.every(i=>isDone(sel,i.id)))toast('Rotina completa!')};
+ save();render();const r=rotinaFor(sel);gaTicked(g0,sel,it,isDone(sel,id)&&r.length&&r.every(i=>isDone(sel,i.id))?'Rotina completa!':'')};
 $('#rtAdd').onclick=()=>{setRt(false);reopenRt=true;setTimeout(()=>openSheet(null,{kind:'routine',days:[0,1,2,3,4,5,6]}),120)};
 /* arrastar com o dedo: da direita para a esquerda abre, ao contrário fecha */
 {let g=null;
@@ -936,7 +1122,7 @@ $('#vwScrim').onclick=closeView;
 $('#vwBody').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const i=vwItem,d=vwDay;
  if(b.dataset.v==='close')return closeView();
  if(b.dataset.v==='edit'){closeView();if(d&&view==='hoje')sel=d;openSheet(i);return}
- if(b.dataset.v==='done'){const arr=S.done[d]=S.done[d]||[];snap();if(arr.includes(i.id))S.done[d]=arr.filter(x=>x!==i.id);else{arr.push(i.id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(i.contact&&(!i.last||i.last<d)&&d<=today())i.last=d}
+ if(b.dataset.v==='done'){const arr=S.done[d]=S.done[d]||[];snap();const g0=gaScore();setTimeout(()=>gaTicked(g0,d,i),0);if(arr.includes(i.id))S.done[d]=arr.filter(x=>x!==i.id);else{arr.push(i.id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(i.contact&&(!i.last||i.last<d)&&d<=today())i.last=d}
   save();render();paintView()}};
 
 /* buscar */
@@ -995,7 +1181,7 @@ async function cloudPush(){
  }catch(e){cBusy=false;C.dirty=true;C.err=e instanceof TypeError?netErr:(e.message||'Não consegui salvar.');saveC();setCS(C.err===netErr?'wait':'err')}
 }
 function cloudQueue(keep){if(!cloudOn())return;if(!keep){C.dirty=true;saveC()}clearTimeout(cTimer);cTimer=setTimeout(cloudPush,6000);if(!cBusy)setCS('wait')}
-function applyRemote(d){snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};fixS();
+function applyRemote(d){snap();S={...seed(),g:S.g,...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};fixS();
  C.lastSyncAt=S.updatedAt;C.dirty=false;C.err='';saveC();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();setCS('ok')}
 async function cloudCheck(force){
  if(!cloudOn()||cBusy)return;if(!force&&Date.now()-lastCheck<60000)return;lastCheck=Date.now();
@@ -1347,12 +1533,13 @@ function ask(title,text,buttons){return new Promise(res=>{$('#dlgT').textContent
 $('#dlgScrim').onclick=()=>{const c=document.querySelector('#dlgB [data-k="-1"],#dlgB [data-a="cancel"]');c&&c.click()};
 
 /* sheet */
-let endTouched=false,fatt=[],flane=null,lastRep='routine',editing=null,fk='once',fdays=[],fcat='pessoal',fbox='';
+let fpt=null,endTouched=false,fatt=[],flane=null,lastRep='routine',editing=null,fk='once',fdays=[],fcat='pessoal',fbox='';
 $('#fCat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}" style="background:${c.c}" aria-label="Ícone ${c.n}">${svg(c.i,2.2)}</button>`).join('');
 $('#fDays').innerHTML=[1,2,3,4,5,6,0].map(w=>`<button type="button" data-w="${w}" aria-label="${WD[w]}">${WL[w]}</button>`).join('');
 function paintBox(){$('#fBox').innerHTML=`<button type="button" data-b="" class="${fbox?'':'on'}">Nenhuma</button>`+S.boxes.map(b=>`<button type="button" data-b="${esc(b.id)}" class="${fbox===b.id?'on':''}"><i style="background:${b.color}"></i>${esc(b.name)}</button>`).join('')+`<button type="button" data-b="+">+ Nova</button>`}
 $('#fFreq').innerHTML=FREQ.map(([k,n])=>`<button type="button" data-f="${k}">${n}</button>`).join('');
 function paintSheet(){
+ {const v=fpt??fk!=='yearly';$('#fPt').classList.toggle('on',v);$('#fPt').setAttribute('aria-checked',v)}
  $('#fDateLbl').textContent=fk==='once'?'Dia':fk==='yearly'?'Data (repete todo ano)':'Começa em';
  $('#wrapFreq').hidden=fk==='once';$('#wrapLane').hidden=fk==='once';
  {const ef=flane||(fk==='routine'?'rt':'ag');document.querySelectorAll('#fLane button').forEach(b=>b.classList.toggle('on',b.dataset.v===ef))}
@@ -1365,7 +1552,7 @@ function paintSheet(){
  document.querySelectorAll('#fCat button').forEach(b=>b.classList.toggle('on',b.dataset.c===fcat));
 }
 function openSheet(item,preset={}){
- editing=item||null;
+ editing=item||null;fpt=item&&item.pt!=null?item.pt:null;
  const i=item||{title:'',kind:'once',date:sel,days:[pd(sel).getDay()],start:'',end:'',cat:'pessoal',notes:'',...preset};
  $('#shTitle').textContent=item?'Editar':'Novo item';
  $('#fTitle').value=i.title;$('#fDate').value=i.date||sel;$('#fStart').value=i.start;$('#fEnd').value=i.end;$('#fNotes').value=i.notes;
@@ -1379,6 +1566,7 @@ $('#scrim').onclick=closeSheet;$('#shClose').onclick=closeSheet;
 $('#fKind').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='once'){if(fk!=='once')lastRep=fk;fk='once'}else if(fk==='once')fk=lastRep;paintSheet()};
 function paintAtt(){$('#fAtt').innerHTML=fatt.map((a,k)=>{const n=nodeOf(a);return `<button type="button" class="achip" data-fa="${k}">${ni(attIcon(a,n),15,2.2)}<span>${esc(attName(a,n))}</span><b class="rm" aria-label="Remover">×</b></button>`}).join('')+`<button type="button" class="achip add" data-fa="+">+ Anexar nota, pasta ou arquivo</button>`}
 $('#fAtt').onclick=e=>{const b=e.target.closest('[data-fa]');if(!b)return;if(b.dataset.fa==='+'){pickNode('attach',node=>{if(!fatt.some(a=>a.t===node.t&&a.id===node.id))fatt.push(node);paintAtt()});return}if(e.target.closest('.rm')){fatt.splice(+b.dataset.fa,1);paintAtt()}else{const a=fatt[+b.dataset.fa];if(a.t!=='a')closeSheet();openNode(a.t,a.id)}};
+$('#fPt').onclick=()=>{fpt=!(fpt??fk!=='yearly');paintSheet()};
 $('#fLane').onclick=e=>{const b=e.target.closest('button');if(b){flane=b.dataset.v;paintSheet()}};
 $('#fFreq').onclick=e=>{const b=e.target.closest('button');if(b){fk=lastRep=b.dataset.f;paintSheet()}};
 $('#fDate').addEventListener('change',paintSheet);
@@ -1400,7 +1588,7 @@ $('#sheet').onsubmit=e=>{
  const title=$('#fTitle').value.trim();if(!title){$('#fTitle').focus();return}
  if(fk==='routine'&&!fdays.length){toast('Escolha pelo menos um dia da semana');return}
  let st=$('#fStart').value,en=$('#fEnd').value;if(en&&!st)en='';if(st&&en&&mins(en)<=mins(st))en='';
- const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane,box:fbox};
+ const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane,box:fbox};if(fpt!=null)data.pt=fpt;
  snap();
  if(editing){Object.assign(editing,data);delete editing.sample;toast('Alterações salvas')}
  else{S.items.push({id:uid(),active:true,created:Date.now(),...data});toast(fk==='once'?'Compromisso adicionado':fk==='routine'?'Adicionado à rotina':'Adicionado: '+repLbl({kind:fk}).toLowerCase())}
@@ -1432,10 +1620,10 @@ document.querySelector('main').addEventListener('click',e=>{
  const act=b.dataset.act;
  if(act==='edit'){if(li.dataset.d&&view==='hoje')sel=li.dataset.d;openSheet(it)}
  if(act==='view')openView(it,li.dataset.d||nextOcc(it));
- if(act==='done'){const d=li.dataset.d||sel,arr=S.done[d]=S.done[d]||[];snap();
-  if(arr.includes(id))S.done[d]=arr.filter(x=>x!==id);else{arr.push(id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(it.contact&&(!it.last||it.last<d)&&d<=today()){it.last=d;toast('Último contato atualizado',true)}}
-  save();render()}
- if(act==='pause'){it.active=it.active===false;save();render();toast(it.active?'Ativado de novo':'Pausado — não aparece nos dias')}
+ if(act==='done'){const d=li.dataset.d||sel,arr=S.done[d]=S.done[d]||[];snap();const g0=gaScore();
+  if(arr.includes(id))S.done[d]=arr.filter(x=>x!==id);else{arr.push(id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(it.contact&&(!it.last||it.last<d)&&d<=today()){it.last=d}}
+  save();render();gaTicked(g0,d,it)}
+ if(act==='pause'){gaCommit();it.active=it.active===false;save();render();toast(it.active?'Ativado de novo':'Pausado — não aparece nos dias')}
 });
 $('#days').onclick=e=>{const b=e.target.closest('.day');if(b){sel=b.dataset.d;render()}};
 $('#wPrev').onclick=()=>{sel=addD(sel,-7);render()};
@@ -1475,19 +1663,19 @@ $('#impFile').onchange=async e=>{const f=e.target.files[0];if(f){$('#impTxt').va
 $('#bImport').onclick=async()=>{let d;try{d=JSON.parse($('#impTxt').value)}catch(_){toast('Esse texto não é uma cópia válida');return}
  if(!d||!Array.isArray(d.items)){toast('Esse texto não é uma cópia válida');return}
  const ok=await ask('Restaurar a cópia?','Isso troca tudo que está no app agora pela cópia ('+d.items.length+' itens).',[{t:'Restaurar',v:1,cls:'pri'}]);if(!ok)return;
- snap();S={...seed(),...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};fixS();save();$('#impTxt').value='';render();toast('Cópia restaurada',true)};
+ snap();S={...seed(),g:S.g,...d,done:d.done||{},skip:d.skip||{},order:d.order||{}};fixS();save();$('#impTxt').value='';render();toast('Cópia restaurada',true)};
 $('#bClearDone').onclick=async()=>{const t=today(),n=S.items.filter(i=>i.kind==='once'&&i.date<t).length;if(!n){toast('Não há compromissos passados');return}
  const ok=await ask('Limpar '+n+' compromisso'+(n>1?'s':'')+' passado'+(n>1?'s':'')+'?','A rotina não é afetada.',[{t:'Limpar',v:1,cls:'dng'}]);if(!ok)return;
  snap();S.items=S.items.filter(i=>!(i.kind==='once'&&i.date<t));for(const k of['done','skip','order'])for(const d in S[k])if(d<addD(t,-7))delete S[k][d];save();render();toast('Limpo',true)};
-$('#bReset').onclick=async()=>{const ok=await ask('Apagar tudo?','Rotina, compromissos, notas e marcações serão apagados deste aparelho'+(cloudOn()?' e do backup na nuvem (as versões antigas continuam no histórico do GitHub).':'.'),[{t:'Apagar tudo',v:1,cls:'dng'}]);if(!ok)return;
- snap();const keep={name:S.name,accent:S.accent,theme:S.theme};S={v:1,...keep,items:[],done:{},skip:{},order:{}};fixS();save();render();toast('Tudo apagado',true)};
+$('#bReset').onclick=async()=>{const ok=await ask('Apagar tudo?','Rotina, compromissos, notas e marcações serão apagados deste aparelho'+(cloudOn()?' e do backup na nuvem (as versões antigas continuam no histórico do GitHub).':'.')+' Os pontos da Garagem ficam.',[{t:'Apagar tudo',v:1,cls:'dng'}]);if(!ok)return;
+ snap();const keep={name:S.name,accent:S.accent,theme:S.theme,g:S.g};S={v:1,...keep,items:[],done:{},skip:{},order:{}};fixS();save();render();toast('Tudo apagado',true)};
 
 /* atualiza o "Agora" a cada 30 s e vira o dia sozinho */
 let lastDay=today();
 setInterval(()=>{const t=today();if(t!==lastDay){if(sel===lastDay)sel=t;lastDay=t;render()}else{renderHeader();if(view==='hoje'&&sel===t)renderDay()}},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 
-route();setCS(cState);setTimeout(()=>cloudCheck(true),600);loadPdfLib.warm();
+route();setCS(cState);setTimeout(async()=>{try{await cloudCheck(true)}finally{gaReady=true;render()}},600);loadPdfLib.warm();
 
 /* funciona offline quando hospedado (GitHub Pages) */
 try{if('serviceWorker' in navigator&&/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}

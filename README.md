@@ -9,3 +9,6 @@ App pessoal de agenda e rotina, feito para o celular.
 4. iPhone (Safari): Compartilhar → **Adicionar à Tela de Início**. Android (Chrome): menu ⋮ → **Instalar app**.
 
 Os dados ficam salvos no próprio celular. Use **Ajustes → Copiar meus dados** para fazer backup.
+
+## Garagem
+Cada item feito dá pontos e a pontuação libera carros do catálogo (`carros.js`). As regras ficam no começo do bloco "Garagem" do `index.html` (constante `GR`).
