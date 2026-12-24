@@ -12,3 +12,6 @@ Os dados ficam salvos no próprio celular. Use **Ajustes → Copiar meus dados**
 
 ## Garagem
 Cada item feito dá pontos e a pontuação libera carros do catálogo (`carros.js`). As regras ficam no começo do bloco "Garagem" do `index.html` (constante `GR`).
+
+## Academia
+Item fixo da rotina, em destaque na tela Hoje. Cada treino guarda a intensidade e quanto foi concluído (0 a 100%), e os pontos são a multiplicação dos dois.

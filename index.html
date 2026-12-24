@@ -117,10 +117,36 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
  </div>
  <div id="gaNote"></div>
  <a class="gaS" id="gaStrip" href="#garagem" hidden></a>
+ <div id="gyCard"></div>
  <div id="sampleBanner"></div>
  <ul class="list" id="list"></ul>
 </section>
 
+<style>
+/* academia: item fixo da rotina, em destaque */
+.gy{background:#15161a;color:#fff;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.gy .gyT{display:grid;grid-template-columns:50px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.gy .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--acc);color:#fff}
+.gy .ic svg{width:27px;height:27px}
+.gy b{display:block;font:700 20px/1.15 Sora,sans-serif}
+.gy small{display:block;font-size:13px;opacity:.75;margin-top:3px}
+.gy .mo{width:44px;height:44px;display:grid;place-items:center;color:inherit;opacity:.75}
+.gy .go{width:100%;min-height:48px;margin-top:12px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px}
+.gy .go.sec2{background:rgba(255,255,255,.14)}
+.gy .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.gy .nums div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 6px;text-align:center}
+.gy .nums b{font-size:19px;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .gy{background:#2a2c33}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gy{background:#2a2c33}}
+.gyF{margin-bottom:20px}
+.gyF label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;font-size:16px}
+.gyF output{font:800 28px/1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.gyF input{width:100%;height:44px;margin:4px 0 0;accent-color:var(--acc);touch-action:pan-y}
+.gyF small{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.gyP{background:var(--soft);border-radius:16px;padding:14px;margin-bottom:14px;text-align:center}
+.gyP b{display:block;font:800 26px/1.1 Sora,sans-serif;font-variant-numeric:tabular-nums}
+.gyP small{font-size:13px;color:var(--mute)}
+</style>
 <style>
 .list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .it{display:grid;grid-template-columns:50px minmax(0,1fr) auto 30px;align-items:center;gap:9px;background:var(--card);border-radius:20px;padding:10px 2px 10px 10px;box-shadow:var(--shadow);transition:opacity .25s,transform .15s}
@@ -447,7 +473,7 @@ body.hj main.wrap{padding-right:44px}
 <form class="sheet" id="sheet" autocomplete="off" aria-label="Editar item">
  <div class="shBar"><button type="button" class="x" id="shClose" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="shTitle">Novo item</h3><button class="sv" id="fSave">Salvar</button></div>
  <div class="field"><label for="fTitle">O que é</label><input class="inp" id="fTitle" maxlength="80" placeholder="Ex.: Aula de Circuitos" autocomplete="off"></div>
- <div class="field"><span class="flabel">Tipo</span><div class="seg" id="fKind"><button type="button" data-v="once">Um dia só</button><button type="button" data-v="rep">Repete</button></div></div>
+ <div class="field" id="wrapKind"><span class="flabel">Tipo</span><div class="seg" id="fKind"><button type="button" data-v="once">Um dia só</button><button type="button" data-v="rep">Repete</button></div></div>
  <div class="field" id="wrapFreq"><span class="flabel">Com que frequência</span><div class="freq" id="fFreq"></div></div>
  <div class="field" id="wrapLane"><span class="flabel">Na tela Hoje, aparece em</span><div class="seg" id="fLane"><button type="button" data-v="rt">Rotina (barra lateral)</button><button type="button" data-v="ag">Compromissos</button></div></div>
  <div class="field" id="wrapDate"><label for="fDate" id="fDateLbl">Dia</label><input class="inp" type="date" id="fDate"><small class="fhint" id="fHint"></small></div>
@@ -573,6 +599,8 @@ body.noscroll{overflow:hidden}
 <div class="sheet vw" id="fv" role="dialog" aria-label="Arquivo"><div class="grab"></div><div id="fvBody"></div></div>
 <div class="scrim" id="gaScrim"></div>
 <div class="sheet vw" id="gaSheet" role="dialog" aria-modal="true" aria-label="Ficha do carro"><div class="grab"></div><div id="gaBody"></div></div>
+<div class="scrim" id="gyScrim"></div>
+<div class="sheet vw" id="gySheet" role="dialog" aria-modal="true" aria-label="Registrar treino"><div class="grab"></div><div id="gyBody"></div></div>
 <div class="scrim" id="pkScrim"></div>
 <div class="sheet" id="pk" role="dialog" aria-label="Escolher"><div class="grab"></div><div id="pkBody"></div></div>
 <div class="scrim" id="dlgScrim"></div>
@@ -659,7 +687,15 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.items))S=seed();
 if(!Array.isArray(S.boxes))S.boxes=defBoxes();
-function fixS(){for(const k of['folders','notes','files'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.boxes))S.boxes=defBoxes();for(const k of['done','skip','order'])S[k]=S[k]||{};if(!Array.isArray(S.rtOrder))S.rtOrder=[];if(!S.g||typeof S.g!=='object')S.g={};for(const k of['fav','log'])if(!Array.isArray(S.g[k]))S.g[k]=[]}
+/* Academia: item fixo da rotina. Usa o que já existir com esse nome; senão, cria um (sem dias, até a pessoa escolher).
+   S.gym[dia][id]={i:intensidade,c:quanto do treino foi feito}, de 0 a 100 */
+function fixGym(){
+ if(S.items.some(i=>i.gym))return;
+ let i=S.items.find(i=>i.kind==='routine'&&/^\s*academia\s*$/i.test(i.title||''));
+ if(!i){i={id:'academia',title:'Academia',kind:'routine',date:'',days:[],start:'',end:'',cat:'treino',notes:'',active:true,created:Date.now()};S.items.push(i)}
+ i.gym=true;delete i.sample;
+}
+function fixS(){for(const k of['folders','notes','files'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.boxes))S.boxes=defBoxes();for(const k of['done','skip','order'])S[k]=S[k]||{};if(!S.gym||typeof S.gym!=='object')S.gym={};fixGym();if(!Array.isArray(S.rtOrder))S.rtOrder=[];if(!S.g||typeof S.g!=='object')S.g={};for(const k of['fav','log'])if(!Array.isArray(S.g[k]))S.g[k]=[]}
 fixS();
 const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
 function yearMatch(i,d){const md=i.date.slice(5),dm=d.slice(5);return md===dm||(md==='02-29'&&dm==='02-28'&&!isLeap(+d.slice(0,4)))}
@@ -718,9 +754,14 @@ function applyOrder(a,o){
 const byStart=(a,b)=>(mins(a.start)??1e4)-(mins(b.start)??1e4)||a.created-b.created;
 const isDone=(d,id)=>(S.done[d]||[]).includes(id);
 /* rotina (barra lateral) x compromissos */
-const inRt=i=>i.kind!=='once'&&(i.lane?i.lane==='rt':i.kind==='routine');
+const inRt=i=>i.kind!=='once'&&(i.gym||(i.lane?i.lane==='rt':i.kind==='routine'));
 const agendaFor=d=>itemsFor(d).filter(i=>!inRt(i));
 const rotinaFor=d=>applyOrder(itemsFor(d).filter(inRt).sort(byStart),S.rtOrder);
+
+const gymItem=()=>S.items.find(i=>i.gym);
+const gymRec=(d,i)=>(S.gym[d]||{})[i.id]||null;
+/* parte dos pontos: intensidade x quanto foi feito; treino marcado antes de existir o registro vale inteiro */
+const gymQ=(d,i)=>{if(!i.gym)return 1;const v=gymRec(d,i);return v?v.i*v.c/1e4:1};
 
 /* ===== Garagem: a pontuação é o nível da pessoa; libera todo carro que vale até ela =====
    S.g guarda só os dias já fechados. Um dia fecha no fim do dia seguinte.
@@ -731,11 +772,11 @@ const gaOk=typeof CARROS!=='undefined';
 const nf=n=>Math.round(n).toLocaleString('pt-BR');
 const ptOn=i=>i.pt??i.kind!=='yearly';
 function gaDay(d){
- let w=0,wd=0,n=0,dn=0,rn=0,rd=0;/* r = só a rotina, que é o que vale para a sequência */
+ let w=0,wd=0,ls=0,n=0,dn=0,rn=0,rd=0;/* r = só a rotina, que é o que vale para a sequência */
  for(const i of itemsFor(d)){if(!ptOn(i))continue;const f=isDone(d,i.id);
   if(!f&&i.created&&ds(new Date(i.created))>d)continue;/* criado depois: não cobra */
-  const k=i.kind==='once'?2:1;w+=k;n++;if(f){wd+=k;dn++}if(inRt(i)){rn++;if(f)rd++}}
- const p=w?wd/w:0;return{n,dn,rn,rd,rfull:rn>0&&rd===rn,gain:Math.round(GR.dia*p),loss:w?Math.round(GR.perda*(1-p)):0,full:n>0&&dn===n};
+  const k=i.kind==='once'?2:1;w+=k;n++;if(f){wd+=k*gymQ(d,i);dn++}else ls+=k;if(inRt(i)){rn++;if(f)rd++}}
+ const p=w?wd/w:0;return{n,dn,rn,rd,rfull:rn>0&&rd===rn,gain:Math.round(GR.dia*p),loss:w?Math.round(GR.perda*ls/w):0,full:n>0&&dn===n};
 }
 const gaBonus=k=>{const c=GR.combos.find(c=>c[0]===k);return c?c[1]:k>90&&k%30===0?GR.mais:0};
 const gaNext=k=>{do k++;while(!gaBonus(k));return k};
@@ -825,7 +866,7 @@ function gaPage(c,g,left){
   <div class="box"><h3>Combos da rotina</h3><div class="gaK">${GR.combos.map(([k,v])=>`<div class="${r>=k?'ok':k===nx?'nx':''}"><b>${k}</b><small>dias</small><em>+${nf(v)}</em></div>`).join('')}</div><span class="gaB"><i style="width:${Math.min(100,r/nx*100)}%"></i></span><p style="margin:10px 0 0">${r>=90?`Próximo: +${nf(gaBonus(nx))} com ${nx} dias.`:`${r} de ${nx} dias com a rotina completa.`} Compromissos avulsos não quebram a sequência.</p></div>
   <div class="box ${left?'lock':''}"><button class="gaG" data-gc="${esc(g.id)}">${CARROS.pic(g.sh,g.col)}<span class="r"><b>${esc(g.nm)}</b><span>${nf(c.live)} de ${nf(g.pt)}</span></span><span class="gaB"><i style="width:${Math.min(100,c.live/g.pt*100)}%"></i></span></button><p style="margin:10px 0 0">${CARROS.by.get(S.g.goal)===g?'Seu carro-alvo.':'Próximo carro a liberar. Para escolher outro alvo, toque em um carro bloqueado.'}</p></div>`;
  $('#gaEnd').innerHTML=(log.length?`<details class="box fold"><summary><h3>Dias fechados</h3></summary><div style="height:12px"></div>${log.map(x=>{const v=x.gain+x.bonus-x.loss-x.brk;return `<div class="gaD"><span><b>${WD[pd(x.d).getDay()]}, ${dm(x.d)}</b><small>${x.dn} de ${x.n} feitos${x.bonus?' · combo +'+nf(x.bonus):''}${x.brk?' · sequência quebrada':''}${x.used?' · estepe usado':''}</small></span><em>${v<0?'−':'+'}${nf(Math.abs(v))}<small>ficou em ${nf(x.total)}</small></em></div>`}).join('')}</details>`:'')
-  +`<details class="box fold"><summary><h3>Como funcionam os pontos</h3></summary><div style="height:12px"></div><ul class="gaR"><li>Um dia completo vale <b>100 pontos</b>, divididos entre os itens do dia. Compromisso de um dia só vale o dobro de um item da rotina.</li><li>O que não for feito tira <b>metade</b> do que valeria.</li><li>Rotina completa em dias seguidos dá <b>combo</b>: 7 dias, +200; 15, +400; 30, +1.000; 60, +1.500; 90, +2.000. Depois, +2.000 a cada 30 dias.</li><li>Faltar um item da rotina quebra a sequência e tira mais <b>50</b>. Compromisso avulso não quebra: só ganha ou perde os pontos dele.</li><li>Uma vez por mês, o <b>estepe</b> salva sozinho uma sequência de 3 dias ou mais.</li><li>O dia fecha no <b>fim do dia seguinte</b>. Até lá, dá para marcar o que esqueceu.</li><li>Os pontos não são gastos. Se caírem, os carros acima deles ficam bloqueados até você recuperar.</li><li>Dia sem rotina não conta para a sequência. Itens anuais, como aniversários, não valem pontos, e você pode mudar isso ao editar cada item.</li></ul></details>`;
+  +`<details class="box fold"><summary><h3>Como funcionam os pontos</h3></summary><div style="height:12px"></div><ul class="gaR"><li>Um dia completo vale <b>100 pontos</b>, divididos entre os itens do dia. Compromisso de um dia só vale o dobro de um item da rotina.</li><li>A <b>Academia</b> vale conforme o treino: intensidade × quanto você concluiu. Com 100% nos dois, leva o máximo; com 80% e 50%, leva 40%. Treino parcial não tira pontos e mantém a sequência; só faltar tira.</li><li>O que não for feito tira <b>metade</b> do que valeria.</li><li>Rotina completa em dias seguidos dá <b>combo</b>: 7 dias, +200; 15, +400; 30, +1.000; 60, +1.500; 90, +2.000. Depois, +2.000 a cada 30 dias.</li><li>Faltar um item da rotina quebra a sequência e tira mais <b>50</b>. Compromisso avulso não quebra: só ganha ou perde os pontos dele.</li><li>Uma vez por mês, o <b>estepe</b> salva sozinho uma sequência de 3 dias ou mais.</li><li>O dia fecha no <b>fim do dia seguinte</b>. Até lá, dá para marcar o que esqueceu.</li><li>Os pontos não são gastos. Se caírem, os carros acima deles ficam bloqueados até você recuperar.</li><li>Dia sem rotina não conta para a sequência. Itens anuais, como aniversários, não valem pontos, e você pode mudar isso ao editar cada item.</li></ul></details>`;
  document.querySelectorAll('#gaSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===gaTab));
  gaList(c.live);
 }
@@ -925,9 +966,52 @@ function renderDay(){
  $('#sortTime').hidden=!(S.order[sel]&&S.order[sel].length);
  const live=sel===t?liveInfo().cur:null;
  $('#list').innerHTML=list.length?list.map(i=>card(i,sel,{drag:true,live:live&&live.i.id===i.id})).join(''):`<li class="empty"><h3>Nenhum compromisso</h3>Toque no botão + para marcar algo neste dia.${rt.length?'<br>Sua rotina está na barra do lado direito.':''}</li>`;
+ gyCard();
  const hasSample=S.items.some(i=>i.sample);
  $('#sampleBanner').innerHTML=hasSample?`<div class="banner"><span>Os itens que vieram no app são só exemplos.</span><button class="chip" style="background:#fff;color:#3a1d14" id="rmSample">Apagar exemplos</button></div>`:'';
 }
+
+/* ===== Academia: cartão em destaque e registro do treino ===== */
+function gyCard(){
+ const el=$('#gyCard'),i=gymItem(),t=today();if(!i||i.active===false){el.innerHTML='';return}
+ const setup=i.kind==='routine'&&!i.days.length;
+ if(!setup&&!itemsFor(sel).includes(i)){el.innerHTML='';return}
+ const dn=!setup&&isDone(sel,i.id),v=gymRec(sel,i)||{i:100,c:100},p=dn?gymPts(sel,i,v):0;
+ el.innerHTML=`<div class="gy"><div class="gyT"><span class="ic">${svg('gym',2.4)}</span><div><b>${esc(i.title)}</b><small>${setup?'Escolha em quais dias da semana você treina':dn?'Treino registrado':i.start?esc(timeLbl(i)):sel===t?'Treino de hoje':'Dia de treino'}</small></div><button class="mo" data-gy="edit" aria-label="Editar ${esc(i.title)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button></div>${
+  setup?'<button class="go" data-gy="edit">Escolher os dias</button>'
+  :dn?`<div class="nums"><div><b>${v.i}%</b><small>intensidade</small></div><div><b>${v.c}%</b><small>concluído</small></div><div><b>${ptOn(i)?'+'+nf(p):'–'}</b><small>pontos</small></div></div><button class="go sec2" data-gy="reg">Mudar registro</button>`
+  :sel>t?'':'<button class="go" data-gy="reg">Registrar treino</button>'}</div>`;
+}
+$('#gyCard').onclick=e=>{const b=e.target.closest('[data-gy]'),i=gymItem();if(!b||!i)return;if(b.dataset.gy==='edit')openSheet(i);else openGym(i,sel)};
+/* grava o registro do dia (v=null: não treinou) */
+function gymSet(d,i,v){const a=(S.done[d]||[]).filter(x=>x!==i.id);if(v)a.push(i.id);S.done[d]=a;
+ const g={...(S.gym[d]||{})};if(v)g[i.id]={i:v.i,c:v.c};else delete g[i.id];if(Object.keys(g).length)S.gym[d]=g;else delete S.gym[d]}
+/* quantos pontos o treino dá no dia, sem alterar nada */
+function gymPts(d,i,v){const D=S.done[d],G=S.gym[d],run=x=>{gymSet(d,i,x);return gaDay(d).gain};const n=run(v)-run(null);
+ if(D)S.done[d]=D;else delete S.done[d];if(G)S.gym[d]=G;else delete S.gym[d];return n}
+let gyIt=null,gyD='',gyV=null;
+function openGym(i,d){
+ if(d>today()){toast('Dá para registrar o treino no dia '+dm(d));return}
+ gyIt=i;gyD=d;const r=gymRec(d,i);gyV=r?{...r}:{i:100,c:100};const dn=isDone(d,i.id),df=Math.round((pd(today())-pd(d))/864e5);
+ const f=(k,l,a,b)=>`<div class="gyF"><label for="gy_${k}">${l}<output id="gyO_${k}"></output></label><input type="range" id="gy_${k}" data-k="${k}" min="0" max="100" step="5" value="${gyV[k]}"><small><span>${a}</span><span>${b}</span></small></div>`;
+ $('#gyBody').innerHTML=`<div class="vwH"><span class="ic" style="background:var(--acc)">${svg('gym',2.4)}</span><div style="flex:1"><b style="font:700 21px/1.15 Sora,sans-serif">${esc(i.title)}</b><small style="display:block;color:var(--mute)">${df===0?'Hoje':df===1?'Ontem':longDate(d)}</small></div><button class="x" data-gs="x" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ ${f('i','Intensidade','Bem leve','No limite')}${f('c','Treino concluído','Pulei tudo','Todos os exercícios')}
+ <div class="gyP" id="gyP" aria-live="polite"></div>
+ <div class="btns"><button class="btn pri" data-gs="ok">Salvar treino</button>${dn?'<button class="btn" data-gs="no">Desmarcar treino</button>':''}</div>`;
+ gyPaint();$('#gySheet').scrollTop=0;$('#gySheet').classList.add('on');$('#gyScrim').classList.add('on');
+}
+function gyPaint(){
+ for(const k of['i','c'])$('#gyO_'+k).textContent=gyV[k]+'%';
+ const q=gyV.i*gyV.c/100,closed=gyD<addD(today(),-1);
+ $('#gyP').innerHTML=!ptOn(gyIt)?'<small>Este item não vale pontos</small>':closed?'<small>Esse dia já fechou: os pontos não mudam</small>':!q?'<b>0 pontos</b><small>Com 0%, conta como treino não feito</small>'
+  :`<b>+${pls(gymPts(gyD,gyIt,gyV),'ponto','pontos')}</b><small>de ${nf(gymPts(gyD,gyIt,{i:100,c:100}))} possíveis neste treino</small>`;
+}
+function closeGym(){$('#gySheet').classList.remove('on');$('#gyScrim').classList.remove('on');gyIt=null;if(reopenRt){reopenRt=false;if(view==='hoje')setTimeout(()=>setRt(true),250)}}
+$('#gyScrim').onclick=closeGym;
+$('#gyBody').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){gyV[k]=+e.target.value;gyPaint()}});
+$('#gyBody').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(!b||!gyIt)return;if(b.dataset.gs==='x')return closeGym();
+ const i=gyIt,d=gyD,v=b.dataset.gs==='ok'&&gyV.i*gyV.c>0?gyV:null;snap();const g0=gaScore();gymSet(d,i,v);if(v)try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}
+ save();closeGym();render();const r=rotinaFor(d);gaTicked(g0,d,i,v?(r.length&&r.every(x=>isDone(d,x.id))?'Rotina completa!':'Treino registrado'):'Treino não feito')});
 
 function renderUp(){
  const t=today(),lim=addD(t,30),ev=S.items.filter(i=>i.active!==false&&!inRt(i)&&(i.kind==='once'&&i.date>=t||isRep(i)&&nextOcc(i)<=lim)).map(i=>({i,d:nextOcc(i)})).sort((a,b)=>a.d.localeCompare(b.d)||(mins(a.i.start)??1e4)-(mins(b.i.start)??1e4));
@@ -1016,13 +1100,14 @@ function renderRtPanel(){
  $('#rtBar').style.width=(rt.length?dn/rt.length*100:0)+'%';
  $('#rtCount').textContent=rt.length?dn+' de '+rt.length:'';
  $('#rtItems').innerHTML=rt.length?rt.map(i=>{const c=catOf(i.cat),d=isDone(sel,i.id);
-  return `<li class="rr${d?' done':''}" data-id="${esc(i.id)}"><button class="tgl" data-r="done" aria-pressed="${d}"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>${esc(i.title)}</b><small><i style="background:${c.c}"></i>${i.start?esc(timeLbl(i)):'Qualquer hora'}</small></span></button><button class="ed" data-r="edit" aria-label="Editar ${esc(i.title)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button>${attsOf(i).length?`<div class="rat">${attsOf(i).map(attChip).join('')}</div>`:''}</li>`}).join('')
+  return `<li class="rr${d?' done':''}" data-id="${esc(i.id)}"><button class="tgl" data-r="done" aria-pressed="${d}"><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>${esc(i.title)}</b><small><i style="background:${c.c}"></i>${i.gym&&d&&gymRec(sel,i)?'Intensidade '+gymRec(sel,i).i+'% · concluído '+gymRec(sel,i).c+'%':i.start?esc(timeLbl(i)):'Qualquer hora'}</small></span></button><button class="ed" data-r="edit" aria-label="Editar ${esc(i.title)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button>${attsOf(i).length?`<div class="rat">${attsOf(i).map(attChip).join('')}</div>`:''}</li>`}).join('')
   :`<li class="rtE"><b>Nada de rotina neste dia</b>Coloque aqui o que você faz sempre: tomar creatina, ouvir um podcast, estudar…</li>`;
 }
 function setRt(o){rtOpen=o;RP.style.transition='';RP.style.transform='';RS.style.transition='';RS.style.opacity='';RP.classList.toggle('on',o);RS.classList.toggle('on',o);if(o)renderRtPanel()}
 $('#rtTab').onclick=()=>setRt(true);$('#rtClose').onclick=()=>setRt(false);RS.onclick=()=>setRt(false);
 $('#rtItems').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const id=b.closest('.rr').dataset.id,it=S.items.find(x=>x.id===id);if(!it)return;
  if(b.dataset.r==='edit'){setRt(false);reopenRt=true;setTimeout(()=>openSheet(it),120);return}
+ if(it.gym){setRt(false);if(sel<=today())reopenRt=true;setTimeout(()=>openGym(it,sel),120);return}
  const arr=S.done[sel]=S.done[sel]||[];snap();const g0=gaScore();
  if(arr.includes(id))S.done[sel]=arr.filter(x=>x!==id);else{arr.push(id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}}
  save();render();const r=rotinaFor(sel);gaTicked(g0,sel,it,isDone(sel,id)&&r.length&&r.every(i=>isDone(sel,i.id))?'Rotina completa!':'')};
@@ -1075,19 +1160,21 @@ function paintView(){
  let html=`<div class="vwH"><span class="ic" style="background:${c.c}">${svg(c.i)}</span><div class="tg2">${dn?'<em style="background:var(--acc);color:#fff">Feito</em>':''}</div><button class="x" data-v="close" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <h2 class="vwT${dn?' dn':''}">${esc(i.title)}</h2>`;
  html+=rows.map(([k,b,s])=>`<div class="vwR"><i>${vsvg(k)}</i><div><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</div></div>`).join('');
+ if(dn&&i.gym){const v=gymRec(d,i);if(v)html+=`<div class="vwR"><i>${svg('gym')}</i><div><b>Intensidade ${v.i}% · concluído ${v.c}%</b></div></div>`}
  if(i.notes)html+=`<div class="vwR" style="align-items:start"><i>${vsvg('note')}</i><div><small style="margin:0 0 2px">Anotações</small><div class="vwN">${linkify(i.notes)}</div></div></div>`;
  {const at=attsOf(i);if(at.length)html+=`<div class="vwR" style="align-items:start"><i>${ni('clip',20)}</i><div><small style="margin:0 0 6px">Anexos</small><div class="atts" style="margin:0">${at.map(attChip).join('')}</div></div></div>`}
  if(i.contact){const n=(i.contact.match(/\d/g)||[]).join(''),ph=n.length>=10&&n.length<=13,em=/^\S+@\S+\.\S+$/.test(i.contact.trim());
   const acts=(ph?`<a class="wa" href="https://wa.me/${n.length<=11?'55'+n:n}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+${n.length<=11?'55'+n:n}">Ligar</a>`:'')+(em?`<a href="mailto:${esc(i.contact.trim())}">E-mail</a>`:'');
   html+=`<div class="vwR" style="align-items:start"><i>${vsvg('user')}</i><div><small style="margin:0 0 2px">Contato</small><b>${esc(i.contact)}</b>${acts?`<div class="vwC">${acts}</div>`:''}</div></div>`}
  if(i.last)html+=`<div class="vwR"><i>${vsvg('talk')}</i><div><b>Último contato ${esc(ago(i.last))}</b><small>${esc(longDate(i.last))}</small></div></div>`;
- html+=`<div class="btns">${d&&i.active!==false?`<button class="btn ${dn?'ok':'pri'}" data-v="done">${dn?'Feito ✓ · desmarcar':'Marcar como feito'}</button>`:''}<button class="btn" data-v="edit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</button></div>`;
+ html+=`<div class="btns">${d&&i.active!==false?`<button class="btn ${dn?'ok':'pri'}" data-v="done">${i.gym?(dn?'Mudar registro do treino':'Registrar treino'):dn?'Feito ✓ · desmarcar':'Marcar como feito'}</button>`:''}<button class="btn" data-v="edit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Editar</button></div>`;
  $('#vwBody').innerHTML=html;
 }
 $('#vwScrim').onclick=closeView;
 $('#vwBody').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const i=vwItem,d=vwDay;
  if(b.dataset.v==='close')return closeView();
  if(b.dataset.v==='edit'){closeView();if(d&&view==='hoje')sel=d;openSheet(i);return}
+ if(b.dataset.v==='done'&&i.gym){closeView();openGym(i,d);return}
  if(b.dataset.v==='done'){const arr=S.done[d]=S.done[d]||[];snap();const g0=gaScore();setTimeout(()=>gaTicked(g0,d,i),0);if(arr.includes(i.id))S.done[d]=arr.filter(x=>x!==i.id);else{arr.push(i.id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(i.contact&&(!i.last||i.last<d)&&d<=today())i.last=d}
   save();render();paintView()}};
 
@@ -1512,7 +1599,7 @@ $('#fFreq').innerHTML=FREQ.map(([k,n])=>`<button type="button" data-f="${k}">${n
 function paintSheet(){
  {const v=fpt??fk!=='yearly';$('#fPt').classList.toggle('on',v);$('#fPt').setAttribute('aria-checked',v)}
  $('#fDateLbl').textContent=fk==='once'?'Dia':fk==='yearly'?'Data (repete todo ano)':'Começa em';
- $('#wrapFreq').hidden=fk==='once';$('#wrapLane').hidden=fk==='once';
+ $('#wrapFreq').hidden=fk==='once';$('#wrapLane').hidden=fk==='once'||!!(editing&&editing.gym);$('#wrapKind').hidden=!!(editing&&editing.gym);
  {const ef=flane||(fk==='routine'?'rt':'ag');document.querySelectorAll('#fLane button').forEach(b=>b.classList.toggle('on',b.dataset.v===ef))}
  document.querySelectorAll('#fFreq button').forEach(b=>b.classList.toggle('on',b.dataset.f===fk));
  $('#fHint').textContent=fk==='once'||fk==='routine'?'':repHint(fk,$('#fDate').value);
@@ -1526,8 +1613,8 @@ function openSheet(item,preset={}){
  const i=item||{title:'',kind:'once',date:sel,days:[pd(sel).getDay()],start:'',end:'',cat:'pessoal',notes:'',...preset};
  $('#shTitle').textContent=item?'Editar':'Novo item';
  $('#fTitle').value=i.title;$('#fDate').value=i.date||sel;$('#fStart').value=i.start;$('#fEnd').value=i.end;$('#fNotes').value=i.notes;
- fatt=(i.att||[]).filter(a=>nodeOf(a));paintAtt();flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:[pd(sel).getDay()])];fcat=i.cat;endTouched=false;lastStart=i.start||'';
- $('#fDel').hidden=!item;$('#fNote').hidden=!(item&&isRep(item));
+ fatt=(i.att||[]).filter(a=>nodeOf(a));paintAtt();flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:i.gym?[]:[pd(sel).getDay()])];fcat=i.cat;endTouched=false;lastStart=i.start||'';
+ $('#fDel').hidden=!item;$('#fDel').textContent=item&&item.gym?'Tirar de um dia':'Excluir';$('#fNote').hidden=!(item&&isRep(item));
  paintSheet();$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');
  if(!item){try{$('#fTitle').focus({preventScroll:true})}catch(_){$('#fTitle').focus()}}
 }
@@ -1559,7 +1646,8 @@ $('#sheet').onsubmit=e=>{
  let st=$('#fStart').value,en=$('#fEnd').value;if(en&&!st)en='';if(st&&en&&mins(en)<=mins(st))en='';
  const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane};if(fpt!=null)data.pt=fpt;
  snap();
- if(editing){Object.assign(editing,data);delete editing.sample;toast('Alterações salvas')}
+ if(editing){if(editing.gym&&!editing.days.length)editing.created=Date.now();/* só cobra a partir do dia em que os dias foram escolhidos */
+  Object.assign(editing,data);delete editing.sample;toast('Alterações salvas')}
  else{S.items.push({id:uid(),active:true,created:Date.now(),...data});toast(fk==='once'?'Compromisso adicionado':fk==='routine'?'Adicionado à rotina':'Adicionado: '+repLbl({kind:fk}).toLowerCase())}
  if(fk==='once'&&!editing&&view==='hoje')sel=data.date;
  save();closeSheet();render();
@@ -1567,7 +1655,9 @@ $('#sheet').onsubmit=e=>{
 $('#fDel').onclick=async()=>{
  const i=editing;if(!i)return;
  let v;
- if(isRep(i)){v=await ask('Excluir “'+i.title+'”?','Este item se repete.',[{t:'Tirar só deste dia ('+pd(sel).getDate()+'/'+(pd(sel).getMonth()+1)+')',v:'day'},{t:'Excluir todas as repetições',v:'all',cls:'dng'}])}
+ if(i.gym){if(!itemsFor(sel).includes(i)){toast('A Academia é fixa. Para parar um tempo, use a chave na tela Rotina');return}
+  v=await ask('Tirar “'+i.title+'” deste dia?','Ela é fixa na rotina. Para parar um tempo, use a chave na tela Rotina.',[{t:'Tirar só deste dia ('+dm(sel)+')',v:'day'}])}
+ else if(isRep(i)){v=await ask('Excluir “'+i.title+'”?','Este item se repete.',[{t:'Tirar só deste dia ('+pd(sel).getDate()+'/'+(pd(sel).getMonth()+1)+')',v:'day'},{t:'Excluir todas as repetições',v:'all',cls:'dng'}])}
  else v=await ask('Excluir “'+i.title+'”?','Você pode desfazer logo em seguida.',[{t:'Excluir',v:'all',cls:'dng'}]);
  if(!v)return;snap();
  if(v==='day'){(S.skip[sel]=S.skip[sel]||[]).push(i.id)}else S.items=S.items.filter(x=>x!==i);
@@ -1584,6 +1674,7 @@ document.querySelector('main').addEventListener('click',e=>{
  const act=b.dataset.act;
  if(act==='edit'){if(li.dataset.d&&view==='hoje')sel=li.dataset.d;openSheet(it)}
  if(act==='view')openView(it,li.dataset.d||nextOcc(it));
+ if(act==='done'&&it.gym){openGym(it,li.dataset.d||sel);return}
  if(act==='done'){const d=li.dataset.d||sel,arr=S.done[d]=S.done[d]||[];snap();const g0=gaScore();
   if(arr.includes(id))S.done[d]=arr.filter(x=>x!==id);else{arr.push(id);try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(it.contact&&(!it.last||it.last<d)&&d<=today()){it.last=d}}
   save();render();gaTicked(g0,d,it)}
