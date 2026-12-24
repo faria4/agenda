@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Minha agenda</title>
-<meta name="claude:search" content="Aplicativo pessoal de agenda e rotina para celular. A pessoa adiciona compromissos e atividades que se repetem toda semana, a cada quinze dias, todo mês, a cada três ou seis meses ou todo ano, organiza tudo em caixinhas por assunto, vê o dia em uma linha do tempo com o que está acontecendo agora, marca como feito e arrasta para mudar a ordem. Visual colorido, com cor de destaque personalizável, modo claro e escuro. Parecido com um planner diário ou app de hábitos.">
+<meta name="claude:search" content="Aplicativo pessoal de agenda e rotina para celular. A pessoa adiciona compromissos e atividades que se repetem toda semana, a cada quinze dias, todo mês, a cada três ou seis meses ou todo ano, vê o dia em uma linha do tempo com o que está acontecendo agora, marca como feito e arrasta para mudar a ordem. Visual colorido, com cor de destaque personalizável, modo claro e escuro. Parecido com um planner diário ou app de hábitos.">
 <meta name="theme-color" content="#ff5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -167,19 +167,6 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 </section>
 
 <style>
-.bxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.bx{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px;text-align:left;display:grid;gap:4px;align-content:start;min-height:132px}
-.bx i{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 20px Sora,sans-serif;font-style:normal;margin-bottom:6px}
-.bx b{font:700 17px/1.2 Sora,sans-serif;overflow-wrap:anywhere}
-.bx small{color:var(--mute);font-size:13px}
-.bx span{font-size:13px;color:var(--ink);opacity:.8;overflow-wrap:anywhere}
-.bx.add{border:2px dashed var(--line);box-shadow:none;background:none;place-content:center;text-align:center;color:var(--mute);font-weight:600}
-.bxh{background:var(--c);color:#fff;border-radius:24px;padding:16px;margin-top:16px;display:grid;gap:12px}
-.bxh .r{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.bxh h2{font-size:28px;font-weight:800;overflow-wrap:anywhere}
-.bxh p{margin:2px 0 0;opacity:.9;font-size:14px}
-.bxh .ib{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;color:#fff;flex:none}
-.bxh .add{height:48px;border-radius:14px;background:#fff;color:#15161a;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
 .past summary{list-style:none;cursor:pointer}.past summary::-webkit-details-marker{display:none}
 .more{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .more summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
@@ -191,6 +178,7 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .pic{display:block}.pic svg{display:block;width:100%;height:auto}
 .lock .pic{filter:grayscale(1) brightness(.55);opacity:.45}
 :root[data-theme=dark] .lock .pic{filter:grayscale(1) brightness(1.1);opacity:.4}
+.wsr.gone{opacity:.45}
 .gaS{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:12px;text-decoration:none;color:inherit}
 .gaS b{font:700 19px/1.1 Sora,sans-serif;font-variant-numeric:tabular-nums}
 .gaS small{display:block;font-size:13px;color:var(--mute);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -205,6 +193,13 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .gaT .un{font-size:15px;opacity:.85}
 .gaT .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
 .gaT .st b{display:block;font:700 18px/1.1 Sora,sans-serif}.gaT .st small{font-size:12px;opacity:.75;display:block;margin-top:3px;line-height:1.3}
+.gaV{height:44px;width:100%;margin-top:14px;border-radius:14px;background:rgba(255,255,255,.14);font-weight:600;color:#fff}
+#gaSeg button{font-size:13px}
+.gaF select{text-overflow:ellipsis}
+.gaC .pr{font-size:14px;margin-top:auto;padding-top:6px}.gaC .pr+em{margin-top:0;padding-top:0}.gaC .ok{color:#0c7d68}
+:root[data-theme=dark] .gaC .ok{color:#3ecfb2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gaC .ok{color:#3ecfb2}}
+.gaF{scroll-margin-top:calc(env(safe-area-inset-top) + 16px)}
 .gaD{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:12px 0;border-top:1px solid var(--line)}
 .gaD:first-of-type{border-top:0;padding-top:0}.gaD:last-child{padding-bottom:0}
 .gaD b{display:block;font-weight:600}.gaD small{display:block;font-size:13px;color:var(--mute)}
@@ -234,10 +229,8 @@ main.wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .gaR{margin:0;padding-left:18px;font-size:14px;display:grid;gap:7px;color:var(--mute)}.gaR b{color:var(--ink)}
 .ptRow{display:flex;justify-content:space-between;align-items:center;gap:12px}.ptRow b{display:block;font-weight:600;font-size:15px}.ptRow small{font-size:13px;color:var(--mute)}.ptRow .tg{flex:none}
 .ptRow .tg{height:32px}
-body.ga .fab{display:none}
 </style>
 <section class="view" id="v-garagem"><div id="gaWrap"></div></section>
-<section class="view" id="v-caixinhas"><div id="bxWrap"></div></section>
 
 <section class="view" id="v-rotina">
  <div class="pg"><div><h2>Rotina</h2><p>Tudo que se repete. Arraste pelas duas linhas (≡) para mudar a ordem: ela vale também para a rotina de cada dia. Use a chave para pausar.</p></div></div>
@@ -384,21 +377,20 @@ body.hj main.wrap{padding-right:44px}
 
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px calc(env(safe-area-inset-bottom) + 10px);pointer-events:none}
-.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--card);border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:6px;pointer-events:auto;border:1px solid var(--line)}
+.tabs nav{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 72px repeat(2,minmax(0,1fr));align-items:center;background:var(--card);border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:6px;pointer-events:auto;border:1px solid var(--line)}
 .tabs a{height:54px;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;border-radius:18px}
 .tabs a svg{width:23px;height:23px}
 .tabs a.on{color:var(--acc)}
-.fab{width:62px;height:62px;border-radius:22px;background:var(--acc);color:#fff;display:grid;place-items:center;position:fixed;right:max(16px,calc(50% - 294px));bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:20;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fab{width:62px;height:62px;border-radius:22px;background:var(--acc);color:#fff;display:grid;place-items:center;margin:-26px auto 0;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .fab svg{width:30px;height:30px}
 </style>
 <div class="tabs"><nav>
  <a href="#hoje" data-t="hoje" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>Hoje</a>
  <a href="#proximos" data-t="proximos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="13" r="1.2"/><circle cx="12" cy="13" r="1.2"/><circle cx="16.5" cy="13" r="1.2"/><circle cx="7.5" cy="17" r="1.2"/><circle cx="12" cy="17" r="1.2"/></g></svg>Calendário</a>
+ <button class="fab" id="fab" aria-label="Novo item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
  <a href="#garagem" data-t="garagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v-4l2.2-1L7.5 7h9l2.3 4.5 2.2 1v4z"/><path d="M5.5 11.5h13"/><circle cx="7.5" cy="17" r="1.8" fill="var(--card)"/><circle cx="16.500" cy="17" r="1.8" fill="var(--card)"/></svg>Garagem</a>
- <a href="#caixinhas" data-t="caixinhas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>Caixinhas</a>
  <a href="#notas" data-t="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10l3 3v15H6z"/><path d="M4 7h3M4 12h3M4 17h3M10 9h6M10 13h6M10 17h4"/></svg>Notas</a>
  </nav></div>
-<button class="fab" id="fab" aria-label="Novo item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .18s}
@@ -425,7 +417,6 @@ body.hj main.wrap{padding-right:44px}
 .cats button i svg{width:16px;height:16px}
 .cats button.on{background:var(--ink);color:var(--bg)}
 .cats button:not(:has(i)){padding:0 14px}
-#fBox button i{width:18px;height:18px;margin-left:6px}
 .wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .wdays button{height:44px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px}
 .wdays button.on{background:var(--acc);color:#fff}
@@ -462,7 +453,6 @@ body.hj main.wrap{padding-right:44px}
   <div class="field"><label for="fStart">Começa</label><input class="inp" type="time" id="fStart"></div>
   <div class="field"><label for="fEnd">Termina</label><input class="inp" type="time" id="fEnd"></div>
  </div>
- <div class="field"><span class="flabel">Caixinha</span><div class="cats" id="fBox"></div></div>
  <div class="field"><div class="ptRow"><div><b>Vale pontos na Garagem</b><small>Se não for feito no dia, perde pontos</small></div><button type="button" class="tg" id="fPt" role="switch" aria-label="Vale pontos na Garagem"></button></div></div>
  <div class="field"><span class="flabel">Ícone</span><div class="icp" id="fCat"></div></div>
  <div class="field"><span class="flabel">Anexos (notas, pastas e arquivos)</span><div class="atts" id="fAtt" style="margin:0"></div></div>
@@ -646,8 +636,7 @@ const catOf=id=>CATS.find(c=>c.id===id)||CATS[6];/* "cat" agora é só o ícone 
 const svg=(k,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const ACCS=[['#ff5a3c','#ffe3dc'],['#2f6bff','#dfe8ff'],['#12a389','#d6f5ec'],['#7b4dff','#e9e1ff'],['#e8407a','#ffe0ea'],['#f08c00','#ffecd1'],['#0ea5e9','#d9f2fd']];
 
-const BXC=['#e8407a','#f08c00','#12a389','#3b6cf6','#8b5cf6','#e5484d','#0ea5e9','#5b6577'];
-const defBoxes=()=>[['Aniversários',0],['Swoop Club',1],['Raiz',2],['Prospecção',3]].map(([n,k])=>({id:uid(),name:n,color:BXC[k]}));
+const defBoxes=()=>[];
 function seed(){
  const t=today(),it=(o)=>({id:uid(),kind:'routine',date:'',days:[],start:'',end:'',cat:'pessoal',notes:'',active:true,sample:true,created:Date.now(),...o});
  return {v:1,name:'Faria',accent:0,theme:'auto',done:{},skip:{},order:{},boxes:defBoxes(),folders:[],notes:[],files:[],items:[
@@ -666,7 +655,6 @@ if(!S||!Array.isArray(S.items))S=seed();
 if(!Array.isArray(S.boxes))S.boxes=defBoxes();
 function fixS(){for(const k of['folders','notes','files'])if(!Array.isArray(S[k]))S[k]=[];if(!Array.isArray(S.boxes))S.boxes=defBoxes();for(const k of['done','skip','order'])S[k]=S[k]||{};if(!Array.isArray(S.rtOrder))S.rtOrder=[];if(!S.g||typeof S.g!=='object')S.g={};for(const k of['fav','log'])if(!Array.isArray(S.g[k]))S.g[k]=[]}
 fixS();
-const boxOf=id=>S.boxes.find(b=>b.id===id);
 const isLeap=y=>(y%4===0&&y%100!==0)||y%400===0;
 function yearMatch(i,d){const md=i.date.slice(5),dm=d.slice(5);return md===dm||(md==='02-29'&&dm==='02-28'&&!isLeap(+d.slice(0,4)))}
 function nextYearly(i,from=today()){let y=+from.slice(0,4);for(let k=0;k<2;k++,y++){let md=i.date.slice(5);if(md==='02-29'&&!isLeap(y))md='02-28';const c=y+'-'+md;if(c>=from)return c}return from}
@@ -798,8 +786,13 @@ function gaNotice(c){
 }
 
 const gaDayLbl=o=>o.d===today()?'Hoje':'Ontem';
-let gaTab='on',gaQ='',gaBody='',gaBr='',gaMax=30;
-const BODY=[['','Todos os tipos'],['hatch,mini','Hatches e minis'],['sedan','Sedãs'],['fast','Cupês de 4 portas'],['wagon','Peruas'],['suv,suvc,suvg','SUVs'],['jeep','Jipes'],['pickup','Caminhonetes'],['coupe','Cupês'],['conv,spider','Conversíveis'],['super','Supercarros'],['hyper','Hypercarros'],['van,furg','Vans e furgões'],['track','Carros de pista'],['trator','Tratores']];
+let gaTab='all',gaQ='',gaBody='',gaBr='',gaMo='',gaOr='ma',gaMax=30;
+const hib=c=>/\+ elétrico/.test(c.mo),ele=c=>/^Elétrico/.test(c.mo);
+const MOTOR=[['','Motor: todos'],['ev','Elétrico',ele],['hib','Híbrido',hib],['v6','V6',c=>/^V\.6/.test(c.mo)],['v8','V8',c=>/^V\.8/.test(c.mo)],['v10','V10',c=>/^V\.10/.test(c.mo)],['v12','V12',c=>/^V\.12/.test(c.mo)],['w','W12, W16 e V16',c=>/^(W|V\.16)/.test(c.mo)],['in6','6 em linha',c=>/^IN\.6/.test(c.mo)],['bx6','Boxer de 6',c=>/^BX\.6/.test(c.mo)],['lit','Compacto (0.7 a 3.2)',c=>/^[0-3]\.\d/.test(c.mo)],['tur','Turbo',c=>/T\b/.test(c.mo)&&!/Td/.test(c.mo)],['asp','Aspirado',c=>!ele(c)&&!/T|SC|Hidrog/.test(c.mo)],['sc','Compressor',c=>/SC/.test(c.mo)],['die','Diesel',c=>/Td/.test(c.mo)],['h2','Hidrogênio',c=>/^Hidrog/.test(c.mo)]];
+const ORD={ma:['Maior preço',(a,b)=>b.p-a.p],me:['Menor preço',(a,b)=>a.p-b.p],hp:['Mais potência',(a,b)=>b.hp-a.hp],az:['Nome, de A a Z',(a,b)=>a.nm.localeCompare(b.nm,'pt-BR',{numeric:true})]};
+/* texto da busca: nome, marca, motor (V8 ou V.8) e tipos de motor */
+const gaTxt=c=>c.tx||(c.tx=norm([c.nm,c.br,c.mo,c.mo.replace('.',''),...MOTOR.slice(1).filter(m=>m[0]!=='lit'&&m[0]!=='w'&&m[2](c)).map(m=>m[1])].join(' ')));
+const BODY=[['','Tipo: todos'],['hatch,mini','Hatches e minis'],['sedan','Sedãs'],['fast','Cupês de 4 portas'],['wagon','Peruas'],['suv,suvc,suvg','SUVs'],['jeep','Jipes'],['pickup','Caminhonetes'],['coupe','Cupês'],['conv,spider','Conversíveis'],['super','Supercarros'],['hyper','Hypercarros'],['van,furg','Vans e furgões'],['track','Carros de pista'],['trator','Tratores']];
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 7.500 2.800C19.500 15.400 12 20 12 20z"/></svg>';
 function gaRender(){
  const st=$('#gaStrip');if(!gaOk){st.hidden=true;if(view==='garagem')$('#gaWrap').innerHTML='<div class="empty" style="margin-top:18px"><h3>O catálogo não carregou</h3>Abra o app de novo com internet.</div>';return}
@@ -813,11 +806,11 @@ function gaPage(c,g,left){
  const W=$('#gaWrap'),n=gaN(c.live),r=c.liveRun,sp=c.sp===today().slice(0,7);
  const nx=[1,2,3,4,5,6,7,8,9,10].map(k=>r+k).find(k=>gaBonus(k));
  const log=gaLog(c).slice(-14).reverse();
- if(!$('#gaTop'))W.innerHTML=`<div id="gaTop"></div><div class="gaF"><div class="seg" id="gaSeg"><button data-g="on">Liberados</button><button data-g="off">Bloqueados</button><button data-g="fav">Favoritos</button></div>
-  <div class="quick"><input id="gaQ" type="search" placeholder="Buscar carro" aria-label="Buscar carro" autocomplete="off" enterkeyhint="search"></div>
-  <div class="two"><select id="gaBody1" aria-label="Tipo de carro">${BODY.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('')}</select><select id="gaBr" aria-label="Marca"><option value="">Todas as marcas</option>${[...new Set(CARROS.L.map(x=>x.br))].sort((a,b)=>a.localeCompare(b)).map(b=>`<option>${esc(b)}</option>`).join('')}</select></div></div>
+ if(!$('#gaTop'))W.innerHTML=`<div id="gaTop"></div><div class="gaF"><div class="seg" id="gaSeg"><button data-g="all">Catálogo</button><button data-g="on">Liberados</button><button data-g="off">Bloqueados</button><button data-g="fav">Favoritos</button></div>
+  <div class="quick"><input id="gaQ" type="search" placeholder="Modelo, marca ou motor" aria-label="Buscar por modelo, marca ou motor" autocomplete="off" enterkeyhint="search"></div>
+  <div class="two"><select id="gaBody1" aria-label="Tipo de carro">${BODY.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('')}</select><select id="gaBr" aria-label="Marca"><option value="">Marca: todas</option>${[...new Set(CARROS.L.map(x=>x.br))].sort((a,b)=>a.localeCompare(b)).map(b=>`<option>${esc(b)}</option>`).join('')}</select><select id="gaMo" aria-label="Motor">${MOTOR.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select><select id="gaOr" aria-label="Ordem">${Object.entries(ORD).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div></div>
   <div id="gaList"></div><div id="gaEnd"></div>`;
- $('#gaTop').innerHTML=`<div class="gaT"><div class="lb">Sua pontuação</div><div class="sc">${nf(c.live)}</div><div class="un">${nf(n)} de ${nf(CARROS.L.length)} carros liberados</div>
+ $('#gaTop').innerHTML=`<div class="gaT"><div class="lb">Sua pontuação</div><div class="sc">${nf(c.live)}</div><div class="un">${nf(n)} de ${nf(CARROS.L.length)} carros liberados</div><button class="gaV" data-gv>Ver catálogo completo</button>
    <div class="st"><div><b>${pls(r,'dia','dias')}</b><small>de sequência</small></div><div><b>+${nf(gaBonus(nx))}</b><small>em ${pls(nx-r,'dia completo','dias completos')}</small></div><div><b>${sp?'Usado':'1 livre'}</b><small>estepe do mês</small></div></div></div>
   <div class="box">${c.open.slice().reverse().map(o=>`<button class="gaD" data-gd="${o.d}"><span><b>${gaDayLbl(o)}: ${o.n?o.dn+' de '+o.n+' feitos':'nada que valha pontos'}</b><small>${!o.n?'Não ganha nem perde':o.full?'Dia completo':gaDayLbl(o)==='Ontem'?`Ainda dá para marcar até o fim de hoje. Se ficar assim, perde ${nf(o.loss)}`:`Se ficar assim, perde ${nf(o.loss)} quando o dia fechar`}</small></span><em>+${nf(o.gain+o.bonus)}<small>pontos</small></em></button>`).join('')}</div>
   <div class="box ${left?'lock':''}"><button class="gaG" data-gc="${esc(g.id)}">${CARROS.pic(g.sh,g.col)}<span class="r"><b>${esc(g.nm)}</b><span>${nf(c.live)} de ${nf(g.pt)}</span></span><span class="gaB"><i style="width:${Math.min(100,c.live/g.pt*100)}%"></i></span></button><p style="margin:10px 0 0">${CARROS.by.get(S.g.goal)===g?'Seu carro-alvo.':'Próximo carro a liberar. Para escolher outro alvo, toque em um carro bloqueado.'}</p></div>`;
@@ -827,18 +820,17 @@ function gaPage(c,g,left){
  gaList(c.live);
 }
 function gaList(s){
- const q=norm(gaQ.trim()),bs=gaBody?gaBody.split(','):null;
- let a=CARROS.L.filter(c=>(gaTab==='fav'?S.g.fav.includes(c.id):gaTab==='on'?c.pt<=s:c.pt>s)&&(!q||norm(c.nm).includes(q))&&(!bs||bs.includes(c.sh))&&(!gaBr||c.br===gaBr));
- if(gaTab!=='off')a.reverse();
- $('#gaList').innerHTML=a.length?`<div class="sec" style="margin-top:0">${pls(a.length,'carro','carros')}<span>${gaTab==='off'?'do mais perto ao mais difícil':'do mais valioso ao mais simples'}</span></div><div class="gaL">${a.slice(0,gaMax).map(c=>{const ok=c.pt<=s;return `<button class="gaC${ok?'':' lock'}" data-gc="${esc(c.id)}">${CARROS.pic(c.sh,c.col)}${S.g.fav.includes(c.id)?`<i>${HEART}</i>`:''}<b>${esc(c.nm)}</b><small>${nf(c.hp)} hp · ${esc(c.mo)}</small><em>${ok?nf(c.pt)+' pontos':'Faltam '+nf(c.pt-s)}</em></button>`}).join('')}</div>${a.length>gaMax?'<button class="btn" id="gaMore" style="width:100%;margin-top:12px">Mostrar mais</button>':''}`
- :`<div class="empty"><h3>${gaTab==='fav'&&!q&&!bs&&!gaBr?'Nenhum favorito ainda':gaTab==='on'&&!q&&!bs&&!gaBr?'Nenhum carro liberado ainda':'Nenhum carro encontrado'}</h3>${gaTab==='fav'&&!q&&!bs&&!gaBr?'Abra um carro liberado e toque em Favoritar.':gaTab==='on'&&!q&&!bs&&!gaBr?'Marque os itens do dia: o primeiro carro sai com '+CARROS.L[0].pt+' pontos.':'Tente outro nome, tipo ou marca.'}</div>`;
+ const ws=norm(gaQ).split(/\s+/).filter(Boolean),bs=gaBody?gaBody.split(','):null,mo=(MOTOR.find(m=>m[0]===gaMo)||[])[2],filt=ws.length||bs||mo||gaBr;
+ const a=CARROS.L.filter(c=>(gaTab==='all'||(gaTab==='fav'?S.g.fav.includes(c.id):gaTab==='on'?c.pt<=s:c.pt>s))&&ws.every(w=>gaTxt(c).includes(w))&&(!bs||bs.includes(c.sh))&&(!gaBr||c.br===gaBr)&&(!mo||mo(c))).sort(ORD[gaOr][1]);
+ const em=filt?['Nenhum carro encontrado','Tente outra busca ou limpe os filtros.']:gaTab==='fav'?['Nenhum favorito ainda','Abra um carro liberado e toque em Favoritar.']:gaTab==='on'?['Nenhum carro liberado ainda','Marque os itens do dia: o primeiro carro sai com '+CARROS.L[0].pt+' pontos.']:['Nenhum carro bloqueado','Você liberou o catálogo inteiro.'];
+ $('#gaList').innerHTML=`<div class="sec" style="margin-top:0">${pls(a.length,'carro','carros')}${filt?'<button class="chip" id="gaClr">Limpar filtros</button>':''}</div>`+(a.length?`<div class="gaL">${a.slice(0,gaMax).map(c=>{const ok=c.pt<=s;return `<button class="gaC${ok||gaTab==='all'?'':' lock'}" data-gc="${esc(c.id)}">${CARROS.pic(c.sh,c.col)}${S.g.fav.includes(c.id)?`<i>${HEART}</i>`:''}<b>${esc(c.nm)}</b><small>${nf(c.hp)} hp · ${esc(c.mo)}</small><small>${c.y0===c.y1?c.y0:c.y0+' a '+c.y1}</small><span class="pr">US$ ${nf(c.p)}</span><em>${nf(c.pt)} pontos</em><small class="${ok?'ok':''}">${ok?'Liberado':'Faltam '+nf(c.pt-s)}</small></button>`}).join('')}</div>${a.length>gaMax?'<button class="btn" id="gaMore" style="width:100%;margin-top:12px">Mostrar mais</button>':''}`:`<div class="empty"><h3>${em[0]}</h3>${em[1]}</div>`);
 }
 let gaCar=null;
 function gaOpen(id){gaCar=CARROS.by.get(id);if(!gaCar)return;gaPaint();$('#gaSheet').scrollTop=0;$('#gaSheet').classList.add('on');$('#gaScrim').classList.add('on')}
 function gaClose(){$('#gaSheet').classList.remove('on');$('#gaScrim').classList.remove('on');gaCar=null}
 function gaPaint(){
  const c=gaCar,s=gaScore(),ok=c.pt<=s,fav=S.g.fav.includes(c.id),goal=S.g.goal===c.id;
- $('#gaBody').innerHTML=`<div class="gaP"><div class="${ok?'':'lock'}">${CARROS.pic(c.sh,c.col)}</div><h2 class="vwT" style="margin-bottom:4px">${esc(c.nm)}</h2><p style="margin:0 0 14px;color:var(--mute)">${ok?'Liberado':'Bloqueado: faltam '+pls(c.pt-s,'ponto','pontos')}</p>
+ $('#gaBody').innerHTML=`<div class="gaP">${CARROS.pic(c.sh,c.col)}<h2 class="vwT" style="margin-bottom:4px">${esc(c.nm)}</h2><p style="margin:0 0 14px;color:var(--mute)">${ok?'Liberado':'Bloqueado: faltam '+pls(c.pt-s,'ponto','pontos')}</p>
  <dl><div><dt>Vale</dt><dd>${nf(c.pt)} pontos</dd></div><div><dt>${c.used?'Preço de mercado':'Preço de mercado, novo'}</dt><dd>US$ ${nf(c.p)}</dd></div><div><dt>Potência</dt><dd>${nf(c.hp)} hp</dd></div><div><dt>Motor</dt><dd>${esc(c.mo)}</dd></div><div><dt>Anos</dt><dd>${c.y0===c.y1?c.y0:c.y0+' a '+c.y1}</dd></div><div><dt>Marca</dt><dd>${esc(c.br)}</dd></div></dl>
  <div class="gaA">${CARROS.FE.map((n,k)=>`<div><span>${n}</span><span class="gaB"><i style="width:${c.f[k]*10}%"></i></span><b>${c.f[k]}</b></div>`).join('')}</div>
  <div class="btns">${ok?`<button class="btn ${fav?'':'pri'}" data-ga="fav">${fav?'Tirar dos favoritos':'Favoritar'}</button>`:`<button class="btn ${goal?'':'pri'}" data-ga="goal">${goal?'Tirar do alvo':'Definir como alvo'}</button>`}${!ok&&fav?'<button class="btn" data-ga="fav">Tirar dos favoritos</button>':''}<button class="btn" data-ga="x">Fechar</button></div></div>`;
@@ -849,19 +841,21 @@ $('#gaBody').onclick=e=>{const b=e.target.closest('[data-ga]');if(!b)return;cons
  else{const h=S.g.goal===c.id;S.g.goal=h?null:c.id;toast(h?'Alvo removido':'Novo alvo: '+c.nm)}
  save();render();gaPaint()};
 $('#gaNote').onclick=e=>{if(e.target.closest('#gaNoteX')){delete gaSeen.note;gaSaveSeen();$('#gaNote').innerHTML=''}};
+const gaGo=t=>{gaTab=t;gaMax=30;gaOr=t==='off'?'me':'ma';$('#gaOr').value=gaOr};
 $('#gaWrap').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-gc]'))return gaOpen(b.dataset.gc);
  if(b=q('[data-gd]')){sel=b.dataset.gd;location.hash='hoje';return}
- if(b=q('[data-g]')){gaTab=b.dataset.g;gaMax=30;gaRender();return}
+ if(q('[data-gv]')){gaGo('all');gaRender();$('.gaF').scrollIntoView({behavior:'smooth'});return}
+ if(b=q('[data-g]')){gaGo(b.dataset.g);gaRender();return}
+ if(q('#gaClr')){gaQ=gaBody=gaBr=gaMo='';for(const k of['gaQ','gaBody1','gaBr','gaMo'])$('#'+k).value='';gaMax=30;gaList(gaScore());return}
  if(q('#gaMore')){gaMax+=60;gaList(gaScore())}});
-$('#gaWrap').addEventListener('input',e=>{const t=e.target;if(t.id==='gaQ')gaQ=t.value;else if(t.id==='gaBody1')gaBody=t.value;else if(t.id==='gaBr')gaBr=t.value;else return;gaMax=30;gaList(gaScore())});
+$('#gaWrap').addEventListener('input',e=>{const t=e.target;if(t.id==='gaQ')gaQ=t.value;else if(t.id==='gaBody1')gaBody=t.value;else if(t.id==='gaBr')gaBr=t.value;else if(t.id==='gaMo')gaMo=t.value;else if(t.id==='gaOr')gaOr=t.value;else return;gaMax=30;gaList(gaScore())});
 
 function timeLbl(i){if(!i.start)return isRep(i)&&i.kind!=='routine'?'Dia todo':'Sem horário';return fmtT(i.start)+(i.end?' – '+fmtT(i.end):'')}
 
 function card(i,d,opts={}){
  const c=catOf(i.cat),dn=d&&isDone(d,i.id);
- const bx=boxOf(i.box);
- const na=attsOf(i).length;const tag=(isRep(i)?'<em>'+repLbl(i)+'</em>':'')+(na?`<em class="clipem"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>${na}</em>`:'')+(bx&&!opts.noBox?`<em style="background:${bx.color};color:#fff">${esc(bx.name)}</em>`:'');
+ const na=attsOf(i).length;const tag=(isRep(i)?'<em>'+repLbl(i)+'</em>':'')+(na?`<em class="clipem"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg>${na}</em>`:'')+'';
  const ct=(i.contact||i.last)?`<div class="nt">${i.contact?esc(i.contact):''}${i.contact&&i.last?' · ':''}${i.last?'último contato '+esc(ago(i.last)):''}</div>`:'';
  const extra=opts.days?`<div class="wk">${[1,2,3,4,5,6,0].map(w=>`<span class="${i.days.includes(w)?'on':''}">${WL[w]}</span>`).join('')}</div>`:'';
  const on=i.active!==false;
@@ -908,7 +902,7 @@ function renderHeader(){
 function weekStart(d){const x=pd(d),w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return ds(x)}
 function renderWeek(){
  const s=weekStart(sel),t=today();
- $('#days').innerHTML=Array.from({length:7},(_,k)=>{const d=addD(s,k),x=pd(d),n=agendaFor(d).length;
+ $('#days').innerHTML=Array.from({length:7},(_,k)=>{const d=addD(s,k),x=pd(d),n=d<t?0:agendaFor(d).length;
   return `<button class="day${d===t?' today':''}${d===sel?' sel':''}" data-d="${d}" aria-label="${WD[x.getDay()]} ${x.getDate()}"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b>${n?'<i></i>':''}</button>`}).join('');
 }
 
@@ -953,49 +947,10 @@ function renderSet(){renderCloud();
  document.querySelectorAll('#sTheme button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.theme));
 }
 
-let curBox=null;
-function renderBx(){
- const W=$('#bxWrap'),t=today();
- const b=boxOf(curBox);
- if(!b){curBox=null;
-  W.innerHTML=`<div class="pg"><div><h2>Caixinhas</h2><p>Seus compromissos separados por assunto. Toque em uma para abrir.</p></div></div><div class="bxg">${S.boxes.map(b=>{
-   const its=S.items.filter(i=>i.box===b.id&&i.active!==false);
-   const nx=its.map(i=>({i,d:nextOcc(i)})).filter(x=>x.d>=t).sort((p,q)=>p.d.localeCompare(q.d))[0];
-   return `<button class="bx" data-bx="${esc(b.id)}" style="--c:${b.color}"><i>${esc(b.name.trim().charAt(0).toUpperCase())}</i><b>${esc(b.name)}</b><small>${its.length} ${its.length===1?'item':'itens'}</small>${nx?`<span>${esc(nx.i.title)} · ${esc(inDays(nx.d))}</span>`:''}</button>`}).join('')}<button class="bx add" id="bxNew">+ Nova caixinha</button></div>`;
-  return}
- const its=S.items.filter(i=>i.box===b.id);
- const up=its.filter(i=>i.kind!=='routine'&&(isRep(i)||i.date>=t)).map(i=>({i,d:nextOcc(i)})).sort((p,q)=>p.d.localeCompare(q.d)||(mins(p.i.start)??1e4)-(mins(q.i.start)??1e4));
- const rt=its.filter(i=>i.kind==='routine');
- const past=its.filter(i=>i.kind==='once'&&i.date<t).sort((p,q)=>q.date.localeCompare(p.date));
- const L=(arr,f)=>`<ul class="list">${arr.map(f).join('')}</ul>`;
- W.innerHTML=`<div class="bxh" style="--c:${b.color}"><div class="r"><button class="ib" id="bxBack" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="bxEdit" aria-label="Editar caixinha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>
-  <div><h2>${esc(b.name)}</h2><p>${its.length} ${its.length===1?'item':'itens'}</p></div>
-  <button class="add" id="bxAdd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar nesta caixinha</button></div>
-  ${!its.length?`<div class="empty" style="margin-top:14px"><h3>Caixinha vazia</h3>Toque em “Adicionar nesta caixinha” ou escolha esta caixinha ao criar um item.</div>`:''}
-  ${up.length?`<div class="sec">Próximos<span>${up.length}</span></div>`+L(up,x=>card(x.i,x.d,{noBox:true,dateLbl:dm(x.d)+' · '+inDays(x.d)})):''}
-  ${rt.length?`<div class="sec">Na rotina<span>${rt.length}</span></div>`+L(rt,i=>card(i,nextOcc(i),{noBox:true,days:true})):''}
-  ${past.length?`<details class="past"><summary class="sec">Já passaram<span>${past.length} · ver</span></summary>${L(past,i=>card(i,i.date,{noBox:true,dateLbl:dm(i.date)}))}</details>`:''}`;
-}
-function boxEdit(b,cb){
- const isNew=!b;let col=b?b.color:BXC[S.boxes.length%BXC.length];
- $('#dlgT').textContent=isNew?'Nova caixinha':'Editar caixinha';$('#dlgP').textContent='';$('#dlgP').hidden=true;
- $('#dlgB').innerHTML=`<input class="inp" id="bxName" maxlength="30" placeholder="Ex.: Aniversários" value="${esc(b?b.name:'')}"><div class="sw" id="bxCol" style="margin:8px 0">${BXC.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===col?'on':''}" aria-label="Cor"></button>`).join('')}</div><button class="btn pri" data-a="save">${isNew?'Criar caixinha':'Salvar'}</button>${isNew?'':'<button class="btn dng" data-a="del">Excluir caixinha</button>'}<button class="btn" data-a="cancel">Cancelar</button>`;
- $('#dlg').classList.add('on');$('#dlgScrim').classList.add('on');setTimeout(()=>$('#bxName').focus(),150);
- const close=()=>{$('#dlg').classList.remove('on');$('#dlgScrim').classList.remove('on');$('#dlgP').hidden=false};
- $('#dlgB').onclick=e=>{
-  const sw=e.target.closest('#bxCol button');if(sw){col=sw.dataset.c;document.querySelectorAll('#bxCol button').forEach(x=>x.classList.toggle('on',x===sw));return}
-  const a=e.target.closest('[data-a]');if(!a)return;
-  if(a.dataset.a==='cancel')return close();
-  if(a.dataset.a==='save'){const n=$('#bxName').value.trim();if(!n){$('#bxName').focus();return}snap();
-   if(isNew){b={id:uid(),name:n,color:col};S.boxes.push(b)}else{b.name=n;b.color=col}
-   save();close();render();cb&&cb(b);toast(isNew?'Caixinha criada':'Caixinha salva')}
-  if(a.dataset.a==='del'){close();ask('Excluir a caixinha “'+b.name+'”?','Os itens dela continuam na sua agenda, só saem da caixinha.',[{t:'Excluir caixinha',v:1,cls:'dng'}]).then(ok=>{if(!ok)return;snap();S.boxes=S.boxes.filter(x=>x!==b);S.items.forEach(i=>{if(i.box===b.id)i.box=''});curBox=null;save();render();toast('Caixinha excluída',true)})}
- };
-}
-function render(){applyLook();gaRender();renderHeader();renderWeek();renderDay();renderRtPanel();if(view==='proximos'){renderCal();renderUp()}if(view==='rotina')renderRt();if(view==='caixinhas')renderBx();if(view==='ajustes')renderSet();if(view==='busca')renderBusca();if(view==='notas')renderNotas()}
+function render(){applyLook();gaRender();renderHeader();renderWeek();renderDay();renderRtPanel();if(view==='proximos'){renderCal();renderUp()}if(view==='rotina')renderRt();if(view==='ajustes')renderSet();if(view==='busca')renderBusca();if(view==='notas')renderNotas()}
 
 function route(){
- const h=(location.hash||'#hoje').slice(1);const nv=['hoje','proximos','garagem','caixinhas','rotina','busca','notas','ajustes'].includes(h)?h:'hoje';if(nv!==view)curBox=null;view=nv;
+ const h=(location.hash||'#hoje').slice(1);const nv=['hoje','proximos','garagem','rotina','busca','notas','ajustes'].includes(h)?h:'hoje';view=nv;
  if(view!=='hoje')setRt(false);closeView();closePdf();if(edNote&&view!=='notas')closeNote();$('#rtTab').hidden=view!=='hoje';document.body.classList.toggle('hj',view==='hoje');document.body.classList.toggle('ga',view==='garagem');gaClose();
  if(view==='proximos'){calM=sel.slice(0,7);calPick=sel}
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
@@ -1014,16 +969,17 @@ function renderCal(){
  $('#cToday').hidden=calM===t.slice(0,7)&&weekStart(calPick)===weekStart(t);
  const pw=weekStart(calPick);let s=weekStart(first),rows='';
  while(true){
-  rows+=`<div class="wr${s===pw?' on':''}">`+Array.from({length:7},(_,k)=>{const d=addD(s,k),x=pd(d),a=agendaFor(d);
+  rows+=`<div class="wr${s===pw?' on':''}">`+Array.from({length:7},(_,k)=>{const d=addD(s,k),x=pd(d),a=d<t?[]:agendaFor(d);
    const dots=a.slice(0,3).map(i=>`<i style="background:${catOf(i.cat).c}"></i>`).join('')+(a.length>3?'<em>+</em>':'');
-   return `<button class="cd${d.slice(0,7)!==calM?' out':''}${d===t?' today':''}${d===calPick?' pick':''}${k>4?' wkend':''}" data-cd="${d}" aria-label="${x.getDate()} de ${MO[x.getMonth()]}, ${a.length} compromisso${a.length===1?'':'s'}"><b>${x.getDate()}</b><span class="dt">${dots}</span></button>`}).join('')+'</div>';
+   return `<button class="cd${d.slice(0,7)!==calM?' out':''}${d===t?' today':''}${d===calPick?' pick':''}${k>4?' wkend':''}" data-cd="${d}" aria-label="${x.getDate()} de ${MO[x.getMonth()]}${d<t?'':`, ${a.length} compromisso${a.length===1?'':'s'}`}"><b>${x.getDate()}</b><span class="dt">${dots}</span></button>`}).join('')+'</div>';
   s=addD(s,7);if(s.slice(0,7)!==calM)break;
  }
  $('#cal').innerHTML=`<div class="wh">${['S','T','Q','Q','S','S','D'].map(l=>`<span>${l}</span>`).join('')}</div>`+rows;
  const days=Array.from({length:7},(_,k)=>addD(pw,k)),a=pd(days[0]),b=pd(days[6]);
- const tot=days.reduce((n,d)=>n+agendaFor(d).length,0);
+ const tot=days.reduce((n,d)=>n+(d<t?0:agendaFor(d).length),0);
  const rng=a.getMonth()===b.getMonth()?a.getDate()+' a '+b.getDate()+' de '+MO[b.getMonth()]:a.getDate()+' de '+MO[a.getMonth()]+' a '+b.getDate()+' de '+MO[b.getMonth()];
- $('#wkSum').innerHTML=`<div class="ws"><h3>${rng}<span>${tot?tot+' compromisso'+(tot>1?'s':''):'livre'}</span></h3>${days.map(d=>{
+ $('#wkSum').innerHTML=`<div class="ws"><h3>${rng}<span>${tot?tot+' compromisso'+(tot>1?'s':''):days[6]<t?'já passou':'livre'}</span></h3>${days.map(d=>{
+  if(d<t)return `<button class="wsr gone${d===calPick?' pick':''}" data-wd="${d}"><span class="wsd"><small>${WD[pd(d).getDay()]}</small><b>${pd(d).getDate()}</b></span><span class="wsl"></span><span></span></button>`;
   const x=pd(d),ag=agendaFor(d),rt=rotinaFor(d),rd=rt.filter(i=>isDone(d,i.id)).length;
   const lines=ag.length?ag.slice(0,4).map(i=>`<div class="wse" style="--c:${catOf(i.cat).c}">${i.start?'<b>'+esc(fmtT(i.start))+'</b>':''}${esc(i.title)}</div>`).join('')+(ag.length>4?`<div class="wsx">+${ag.length-4} mais</div>`:''):'<div class="wsx">Livre</div>';
   const rc=rt.length?`<span class="rtc${d<=t&&rd===rt.length?' full':''}" title="Rotina">↻ ${d<=t?rd+'/':''}${rt.length}</span>`:'<span></span>';
@@ -1100,13 +1056,13 @@ let vwItem=null,vwDay='';
 function openView(it,d){vwItem=it;vwDay=d||'';paintView();$('#vw').classList.add('on');$('#vwScrim').classList.add('on')}
 function closeView(){$('#vw').classList.remove('on');$('#vwScrim').classList.remove('on');vwItem=null}
 function paintView(){
- const i=vwItem;if(!i)return;const d=vwDay,c=catOf(i.cat),bx=boxOf(i.box),t=today(),dn=d&&isDone(d,i.id);
+ const i=vwItem;if(!i)return;const d=vwDay,c=catOf(i.cat),t=today(),dn=d&&isDone(d,i.id);
  const rows=[];
  if(d){let sub=inDays(d);sub=sub.charAt(0).toUpperCase()+sub.slice(1);rows.push([ 'cal',longDate(d),sub])}
  if(isRep(i)){const how=i.kind==='routine'?(i.days.length===7?'Todo dia':'Toda '+[1,2,3,4,5,6,0].filter(w=>i.days.includes(w)).map(w=>WD[w].toLowerCase()).join(', ').replace(/, ([^,]*)$/,' e $1')):repHint(i.kind,i.date)||repLbl(i);
   rows.push(['rep',how,(inRt(i)?'Na rotina':'Compromisso que se repete')+(i.active===false?' · pausado':'')])}
  rows.push(['clock',i.start?timeLbl(i):(isRep(i)&&i.kind!=='routine'?'Dia todo':'Sem horário marcado'),durLbl(i)?'Duração: '+durLbl(i):''])
- let html=`<div class="vwH"><span class="ic" style="background:${c.c}">${svg(c.i)}</span><div class="tg2">${bx?`<em style="background:${bx.color};color:#fff">${esc(bx.name)}</em>`:''}${dn?'<em style="background:var(--acc);color:#fff">Feito</em>':''}</div><button class="x" data-v="close" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ let html=`<div class="vwH"><span class="ic" style="background:${c.c}">${svg(c.i)}</span><div class="tg2">${dn?'<em style="background:var(--acc);color:#fff">Feito</em>':''}</div><button class="x" data-v="close" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <h2 class="vwT${dn?' dn':''}">${esc(i.title)}</h2>`;
  html+=rows.map(([k,b,s])=>`<div class="vwR"><i>${vsvg(k)}</i><div><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:''}</div></div>`).join('');
  if(i.notes)html+=`<div class="vwR" style="align-items:start"><i>${vsvg('note')}</i><div><small style="margin:0 0 2px">Anotações</small><div class="vwN">${linkify(i.notes)}</div></div></div>`;
@@ -1129,8 +1085,8 @@ $('#vwBody').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const
 const norm=x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function renderBusca(){
  const q=norm($('#bq').value.trim()),R=$('#bRes'),t=today();
- if(!q){R.innerHTML=`<div class="empty"><h3>Procure qualquer coisa</h3>Pelo nome, pela anotação, pelo contato ou pela caixinha. Vale para compromissos futuros, passados e rotina.</div>`;return}
- const hit=S.items.filter(i=>q.split(/\s+/).every(w=>norm([i.title,i.notes,i.contact,(boxOf(i.box)||{}).name,catOf(i.cat).n].join(' ')).includes(w)));
+ if(!q){R.innerHTML=`<div class="empty"><h3>Procure qualquer coisa</h3>Pelo nome, pela anotação ou pelo contato. Vale para compromissos futuros, passados e rotina.</div>`;return}
+ const hit=S.items.filter(i=>q.split(/\s+/).every(w=>norm([i.title,i.notes,i.contact,catOf(i.cat).n].join(' ')).includes(w)));
  if(!hit.length){R.innerHTML=`<div class="empty"><h3>Nada encontrado</h3>Tente outra palavra.</div>`;return}
  const up=hit.filter(i=>!inRt(i)&&(isRep(i)||i.date>=t)).map(i=>({i,d:nextOcc(i)})).sort((a,b)=>a.d.localeCompare(b.d)||(mins(a.i.start)??1e4)-(mins(b.i.start)??1e4));
  const rt=hit.filter(inRt),past=hit.filter(i=>i.kind==='once'&&i.date<t).sort((a,b)=>b.date.localeCompare(a.date));
@@ -1492,7 +1448,7 @@ $('#pkBody').onclick=e=>{let b;
 };
 /* seletor: escolher compromisso/rotina para anexar uma nota ou pasta */
 function pickItem(node,after){pkMode='item';pkCb=null;
- const t=today(),list=S.items.filter(i=>i.kind!=='once'||i.date>=addD(t,-30)).map(i=>({i,d:nextOcc(i)})).sort((a,b)=>inRt(a.i)-inRt(b.i)||a.d.localeCompare(b.d));
+ const t=today(),list=S.items.filter(i=>i.kind!=='once'||i.date>=t).map(i=>({i,d:nextOcc(i)})).sort((a,b)=>inRt(a.i)-inRt(b.i)||a.d.localeCompare(b.d));
  const paint=q=>{const Q=norm(q);const L=list.filter(x=>!Q||norm(x.i.title).includes(Q));
   $('#pkList').innerHTML=L.length?L.map(({i,d})=>{const on=(i.att||[]).some(a=>a.t===node.t&&a.id===node.id);return `<li><button class="nrow${on?' sel':''}" data-pi="${esc(i.id)}"><i style="background:${catOf(i.cat).c};color:#fff">${svg(catOf(i.cat).i)}</i><span><b>${esc(i.title)}</b><small>${inRt(i)?'Rotina · '+esc(repLbl(i)):esc(dm(d)+' · '+inDays(d))}${i.start?' · '+esc(fmtT(i.start)):''}</small></span><em>${on?ni('ok',18,2.6):''}</em></button></li>`}).join(''):'<p class="fhint" style="text-align:center;padding:18px 0">Nenhum compromisso encontrado.</p>'};
  $('#pkBody').innerHTML=`<h3><span>Anexar em qual compromisso?</span><button type="button" class="x" data-pk="close" aria-label="Fechar">${ni('back',20,2.4).replace('M15 5l-7 7 7 7','M6 6l12 12M18 6L6 18')}</button></h3>
@@ -1533,10 +1489,9 @@ function ask(title,text,buttons){return new Promise(res=>{$('#dlgT').textContent
 $('#dlgScrim').onclick=()=>{const c=document.querySelector('#dlgB [data-k="-1"],#dlgB [data-a="cancel"]');c&&c.click()};
 
 /* sheet */
-let fpt=null,endTouched=false,fatt=[],flane=null,lastRep='routine',editing=null,fk='once',fdays=[],fcat='pessoal',fbox='';
+let fpt=null,endTouched=false,fatt=[],flane=null,lastRep='routine',editing=null,fk='once',fdays=[],fcat='pessoal';
 $('#fCat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}" style="background:${c.c}" aria-label="Ícone ${c.n}">${svg(c.i,2.2)}</button>`).join('');
 $('#fDays').innerHTML=[1,2,3,4,5,6,0].map(w=>`<button type="button" data-w="${w}" aria-label="${WD[w]}">${WL[w]}</button>`).join('');
-function paintBox(){$('#fBox').innerHTML=`<button type="button" data-b="" class="${fbox?'':'on'}">Nenhuma</button>`+S.boxes.map(b=>`<button type="button" data-b="${esc(b.id)}" class="${fbox===b.id?'on':''}"><i style="background:${b.color}"></i>${esc(b.name)}</button>`).join('')+`<button type="button" data-b="+">+ Nova</button>`}
 $('#fFreq').innerHTML=FREQ.map(([k,n])=>`<button type="button" data-f="${k}">${n}</button>`).join('');
 function paintSheet(){
  {const v=fpt??fk!=='yearly';$('#fPt').classList.toggle('on',v);$('#fPt').setAttribute('aria-checked',v)}
@@ -1545,7 +1500,6 @@ function paintSheet(){
  {const ef=flane||(fk==='routine'?'rt':'ag');document.querySelectorAll('#fLane button').forEach(b=>b.classList.toggle('on',b.dataset.v===ef))}
  document.querySelectorAll('#fFreq button').forEach(b=>b.classList.toggle('on',b.dataset.f===fk));
  $('#fHint').textContent=fk==='once'||fk==='routine'?'':repHint(fk,$('#fDate').value);
- document.querySelectorAll('#fBox button').forEach(b=>b.classList.toggle('on',b.dataset.b===fbox));
  document.querySelectorAll('#fKind button').forEach(b=>b.classList.toggle('on',(fk==='once')===(b.dataset.v==='once')));
  $('#wrapDate').hidden=fk==='routine';$('#wrapDays').hidden=fk!=='routine';
  document.querySelectorAll('#fDays button').forEach(b=>b.classList.toggle('on',fdays.includes(+b.dataset.w)));
@@ -1556,7 +1510,7 @@ function openSheet(item,preset={}){
  const i=item||{title:'',kind:'once',date:sel,days:[pd(sel).getDay()],start:'',end:'',cat:'pessoal',notes:'',...preset};
  $('#shTitle').textContent=item?'Editar':'Novo item';
  $('#fTitle').value=i.title;$('#fDate').value=i.date||sel;$('#fStart').value=i.start;$('#fEnd').value=i.end;$('#fNotes').value=i.notes;
- fatt=(i.att||[]).filter(a=>nodeOf(a));paintAtt();flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:[pd(sel).getDay()])];fcat=i.cat;fbox=boxOf(i.box)?i.box:'';endTouched=false;lastStart=i.start||'';paintBox();
+ fatt=(i.att||[]).filter(a=>nodeOf(a));paintAtt();flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:[pd(sel).getDay()])];fcat=i.cat;endTouched=false;lastStart=i.start||'';
  $('#fDel').hidden=!item;$('#fNote').hidden=!(item&&isRep(item));
  paintSheet();$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');
  if(!item){try{$('#fTitle').focus({preventScroll:true})}catch(_){$('#fTitle').focus()}}
@@ -1572,7 +1526,6 @@ $('#fFreq').onclick=e=>{const b=e.target.closest('button');if(b){fk=lastRep=b.da
 $('#fDate').addEventListener('change',paintSheet);
 $('#fDays').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=+b.dataset.w;fdays=fdays.includes(w)?fdays.filter(x=>x!==w):[...fdays,w];paintSheet()};
 document.querySelector('#wrapDays .presets').onclick=e=>{const b=e.target.closest('button');if(b){fdays=[...b.dataset.p].map(Number);paintSheet()}};
-$('#fBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.b==='+'){boxEdit(null,nb=>{fbox=nb.id;paintBox()});return}fbox=b.dataset.b;if(fbox&&/anivers/i.test(boxOf(fbox).name)&&!editing&&fk==='once'){fk='yearly';if(!$('#fTitle').value.trim())$('#fTitle').placeholder='Ex.: Aniversário do Pedro'}paintSheet()};
 $('#fCat').onclick=e=>{const b=e.target.closest('button');if(b){fcat=b.dataset.c;paintSheet()}};
 /* começa mudou: termina vai para 30 min depois (se a pessoa já mexeu no termina, mantém a duração que ela escolheu) */
 let lastStart='';
@@ -1588,7 +1541,7 @@ $('#sheet').onsubmit=e=>{
  const title=$('#fTitle').value.trim();if(!title){$('#fTitle').focus();return}
  if(fk==='routine'&&!fdays.length){toast('Escolha pelo menos um dia da semana');return}
  let st=$('#fStart').value,en=$('#fEnd').value;if(en&&!st)en='';if(st&&en&&mins(en)<=mins(st))en='';
- const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane,box:fbox};if(fpt!=null)data.pt=fpt;
+ const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane};if(fpt!=null)data.pt=fpt;
  snap();
  if(editing){Object.assign(editing,data);delete editing.sample;toast('Alterações salvas')}
  else{S.items.push({id:uid(),active:true,created:Date.now(),...data});toast(fk==='once'?'Compromisso adicionado':fk==='routine'?'Adicionado à rotina':'Adicionado: '+repLbl({kind:fk}).toLowerCase())}
@@ -1604,17 +1557,12 @@ $('#fDel').onclick=async()=>{
  if(v==='day'){(S.skip[sel]=S.skip[sel]||[]).push(i.id)}else S.items=S.items.filter(x=>x!==i);
  save();closeSheet();render();toast('Excluído',true);
 };
-$('#fab').onclick=()=>{if(view==='notas'){newNote();return}const b=view==='caixinhas'&&boxOf(curBox);openSheet(null,view==='rotina'?{kind:'routine'}:b?{box:b.id,kind:/anivers/i.test(b.name)?'yearly':'once',date:today()}:{})};
+$('#fab').onclick=()=>{if(view==='notas'){newNote();return}openSheet(null,view==='rotina'?{kind:'routine'}:{})};
 
 /* list actions */
 document.querySelector('main').addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');
  if(e.target.id==='rmSample'){snap();const ids=S.items.filter(i=>i.sample).map(i=>i.id);S.items=S.items.filter(i=>!i.sample);for(const k in S.order)S.order[k]=S.order[k].filter(x=>!ids.includes(x));save();render();toast('Exemplos apagados',true);return}
- const bxb=e.target.closest('[data-bx]');if(bxb){curBox=bxb.dataset.bx;render();scrollTo(0,0);return}
- if(e.target.closest('#bxNew')){boxEdit(null,nb=>{curBox=nb.id;render()});return}
- if(e.target.closest('#bxBack')){curBox=null;render();scrollTo(0,0);return}
- if(e.target.closest('#bxEdit')){boxEdit(boxOf(curBox));return}
- if(e.target.closest('#bxAdd')){const bb=boxOf(curBox);openSheet(null,{box:bb.id,kind:/anivers/i.test(bb.name)?'yearly':'once',date:today()});return}
  if(!b)return;
  const li=b.closest('.it'),id=li.dataset.id,it=S.items.find(x=>x.id===id);if(!it)return;
  const act=b.dataset.act;
