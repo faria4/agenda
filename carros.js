@@ -1471,73 +1471,83 @@ Renault Rafale e-Tech|200|1.2 T + elétrico|2024-2026|48000|n|448397697584|6|suv
 Renault Sport Megane R.S. Ultime|300|1.8 T|2023-2023|50000|m|154996666376|8|hatch|Renault
 Renault Arkana e-Tech|160|1.6 + elétrico|2021-2026|36000|n|448297697574|7|suvc|Renault`;
 /* Caminhões e ônibus: nome | hp | motor | anos | US$ | e=preço estimado, h=potência a conferir | 14 notas (a=10) | uso | desenho | marca */
-const CAM=`Kenworth T680|605|6 cilindros 15.0 Td|2012-2026|193301||28984969888aa3|e|bic|Kenworth
-Kenworth W900L|605|6 cilindros 15.0 Td|1990-2026|230000|e|2998494985aaa3|e|bic|Kenworth
-Kenworth W990|605|6 cilindros 15.0 Td|2018-2026|215000|eh|28984969889aa3|e|bic|Kenworth
-Kenworth T880|605|6 cilindros 15.0 Td|2013-2026|220905|h|98674945a78a44|o|bicb|Kenworth
-Kenworth C580|605|6 cilindros 15.0 Td|2024-2026|300000|eh|59883939a88a52|p|bicb|Kenworth
-Peterbilt 579|605|6 cilindros 15.0 Td|2012-2026|196777|h|28984969888aa3|e|bic|Peterbilt
-Peterbilt 589|605|6 cilindros 15.0 Td|2023-2026|234900|h|2898495987aaa3|e|bic|Peterbilt
-Peterbilt 567|605|6 cilindros 15.0 Td|2013-2026|183900|h|98674945a78a44|o|bicb|Peterbilt
-Western Star 47X|525|6 cilindros Td|2021-2026|203500|h|a6674845a77944|o|bicb|Western Star
-Western Star 49X|600|6 cilindros Td|2020-2026|199900|h|a6674845a78a44|o|bicb|Western Star
-Western Star 57X|600|6 cilindros Td|2022-2026|195000|e|36984869888aa3|e|bic|Western Star
-Freightliner Cascadia|505|6 cilindros Td|2024-2026|174999|h|269848898878a3|e|bic|Freightliner
+const CAM=`DAF XB|310|6 cilindros Td|2023-2026|75000|e|35676784566538|d|bau|DAF
+DAF XBC|310|6 cilindros Td|2023-2026|90000|e|96774855a76544|o|bas|DAF
+DAF XD|450|6 cilindros Td|2022-2026|100000|e|26a848798878a3|e|cav|DAF
+DAF XDC|450|6 cilindros Td|2022-2026|143900||96774855a77844|o|bas|DAF
+DAF XF|530|6 cilindros Td|2021-2026|106900||26a848798889a3|e|cav|DAF
+DAF XFC|530|6 cilindros Td|2021-2026|145500||96774855a78944|o|bas|DAF
+DAF XG+|660|6 cilindros 15.0 Td|2021-2026|170000|e|26a8487a88aaa3|e|cav|DAF
+Ford 4445 XD|450|6 cilindros 12.7 Td|2024-2026|148000|e|95675845a76844|o|bas|Ford
+Ford F-Max|510|6 cilindros 12.7 Td|2018-2026|140400||259858698878a3|e|cav|Ford
 Freightliner 114SD Plus|525|6 cilindros 12.8 Td|2023-2026|234500||96674845a76944|o|bicb|Freightliner
-Freightliner M2 106 Plus|360|6 cilindros Td|2023-2026|115000|eh|35576774565638|d|bau|Freightliner
+Freightliner Cascadia|525|6 cilindros Td|2024-2026|174999||269848898879a3|e|bic|Freightliner
+Freightliner M2 106 Plus|360|6 cilindros Td|2023-2026|115000|e|35576774565638|d|bau|Freightliner
+Hyundai HR|130|2.5 Td|2005-2026|32000|e|2644889333422a|l|leve|Hyundai
+Hyundai XCient|540|6 cilindros Td|2013-2026|150000|e|259848698869a3|e|cav|Hyundai
+International HX 620|605|6 cilindros 15.0 Td|2016-2026|170000||95674845a77a44|o|bicb|International
+International Lonestar|605|6 cilindros 15.0 Td|2008-2024|175000|e|25984859879aa3|e|bic|International
+International LT 625|565|6 cilindros 15.0 Td|2016-2026|149900||259848698869a3|e|bic|International
+International MV|360|6 cilindros Td|2018-2026|104900||34576774565638|d|bau|International
+Isuzu Giga|520|6 cilindros Td|2015-2026|159500||26985a698879a3|e|cav|Isuzu
+Iveco Eurocargo|320|6 cilindros Td|2015-2026|70000|e|34577774565538|d|bau|Iveco
+Iveco Evadys|400|6 cilindros Td|2016-2026|267000|h|13a8486a3877a3|b|bus|Iveco
+Iveco S-Way|580|6 cilindros 13 Td|2019-2026|142200||25985869887aa3|e|cav|Iveco
+Iveco T-Way|540|6 cilindros 13 Td|2021-2026|130000|e|95675845a76944|o|bas|Iveco
+Iveco X-Way|580|6 cilindros 13 Td|2017-2026|101500||95675845a76a44|o|bas|Iveco
+Kenworth C580|605|6 cilindros 15.0 Td|2024-2026|300000|e|59883939a88a52|p|bicb|Kenworth
+Kenworth T680|605|6 cilindros 15.0 Td|2012-2026|193301||28984969888aa3|e|bic|Kenworth
+Kenworth T880|605|6 cilindros 15.0 Td|2013-2026|220905||98674945a78a44|o|bicb|Kenworth
+Kenworth W900L|605|6 cilindros 15.0 Td|1990-2026|230000|e|2998494985aaa3|e|bic|Kenworth
+Kenworth W990|605|6 cilindros 15.0 Td|2018-2026|215000|e|28984969889aa3|e|bic|Kenworth
+Kia Bongo|130|2.5 Td|2004-2026|33000||5744889333422a|l|leve|Kia
+Mack Anthem|540|6 cilindros 13 Td|2025-2026|155000|e|369848698889a3|e|bic|Mack
 Mack Granite|540|6 cilindros 13 Td|2026-2027|200000|e|a6674845a78944|o|bicb|Mack
-Mack Anthem|540|6 cilindros 13 Td|2025-2026|155000|eh|369848698889a3|e|bic|Mack
 Mack Pinnacle|505|6 cilindros 13 Td|2006-2026|148000|e|369848698878a3|e|bic|Mack
-Mack Pioneer|540|6 cilindros 13 Td|2025-2026|185000|eh|369848698889a3|e|bic|Mack
+Mack Pioneer|540|6 cilindros 13 Td|2025-2026|185000|e|369848698889a3|e|bic|Mack
+MAN Lion's Coach|520|6 cilindros Td|2017-2026|369000||14a8386a3899a3|b|bus|MAN
+MAN TGL|250|Diesel turbo Td|2020-2026|64000|eh|35576774565438|d|bau|MAN
+MAN TGM|320|6 cilindros Td|2020-2026|81100||35576774566538|d|bau|MAN
+MAN TGS|560|6 cilindros Td|2020-2026|150000|e|96674845a77944|o|bas|MAN
+MAN TGX|640|6 cilindros 15.2 Td|2020-2026|180000|e|26984869889aa3|e|cav|MAN
+Mercedes-Benz Actros L|625|6 cilindros Td|2021-2026|158000|e|2699486989aaa3|e|cav|Mercedes-Benz
+Mercedes-Benz Actros L ProCabin|625|6 cilindros Td|2024-2026|165700||269948798aaaa3|e|cav|Mercedes-Benz
+Mercedes-Benz Arocs|625|6 cilindros Td|2013-2026|141100||96684845a88a44|o|bas|Mercedes-Benz
+Mercedes-Benz Atego|299|6 cilindros Td|2013-2026|113100|h|35586774576538|d|bau|Mercedes-Benz
+Mercedes-Benz Tourismo|456|6 cilindros Td|2017-2026|449300|h|14a9386a3998a3|b|bus|Mercedes-Benz
+Mitsubishi Fuso Super Great|530|6 cilindros 12.8 Td|2023-2026|173900||269859698879a3|e|cav|Mitsubishi Fuso
+Peterbilt 567|605|6 cilindros 15.0 Td|2013-2026|183900||98674945a78a44|o|bicb|Peterbilt
+Peterbilt 579|605|6 cilindros 15.0 Td|2012-2026|196777||28984969888aa3|e|bic|Peterbilt
+Peterbilt 589|605|6 cilindros 15.0 Td|2023-2026|234900||2898495987aaa3|e|bic|Peterbilt
+Renault D-Wide|430|6 cilindros 11 Td|2013-2026|90000|e|34576774565738|d|bau|Renault
+Renault K 540|540|6 cilindros 13 Td|2013-2026|125000|e|95674845a77944|o|bas|Renault
+Renault T-High|540|6 cilindros 13 Td|2021-2026|110700||259848698889a3|e|cav|Renault
+Scania G-560 XT|560|6 cilindros 13 Td|2021-2026|193600||97674945a78944|o|bas|Scania
+Scania P-360|360|Diesel turbo Td|2018-2026|144400||36576874567638|d|bau|Scania
+Scania R-560|560|6 cilindros 13 Td|2021-2026|187800||279849698899a3|e|cav|Scania
+Scania R-560 Dynamic|560|6 cilindros 13 Td|2026-2026|195000|e|279849798999a3|e|cav|Scania
+Scania R-770 V8|770|V.8 16.4 Td|2020-2026|255000|e|48983939a8aa92|p|cav|Scania
+Scania S-560|560|6 cilindros 13 Td|2021-2026|195000|e|2798496988a9a3|e|cav|Scania
+Scania S-560 Dynamic|560|6 cilindros 13 Td|2026-2026|202000|e|2798497989a9a3|e|cav|Scania
+Scania S-770 V8|770|V.8 16.4 Td|2020-2026|261500||48983939a8aa92|p|cav|Scania
+Scania Touring|500|6 cilindros 13 Td|2009-2026|277100||15a8396a3898a3|b|bus|Scania
+Volkswagen Constellation|540|6 cilindros Td|2005-2026|148900||269868698869a3|e|cav|Volkswagen
+Volkswagen Delivery 11.180|175|Diesel turbo Td|2017-2026|73500||35578774564338|d|bau|Volkswagen
+Volkswagen Meteor|540|6 cilindros 13 Td|2020-2026|158800||269868698879a3|e|cav|Volkswagen
+Volvo 9800|500|6 cilindros 13 Td|2018-2026|420000|e|15a9386a3898a3|b|bus|Volvo
+Volvo FE-350|350|6 cilindros Td|2013-2026|110000|e|36586774566638|d|bau|Volvo
+Volvo FH-540 Globetrotter|540|6 cilindros 13 Td|2012-2026|209100||279948698899a3|e|cav|Volvo
+Volvo FH-540 Globetrotter Aero|540|6 cilindros 13 Td|2024-2026|221000|e|279948798999a3|e|cav|Volvo
+Volvo FH16-780|780|6 cilindros 17 Td|2024-2026|182000|e|48993839a8aa92|p|cav|Volvo
+Volvo FH16-780 Aero|780|6 cilindros 17 Td|2024-2026|187100||48993849a9aa92|p|cav|Volvo
+Volvo FMX-540|540|6 cilindros 13 Td|2013-2026|254500||97684845a78944|o|bas|Volvo
+Volvo VHD|500|6 cilindros 13 Td|2000-2026|185000|e|97684845a77844|o|bicb|Volvo
 Volvo VNL-860|540|6 cilindros 13 Td|2024-2026|183950||279948698899a3|e|bic|Volvo
 Volvo VNR-660|540|6 cilindros 13 Td|2018-2026|160000|e|27994869887995|e|bic|Volvo
 Volvo VNX|540|6 cilindros 13 Td|2026-2027|210000|e|48993839a88992|p|bic|Volvo
-Volvo VHD|500|6 cilindros 13 Td|2000-2026|185000|e|97684845a77844|o|bicb|Volvo
-Volvo FH-540|540|6 cilindros 13 Td|2012-2026|215300||279948698899a3|e|cav|Volvo
-Volvo FH16-780|780|6 cilindros 17 Td|2024-2026|187100||48993839a8aa92|p|cav|Volvo
-Volvo FMX-540|540|6 cilindros 13 Td|2013-2026|254500||97684845a78944|o|bas|Volvo
-Volvo FE-350|350|6 cilindros Td|2013-2026|110000|e|36586774566638|d|bau|Volvo
-Volvo 9800|460|6 cilindros 13 Td|2018-2026|420000|eh|15a9386a3898a3|b|bus|Volvo
-International LT|515|6 cilindros Td|2016-2026|149900|h|259848698869a3|e|bic|International
-International HX|565|6 cilindros 15.0 Td|2016-2026|170000|h|95674845a77944|o|bicb|International
-International MV|360|6 cilindros Td|2018-2026|104900||34576774565638|d|bau|International
-International Lonestar|605|6 cilindros 15.0 Td|2008-2024|175000|e|25984859879aa3|e|bic|International
-DAF XB|310|6 cilindros Td|2023-2026|75000|e|35676784566538|d|bau|DAF
-DAF XBC|310|6 cilindros Td|2023-2026|90000|e|96774855a76544|o|bas|DAF
-DAF XD|450|6 cilindros Td|2022-2026|100000|eh|26a848798878a3|e|cav|DAF
-DAF XF|530|6 cilindros Td|2021-2026|106900|h|26a848798889a3|e|cav|DAF
-DAF XG+|660|6 cilindros 15.0 Td|2021-2026|170000|e|26a8487a88aaa3|e|cav|DAF
-Renault Trucks T-High|540|6 cilindros 13 Td|2021-2026|110700||259848698889a3|e|cav|Renault Trucks
-Renault Trucks K|520|6 cilindros 13 Td|2013-2026|125000|e|95674845a77944|o|bas|Renault Trucks
-Renault Trucks D Wide|320|6 cilindros Td|2013-2026|90000|e|34576774565538|d|bau|Renault Trucks
-Mercedes-Benz Actros L|625|6 cilindros Td|2021-2026|165700|h|2699486989aaa3|e|cav|Mercedes-Benz
-Mercedes-Benz Arocs|625|6 cilindros Td|2013-2026|141100|h|96684845a88a44|o|bas|Mercedes-Benz
-Mercedes-Benz Atego|299|6 cilindros Td|2013-2026|113100||35586774576538|d|bau|Mercedes-Benz
-Mercedes-Benz Tourismo|456|6 cilindros Td|2017-2026|449300||14a9386a3998a3|b|bus|Mercedes-Benz
-MAN TGX|640|6 cilindros 15.2 Td|2020-2026|180000|e|26984869889aa3|e|cav|MAN
-MAN TGS|520|6 cilindros Td|2020-2026|150000|e|96674845a77944|o|bas|MAN
-MAN TGM|320|6 cilindros Td|2020-2026|81100||35576774566538|d|bau|MAN
-MAN TGL|250|Diesel turbo Td|2020-2026|64000|e|35576774565438|d|bau|MAN
-MAN Lion's Coach|510|6 cilindros Td|2017-2026|369000|h|14a8386a3898a3|b|bus|MAN
-Iveco S-Way|580|6 cilindros 13 Td|2019-2026|142200|h|25985869887aa3|e|cav|Iveco
-Iveco T-Way|580|6 cilindros 13 Td|2021-2026|130000|e|95675845a76a44|o|bas|Iveco
-Iveco X-Way|580|6 cilindros 13 Td|2017-2026|101500|h|95675845a76a44|o|bas|Iveco
-Iveco Eurocargo|320|6 cilindros Td|2015-2026|70000|eh|34577774565538|d|bau|Iveco
-Iveco Evadys|400|6 cilindros Td|2016-2026|267000||13a8486a3877a3|b|bus|Iveco
-Scania R-770|770|V.8 16.4 Td|2020-2026|255000|e|48983939a8aa92|p|cav|Scania
-Scania S-770|770|V.8 16.4 Td|2020-2026|261500||48983939a8aa92|p|cav|Scania
-Scania P-360|360|Diesel turbo Td|2018-2026|144000|e|36576874567638|d|bau|Scania
-Scania Touring|500|6 cilindros 13 Td|2009-2026|277100|h|15a8396a3898a3|b|bus|Scania
-Volkswagen Meteor|540|6 cilindros 13 Td|2020-2026|158800||269868698879a3|e|cav|Volkswagen
-Volkswagen Constellation|480|6 cilindros Td|2005-2026|148900|h|269868698868a3|e|cav|Volkswagen
-Volkswagen Delivery|175|Diesel turbo Td|2017-2026|75000|e|35578774564338|d|bau|Volkswagen
-Ford Trucks F-Max|510|6 cilindros 12.7 Td|2018-2026|140400||259858698878a3|e|cav|Ford Trucks
-Ford Trucks 4445 XD|450|6 cilindros 12.7 Td|2024-2026|148000|e|95675845a76844|o|bas|Ford Trucks
-Hyundai XCient|520|6 cilindros Td|2013-2026|150000|eh|259848698869a3|e|cav|Hyundai
-Hyundai HR|130|2.5 Td|2005-2026|32000|e|2644889333422a|l|leve|Hyundai
-Kia Bongo|130|2.5 Td|2004-2026|33000||5744889333422a|l|leve|Kia
-Isuzu Giga|520|6 cilindros Td|2015-2026|159500||26985a698879a3|e|cav|Isuzu
-Mitsubishi Fuso Super Great|530|6 cilindros 12.8 Td|2023-2026|173900||269859698879a3|e|cav|Mitsubishi Fuso`;
+Western Star 47X|525|6 cilindros Td|2021-2026|203500||a6674845a77944|o|bicb|Western Star
+Western Star 49X|605|6 cilindros Td|2020-2026|199900||a6674845a78a44|o|bicb|Western Star
+Western Star 57X|600|6 cilindros Td|2022-2026|195000|e|36984869888aa3|e|bic|Western Star`;
 const FT=['Off-road','Resistência à depreciação','Conforto','Segurança','Manutenção barata','Confiabilidade','Economia','Espaço','Capacidade de carga','Tecnologia','Prestígio','Força na subida','Viagem longa','Manobra na cidade'];
 const USO={e:'Estrada',o:'Obra e fora de estrada',p:'Carga muito pesada',d:'Distribuição',l:'Entrega urbana',b:'Ônibus de viagem'};
 const FE=['Off-road','Resistência à depreciação','Conforto','Esportividade','Segurança','Manutenção barata','Confiabilidade','Economia','Espaço','Capacidade de carga','Tecnologia','Prestígio'];
