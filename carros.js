@@ -1470,16 +1470,93 @@ Renault Zoe|135|Elétrico|2020-2024|33000|n|2263986a6384|6|hatch|Renault
 Renault Rafale e-Tech|200|1.2 T + elétrico|2024-2026|48000|n|448397697584|6|suvc|Renault
 Renault Sport Megane R.S. Ultime|300|1.8 T|2023-2023|50000|m|154996666376|8|hatch|Renault
 Renault Arkana e-Tech|160|1.6 + elétrico|2021-2026|36000|n|448297697574|7|suvc|Renault`;
+/* Caminhões e ônibus: nome | hp | motor | anos | US$ | e=preço estimado, h=potência a conferir | 14 notas (a=10) | uso | desenho | marca */
+const CAM=`Kenworth T680|605|6 cilindros 15.0 Td|2012-2026|193301||28984969888aa3|e|bic|Kenworth
+Kenworth W900L|605|6 cilindros 15.0 Td|1990-2026|230000|e|2998494985aaa3|e|bic|Kenworth
+Kenworth W990|605|6 cilindros 15.0 Td|2018-2026|215000|eh|28984969889aa3|e|bic|Kenworth
+Kenworth T880|605|6 cilindros 15.0 Td|2013-2026|220905|h|98674945a78a44|o|bicb|Kenworth
+Kenworth C580|605|6 cilindros 15.0 Td|2024-2026|300000|eh|59883939a88a52|p|bicb|Kenworth
+Peterbilt 579|605|6 cilindros 15.0 Td|2012-2026|196777|h|28984969888aa3|e|bic|Peterbilt
+Peterbilt 589|605|6 cilindros 15.0 Td|2023-2026|234900|h|2898495987aaa3|e|bic|Peterbilt
+Peterbilt 567|605|6 cilindros 15.0 Td|2013-2026|183900|h|98674945a78a44|o|bicb|Peterbilt
+Western Star 47X|525|6 cilindros Td|2021-2026|203500|h|a6674845a77944|o|bicb|Western Star
+Western Star 49X|600|6 cilindros Td|2020-2026|199900|h|a6674845a78a44|o|bicb|Western Star
+Western Star 57X|600|6 cilindros Td|2022-2026|195000|e|36984869888aa3|e|bic|Western Star
+Freightliner Cascadia|505|6 cilindros Td|2024-2026|174999|h|269848898878a3|e|bic|Freightliner
+Freightliner 114SD Plus|525|6 cilindros 12.8 Td|2023-2026|234500||96674845a76944|o|bicb|Freightliner
+Freightliner M2 106 Plus|360|6 cilindros Td|2023-2026|115000|eh|35576774565638|d|bau|Freightliner
+Mack Granite|540|6 cilindros 13 Td|2026-2027|200000|e|a6674845a78944|o|bicb|Mack
+Mack Anthem|540|6 cilindros 13 Td|2025-2026|155000|eh|369848698889a3|e|bic|Mack
+Mack Pinnacle|505|6 cilindros 13 Td|2006-2026|148000|e|369848698878a3|e|bic|Mack
+Mack Pioneer|540|6 cilindros 13 Td|2025-2026|185000|eh|369848698889a3|e|bic|Mack
+Volvo VNL-860|540|6 cilindros 13 Td|2024-2026|183950||279948698899a3|e|bic|Volvo
+Volvo VNR-660|540|6 cilindros 13 Td|2018-2026|160000|e|27994869887995|e|bic|Volvo
+Volvo VNX|540|6 cilindros 13 Td|2026-2027|210000|e|48993839a88992|p|bic|Volvo
+Volvo VHD|500|6 cilindros 13 Td|2000-2026|185000|e|97684845a77844|o|bicb|Volvo
+Volvo FH-540|540|6 cilindros 13 Td|2012-2026|215300||279948698899a3|e|cav|Volvo
+Volvo FH16-780|780|6 cilindros 17 Td|2024-2026|187100||48993839a8aa92|p|cav|Volvo
+Volvo FMX-540|540|6 cilindros 13 Td|2013-2026|254500||97684845a78944|o|bas|Volvo
+Volvo FE-350|350|6 cilindros Td|2013-2026|110000|e|36586774566638|d|bau|Volvo
+Volvo 9800|460|6 cilindros 13 Td|2018-2026|420000|eh|15a9386a3898a3|b|bus|Volvo
+International LT|515|6 cilindros Td|2016-2026|149900|h|259848698869a3|e|bic|International
+International HX|565|6 cilindros 15.0 Td|2016-2026|170000|h|95674845a77944|o|bicb|International
+International MV|360|6 cilindros Td|2018-2026|104900||34576774565638|d|bau|International
+International Lonestar|605|6 cilindros 15.0 Td|2008-2024|175000|e|25984859879aa3|e|bic|International
+DAF XB|310|6 cilindros Td|2023-2026|75000|e|35676784566538|d|bau|DAF
+DAF XBC|310|6 cilindros Td|2023-2026|90000|e|96774855a76544|o|bas|DAF
+DAF XD|450|6 cilindros Td|2022-2026|100000|eh|26a848798878a3|e|cav|DAF
+DAF XF|530|6 cilindros Td|2021-2026|106900|h|26a848798889a3|e|cav|DAF
+DAF XG+|660|6 cilindros 15.0 Td|2021-2026|170000|e|26a8487a88aaa3|e|cav|DAF
+Renault Trucks T-High|540|6 cilindros 13 Td|2021-2026|110700||259848698889a3|e|cav|Renault Trucks
+Renault Trucks K|520|6 cilindros 13 Td|2013-2026|125000|e|95674845a77944|o|bas|Renault Trucks
+Renault Trucks D Wide|320|6 cilindros Td|2013-2026|90000|e|34576774565538|d|bau|Renault Trucks
+Mercedes-Benz Actros L|625|6 cilindros Td|2021-2026|165700|h|2699486989aaa3|e|cav|Mercedes-Benz
+Mercedes-Benz Arocs|625|6 cilindros Td|2013-2026|141100|h|96684845a88a44|o|bas|Mercedes-Benz
+Mercedes-Benz Atego|299|6 cilindros Td|2013-2026|113100||35586774576538|d|bau|Mercedes-Benz
+Mercedes-Benz Tourismo|456|6 cilindros Td|2017-2026|449300||14a9386a3998a3|b|bus|Mercedes-Benz
+MAN TGX|640|6 cilindros 15.2 Td|2020-2026|180000|e|26984869889aa3|e|cav|MAN
+MAN TGS|520|6 cilindros Td|2020-2026|150000|e|96674845a77944|o|bas|MAN
+MAN TGM|320|6 cilindros Td|2020-2026|81100||35576774566538|d|bau|MAN
+MAN TGL|250|Diesel turbo Td|2020-2026|64000|e|35576774565438|d|bau|MAN
+MAN Lion's Coach|510|6 cilindros Td|2017-2026|369000|h|14a8386a3898a3|b|bus|MAN
+Iveco S-Way|580|6 cilindros 13 Td|2019-2026|142200|h|25985869887aa3|e|cav|Iveco
+Iveco T-Way|580|6 cilindros 13 Td|2021-2026|130000|e|95675845a76a44|o|bas|Iveco
+Iveco X-Way|580|6 cilindros 13 Td|2017-2026|101500|h|95675845a76a44|o|bas|Iveco
+Iveco Eurocargo|320|6 cilindros Td|2015-2026|70000|eh|34577774565538|d|bau|Iveco
+Iveco Evadys|400|6 cilindros Td|2016-2026|267000||13a8486a3877a3|b|bus|Iveco
+Scania R-770|770|V.8 16.4 Td|2020-2026|255000|e|48983939a8aa92|p|cav|Scania
+Scania S-770|770|V.8 16.4 Td|2020-2026|261500||48983939a8aa92|p|cav|Scania
+Scania P-360|360|Diesel turbo Td|2018-2026|144000|e|36576874567638|d|bau|Scania
+Scania Touring|500|6 cilindros 13 Td|2009-2026|277100|h|15a8396a3898a3|b|bus|Scania
+Volkswagen Meteor|540|6 cilindros 13 Td|2020-2026|158800||269868698879a3|e|cav|Volkswagen
+Volkswagen Constellation|480|6 cilindros Td|2005-2026|148900|h|269868698868a3|e|cav|Volkswagen
+Volkswagen Delivery|175|Diesel turbo Td|2017-2026|75000|e|35578774564338|d|bau|Volkswagen
+Ford Trucks F-Max|510|6 cilindros 12.7 Td|2018-2026|140400||259858698878a3|e|cav|Ford Trucks
+Ford Trucks 4445 XD|450|6 cilindros 12.7 Td|2024-2026|148000|e|95675845a76844|o|bas|Ford Trucks
+Hyundai XCient|520|6 cilindros Td|2013-2026|150000|eh|259848698869a3|e|cav|Hyundai
+Hyundai HR|130|2.5 Td|2005-2026|32000|e|2644889333422a|l|leve|Hyundai
+Kia Bongo|130|2.5 Td|2004-2026|33000||5744889333422a|l|leve|Kia
+Isuzu Giga|520|6 cilindros Td|2015-2026|159500||26985a698879a3|e|cav|Isuzu
+Mitsubishi Fuso Super Great|530|6 cilindros 12.8 Td|2023-2026|173900||269859698879a3|e|cav|Mitsubishi Fuso`;
+const FT=['Off-road','Resistência à depreciação','Conforto','Segurança','Manutenção barata','Confiabilidade','Economia','Espaço','Capacidade de carga','Tecnologia','Prestígio','Força na subida','Viagem longa','Manobra na cidade'];
+const USO={e:'Estrada',o:'Obra e fora de estrada',p:'Carga muito pesada',d:'Distribuição',l:'Entrega urbana',b:'Ônibus de viagem'};
 const FE=['Off-road','Resistência à depreciação','Conforto','Esportividade','Segurança','Manutenção barata','Confiabilidade','Economia','Espaço','Capacidade de carga','Tecnologia','Prestígio'];
 const CO=['#d9402b','#2c6bd1','#e9ebee','#33373d','#8d949e','#0f6b57','#f0a41c','#6a2140','#b9c4cc','#1c3a6b'];
 const SH={sedan:['M10 60C9 50 12 45 22 43L58 38C74 26 88 20 108 20 132 20 146 27 160 38L196 42C207 44 211 50 210 60L206 64H14Z','M66 38C80 28 92 24 106 24L108 38ZM112 24C130 24 142 30 152 38H113Z'],hatch:['M24 60C22 48 24 42 30 38L44 22C48 18 54 17 64 17H104C122 17 134 26 148 38L184 43C194 45 197 50 196 60L192 64H28Z','M44 37L54 23C57 21 60 21 66 21H92L93 37ZM97 21H104C118 21 128 28 138 37H98Z'],suv:['M14 58C12 44 13 36 18 32L28 14C31 10 36 9 44 9H112C126 9 134 16 148 32L190 36C202 38 206 44 205 58L201 62H18Z','M28 31L37 16C38 14 41 13 46 13H70V31ZM75 13H107V31H75ZM112 13C122 14 130 20 139 31H112Z'],pickup:['M8 58L9 36 86 34 92 14C93 10 97 9 102 9H130C140 9 146 16 156 32L198 36C208 38 211 44 210 58L206 62H12Z','M92 32L97 15C98 13 100 13 104 13H118V32ZM122 13H130C138 14 142 22 148 32H122Z'],wagon:['M12 60C10 46 12 40 18 37L32 20C36 17 42 16 52 16H118C134 16 146 26 160 38L196 42C207 44 211 50 210 60L206 64H16Z','M32 36L42 22C44 20 48 20 54 20H72V36ZM77 20H110V37H77ZM115 20H118C132 20 142 28 150 37H115Z'],coupe:['M10 60C9 48 14 44 26 42L54 38C74 24 92 19 112 19 132 19 146 28 160 38L198 44C208 46 212 52 210 60L206 64H14Z','M70 37C86 26 100 23 114 23 130 23 140 30 150 38H72Z'],super:['M8 60C6 50 10 44 22 40L60 34C82 24 98 21 114 21 136 21 150 32 168 42L204 50C212 53 214 58 211 62L206 64H12Z','M84 35C96 27 106 25 116 25 132 25 144 33 154 41L88 38Z'],van:['M12 60L13 20C13 12 18 8 28 8H140C156 8 164 18 176 36L196 41C206 44 208 50 207 60L203 64H16Z','M22 32V19C22 16 25 14 29 14H64V32ZM69 14H107V32H69ZM112 14H138C150 14 156 22 164 34L112 32Z'],conv:['M10 60C9 48 14 43 26 41L70 37 112 39 131 23 136 24 151 39 198 44C208 46 212 52 210 60L206 64H14Z','M117 38L131 26 144 39Z'],jeep:['M22 60L20 34 25 9H126L137 31 195 33Q204 34 204 43L203 60Z','M29 30L32 14H64V30ZM70 14H98V30H70ZM104 14H123L131 30H104Z'],suvg:['M11 58C10 44 11 34 14 30L22 11C24 7 29 6 36 6H128C139 6 147 14 157 30L197 34C206 36 209 42 209 58L205 62H15Z','M22 28L29 13Q31 10 36 10H58V28ZM63 10H95V28H63ZM100 10H128C137 11 143 19 149 28H100Z'],suvc:['M13 58C11 45 13 38 20 35L50 20C66 11 84 9 104 9 126 9 137 17 150 32L190 36C202 38 206 44 205 58L201 62H17Z','M42 33C57 20 72 14 88 13V32ZM93 13H104C122 13 131 20 141 31H93Z'],mini:['M42 60C39 46 41 38 45 32L54 15C57 10 62 9 70 9H112C126 9 136 19 146 33L170 38C178 40 180 48 179 60L175 64H46Z','M53 31L62 16C64 13 66 13 72 13H96V31ZM101 13H112C122 14 130 22 137 32H101Z'],fast:['M9 60C8 50 11 45 20 42L48 35C70 22 88 18 108 18 132 18 148 27 162 38L198 43C208 45 211 51 210 60L206 64H13Z','M48 38C68 27 86 22 104 22L106 38ZM111 22C130 22 142 29 153 38H111Z'],spider:['M8 60C6 50 10 44 22 40L58 35 84 27 92 28 97 39 126 41 145 27 149 28 168 43 204 50C212 53 214 58 211 62L206 64H12Z','M66 37L85 30 89 37ZM131 40L145 30 160 42Z'],hyper:['M6 60C4 50 8 43 20 38L58 34C82 22 100 18 116 18 140 18 156 31 172 43L206 52C214 55 215 59 212 62L207 64H10Z','M66 36L88 25 92 35ZM97 24C106 22 112 22 118 22 136 22 148 32 158 43L99 38Z'],track:['M12 58L26 44 60 45 74 40 98 42 118 48 158 46 206 56 210 62 200 65H20Z','M100 42L108 36 117 47Z'],furg:['M12 60L13 16C13 9 18 6 28 6H140C156 6 164 18 176 36L196 41C206 44 208 50 207 60L203 64H16Z','M118 12H138C150 12 156 22 164 34L118 31Z'],trator:['M58 46L64 8H112L118 32 186 34Q194 36 194 46V58H60Z','M69 13H88V32H66ZM93 13H107L112 32H93Z']};
 const XT={jeep:'<rect x="9" y="24" width="12" height="25" rx="4" fill="#17181b"/><rect x="12.500" y="31" width="5" height="11" rx="2" fill="#8b9099"/><path d="M28 7H122" stroke="#17181b" stroke-width="2.500"/>',suvg:'<path d="M34 4.500H128" stroke="#8b9099" stroke-width="2"/>',hyper:'<path d="M4 27H40V31H6ZM24 30L27 39 32 38 30 30Z" fill="#17181b"/><path d="M62 52L84 44 80 58Z" fill="#17181b" opacity=".75"/>',super:'<path d="M62 52L82 45 78 57Z" fill="#17181b" opacity=".7"/>',spider:'<path d="M62 53L82 46 78 58Z" fill="#17181b" opacity=".7"/>',track:'<path d="M66 43L74 22H82L90 43M70 32H86" stroke="#17181b" stroke-width="3" fill="none"/><path d="M8 32H42V36H8ZM30 35L34 45" fill="#17181b" stroke="#17181b" stroke-width="2"/>',furg:'<path d="M66 12V58M66 34H112" stroke="#000" stroke-opacity=".25" stroke-width="1.500"/>',trator:'<path d="M150 34V14H155V34Z" fill="#3a3d44"/><path d="M130 40H186M130 46H186" stroke="#000" stroke-opacity=".3" stroke-width="2"/>'};
+/* desenhos dos caminhões: [lataria, vidro, detalhes atrás, eixos, farol y] */
+const CH='<path d="M12 49H150V57H12Z" fill="#2a2d33"/>',CB='M126 58V15Q126 8 133 8H188Q199 8 201 19L205 42V58Z',CG='M160 17H187Q192 17 193 23L196 36H160Z',NZ='M62 58V13Q62 7 68 7H112Q119 7 123 14L131 32 188 36Q203 38 205 49V58Z',NG='M96 14H111Q115 14 117 19L123 32H96Z',CP='<path d="M56 6H60V50H56Z" fill="#c9ced6"/>',CC='<path d="M16 28L112 20 120 48H30Z" fill="#8d949e"/><path d="M42 27L48 47M70 24L75 47M96 22L101 47" stroke="#000" stroke-opacity=".3" stroke-width="2"/>';
+const TK={cav:[CB,CG,CH+'<path d="M36 44H78V49H36Z" fill="#17181b"/>',[42,70,178],45],bas:[CB,CG,CH+CC,[42,70,178],45],bau:[CB,CG,CH+'<path d="M10 7H120V50H10Z" fill="#dfe3e8"/><path d="M10 45H120" stroke="#000" stroke-opacity=".2" stroke-width="2"/>',[52,178],45],bic:[NZ,NG,CH+CP,[28,54,178],45],bicb:['M96 58V13Q96 7 102 7H116Q123 7 127 14L135 32 188 36Q203 38 205 49V58Z','M103 14H115Q119 14 121 19L127 32H103Z',CH+'<path d="M8 27L82 19 90 48H20Z" fill="#8d949e"/><path d="M32 26L38 47M58 23L63 47" stroke="#000" stroke-opacity=".3" stroke-width="2"/>',[34,62,178],45],leve:['M120 58V20Q120 14 127 14H170Q179 14 184 23L194 42V58Z','M138 21H168Q174 21 177 27L182 38H138Z','<path d="M24 49H130V57H24Z" fill="#2a2d33"/><path d="M22 36H116V50H22Z" fill="#8d949e"/>',[52,164],45],bus:['M8 58V17Q8 8 18 8H196Q206 8 208 18L212 44V58Z','M16 15H190Q198 15 200 22L203 36H16Z','',[50,66,172],46]};
+const tpic=(s,col,l)=>{const b=TK[s],r=s=='leve'?11:13;return`<span class="pic ${l||''}" aria-hidden="true"><svg viewBox="0 0 220 84"><ellipse cx="110" cy="78" rx="98" ry="4" fill="#000" opacity=".22"/>${b[2]}<path d="${b[0]}" fill="${col}"/><path d="${b[0]}" fill="url(#hl)"/><path d="${b[1]}" fill="#20262e"/><path d="${b[1]}" fill="url(#gl)"/><rect x="${s=='leve'?185:s=='bus'?202:196}" y="${b[4]}" width="8" height="5" rx="2" fill="#fff3c4"/>${b[3].map(x=>`<circle cx="${x}" cy="61" r="${r+2}" fill="#0c0d0f"/>${whl(x,r)}`).join('')}</svg></span>`};
 const whl=(x,r)=>`<circle cx="${x}" cy="62" r="${r}" fill="#17181b"/><circle cx="${x}" cy="62" r="${r*.64}" fill="#c9ced6"/>${[0,72,144,216,288].map(a=>`<rect x="${x-1.6}" y="${62-r*.6}" width="3.2" height="${r*.6}" fill="#6b717c" transform="rotate(${a} ${x} 62)"/>`).join('')}<circle cx="${x}" cy="62" r="${r*.16}" fill="#2a2d33"/>`;
-const pic=(s0,col,l)=>{const s=s0,b=SH[s],t=/^(suv|suvc|suvg|pickup|jeep)$/.test(s),v=/van|furg/.test(s),r=s=='jeep'?18.5:t?17:s=='mini'?14:15,h=s=='hatch',m=s=='mini',x=h?58:m?66:50,z=h?160:m?153:168,hi=t||v||m,lx=h?183:m?167:195,rx=h?25:m?44:s=='jeep'?20:12,tr=s=='trator',op=/track|trator/.test(s),w=(x,y,r)=>`<g transform="translate(0 ${y-62})">${whl(x,r)}</g>`;return`<span class="pic ${l||''}" aria-hidden="true"><svg viewBox="0 0 220 84"><ellipse cx="110" cy="78" rx="${m?74:98}" ry="4" fill="#000" opacity=".22"/><path d="${b[0]}" fill="${col}"/><path d="${b[0]}" fill="url(#hl)"/><path d="${b[1]}" fill="#20262e"/><path d="${b[1]}" fill="url(#gl)"/>${op?'':`<path d="M${h||m?100:108} ${hi?34:40}V58" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><path d="M${rx+2} 53H${lx+11}" stroke="#fff" stroke-opacity=".25"/>`}${tr?'':`<rect x="${lx}" y="${/super|hyper|spider|race/.test(s)?51:s=='track'?54:s=='jeep'?38:46}" width="${s=='jeep'?8:11}" height="${s=='jeep'?7:4}" rx="2" fill="#fff3c4"/><rect x="${rx}" y="${hi?40:47}" width="6" height="5" rx="1.5" fill="#ff4a3d"/>`}${XT[s]||''}${tr?w(66,50,27)+w(166,61,16):`${s=='track'?'':`<circle cx="${x}" cy="61" r="${r+2.5}" fill="#0c0d0f"/><circle cx="${z}" cy="61" r="${r+2.5}" fill="#0c0d0f"/>`}${w(x,t?60.5:62,r)}${w(z,t?60.5:62,r)}`}</svg></span>`};
+const pic=(s0,col,l)=>{if(TK[s0])return tpic(s0,col,l);const s=s0,b=SH[s],t=/^(suv|suvc|suvg|pickup|jeep)$/.test(s),v=/van|furg/.test(s),r=s=='jeep'?18.5:t?17:s=='mini'?14:15,h=s=='hatch',m=s=='mini',x=h?58:m?66:50,z=h?160:m?153:168,hi=t||v||m,lx=h?183:m?167:195,rx=h?25:m?44:s=='jeep'?20:12,tr=s=='trator',op=/track|trator/.test(s),w=(x,y,r)=>`<g transform="translate(0 ${y-62})">${whl(x,r)}</g>`;return`<span class="pic ${l||''}" aria-hidden="true"><svg viewBox="0 0 220 84"><ellipse cx="110" cy="78" rx="${m?74:98}" ry="4" fill="#000" opacity=".22"/><path d="${b[0]}" fill="${col}"/><path d="${b[0]}" fill="url(#hl)"/><path d="${b[1]}" fill="#20262e"/><path d="${b[1]}" fill="url(#gl)"/>${op?'':`<path d="M${h||m?100:108} ${hi?34:40}V58" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/><path d="M${rx+2} 53H${lx+11}" stroke="#fff" stroke-opacity=".25"/>`}${tr?'':`<rect x="${lx}" y="${/super|hyper|spider|race/.test(s)?51:s=='track'?54:s=='jeep'?38:46}" width="${s=='jeep'?8:11}" height="${s=='jeep'?7:4}" rx="2" fill="#fff3c4"/><rect x="${rx}" y="${hi?40:47}" width="6" height="5" rx="1.5" fill="#ff4a3d"/>`}${XT[s]||''}${tr?w(66,50,27)+w(166,61,16):`${s=='track'?'':`<circle cx="${x}" cy="61" r="${r+2.5}" fill="#0c0d0f"/><circle cx="${z}" cy="61" r="${r+2.5}" fill="#0c0d0f"/>`}${w(x,t?60.5:62,r)}${w(z,t?60.5:62,r)}`}</svg></span>`};
 const L=RAW.split('\n').map((l,i)=>{const a=l.split('|'),y=a[3].split('-');return{id:a[0],nm:a[0],hp:+a[1],mo:a[2],y0:+y[0],y1:+y[1],p:+a[4],used:a[5]==='m',f:[...a[6]].map(x=>x==='a'?10:+x),sh:a[8],br:a[9],col:CO[i%10]}});
 /* pontos: pela posição do carro na lista de preços (preços iguais, pontos iguais); o mais caro vale 60.000 */
 const ps=L.map(c=>c.p).sort((a,b)=>a-b),pos=p=>{let lo=0,hi=ps.length;while(lo<hi){const m=(lo+hi)>>1;if(ps[m]<=p)lo=m+1;else hi=m}return lo};
 for(const c of L)c.pt=Math.max(50,Math.round(60000*(pos(c.p)/L.length)**1.5/50)*50);
+/* caminhões entram na mesma régua de preço dos carros, sem mexer nos pontos deles */
+const nCar=L.length;
+CAM.split('\n').forEach((l,i)=>{const a=l.split('|'),y=a[3].split('-'),p=+a[4];L.push({id:a[0],nm:a[0],hp:+a[1],mo:a[2],y0:+y[0],y1:+y[1],p,est:a[5].includes('e'),hc:a[5].includes('h'),f:[...a[6]].map(x=>x==='a'?10:+x),uso:USO[a[7]],sh:a[8],br:a[9],cam:true,col:CO[i%10],pt:Math.max(50,Math.round(60000*(pos(p)/nCar)**1.5/50)*50)})});
 L.sort((a,b)=>a.pt-b.pt||a.p-b.p||a.nm.localeCompare(b.nm));
-return{L,FE,by:new Map(L.map(c=>[c.id,c])),pic};
+return{L,FE,FT,by:new Map(L.map(c=>[c.id,c])),pic};
 })();

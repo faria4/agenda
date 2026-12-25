@@ -14,4 +14,4 @@ Os dados ficam salvos no próprio celular. Use **Ajustes → Copiar meus dados**
 Cada item feito dá pontos e a pontuação libera carros do catálogo (`carros.js`). As regras ficam no começo do bloco "Garagem" do `index.html` (constante `GR`).
 
 ## Academia
-Item fixo da rotina, em destaque na tela Hoje. Cada treino guarda a intensidade e quanto foi concluído (0 a 100%), e os pontos são a multiplicação dos dois. Cada item tem valor fixo (rotina 10, compromisso 20, ajustável em cada item); o treino perfeito vale 50; o que faltar tira metade do que valeria.
+Item fixo da rotina, em destaque na tela Hoje. Cada treino guarda a intensidade e quanto foi concluído (0 a 100%), e os pontos são a multiplicação dos dois. Cada item tem valor fixo (rotina 10, compromisso 20, ajustável em cada item); o treino perfeito vale 40; o que faltar tira metade do que valeria.
