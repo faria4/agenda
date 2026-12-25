@@ -484,6 +484,7 @@ body.hj main.wrap{padding-right:44px}
   <div class="field"><label for="fEnd">Termina</label><input class="inp" type="time" id="fEnd"></div>
  </div>
  <div class="field"><div class="ptRow"><div><b>Vale pontos na Garagem</b><small>Se não for feito no dia, perde pontos</small></div><button type="button" class="tg" id="fPt" role="switch" aria-label="Vale pontos na Garagem"></button></div></div>
+ <div class="field" id="wrapVal"><label for="fVal">Quantos pontos vale</label><input class="inp" id="fVal" type="number" inputmode="numeric" min="1" max="1000" step="1"></div>
  <div class="field"><span class="flabel">Ícone</span><div class="icp" id="fCat"></div></div>
  <div class="field"><span class="flabel">Anexos (notas, pastas e arquivos)</span><div class="atts" id="fAtt" style="margin:0"></div></div>
  <div class="field"><label for="fNotes">Anotação (opcional)</label><textarea class="inp" id="fNotes" rows="2" maxlength="400" placeholder="Sala, link, o que levar…"></textarea></div>
@@ -767,17 +768,19 @@ const gymQ=(d,i)=>{if(!i.gym)return 1;const v=gymRec(d,i);return v?v.i*v.c/1e4:1
    S.g guarda só os dias já fechados. Um dia fecha no fim do dia seguinte.
    Ganhos aparecem na hora; perdas entram quando o dia fecha. */
 const GA0='2026-12-24';/* primeiro dia que conta */
-const GR={dia:100,gym:50,perda:.5,quebra:50,estepe:3,combos:[[7,200],[15,400],[30,1000],[60,1500],[90,2000]],mais:2000};/* depois de 90 dias, +2.000 a cada 30 */
+const GR={rotina:10,avulso:20,gym:50,perda:.5,quebra:50,estepe:3,combos:[[7,200],[15,400],[30,1000],[60,1500],[90,2000]],mais:2000};/* depois de 90 dias, +2.000 a cada 30 */
 const gaOk=typeof CARROS!=='undefined';
 const nf=n=>Math.round(n).toLocaleString('pt-BR');
 const ptOn=i=>i.pt??i.kind!=='yearly';
+/* valor fixo de cada item: não muda com a quantidade de coisas no dia */
+const ptBase=k=>k==='once'?GR.avulso:GR.rotina;
+const ptVal=i=>i.gym?GR.gym:i.val||ptBase(i.kind);
 function gaDay(d){
- let w=0,wd=0,g=0,gq=0,n=0,dn=0,rn=0,rd=0;/* r = só a rotina, que é o que vale para a sequência */
+ let mx=0,gn=0,n=0,dn=0,rn=0,rd=0;/* r = só a rotina, que é o que vale para a sequência */
  for(const i of itemsFor(d)){if(!ptOn(i))continue;const f=isDone(d,i.id);
   if(!f&&i.created&&ds(new Date(i.created))>d)continue;/* criado depois: não cobra */
-  const k=i.kind==='once'?2:1;if(i.gym){g=1;if(f)gq=gymQ(d,i)}else{w+=k;if(f)wd+=k}n++;if(f)dn++;if(inRt(i)){rn++;if(f)rd++}}
- /* a Academia vale 50 fixos; os outros itens dividem o resto dos 100 do dia */
- const ot=w?GR.dia-(g?GR.gym:0):0,mx=ot+(g?GR.gym:0),gn=(w?ot*wd/w:0)+(g?GR.gym*gq:0);return{n,dn,rn,rd,rfull:rn>0&&rd===rn,gain:Math.round(gn),loss:Math.round(GR.perda*(mx-gn)),full:n>0&&dn===n};
+  mx+=ptVal(i);if(f)gn+=ptVal(i)*gymQ(d,i);n++;if(f)dn++;if(inRt(i)){rn++;if(f)rd++}}
+ return{n,dn,rn,rd,rfull:rn>0&&rd===rn,gain:Math.round(gn),loss:Math.round(GR.perda*(mx-gn)),full:n>0&&dn===n};
 }
 const gaBonus=k=>{const c=GR.combos.find(c=>c[0]===k);return c?c[1]:k>90&&k%30===0?GR.mais:0};
 const gaNext=k=>{do k++;while(!gaBonus(k));return k};
@@ -867,7 +870,7 @@ function gaPage(c,g,left){
   <div class="box"><h3>Combos da rotina</h3><div class="gaK">${GR.combos.map(([k,v])=>`<div class="${r>=k?'ok':k===nx?'nx':''}"><b>${k}</b><small>dias</small><em>+${nf(v)}</em></div>`).join('')}</div><span class="gaB"><i style="width:${Math.min(100,r/nx*100)}%"></i></span><p style="margin:10px 0 0">${r>=90?`Próximo: +${nf(gaBonus(nx))} com ${nx} dias.`:`${r} de ${nx} dias com a rotina completa.`} Compromissos avulsos não quebram a sequência.</p></div>
   <div class="box ${left?'lock':''}"><button class="gaG" data-gc="${esc(g.id)}">${CARROS.pic(g.sh,g.col)}<span class="r"><b>${esc(g.nm)}</b><span>${nf(c.live)} de ${nf(g.pt)}</span></span><span class="gaB"><i style="width:${Math.min(100,c.live/g.pt*100)}%"></i></span></button><p style="margin:10px 0 0">${CARROS.by.get(S.g.goal)===g?'Seu carro-alvo.':'Próximo carro a liberar. Para escolher outro alvo, toque em um carro bloqueado.'}</p></div>`;
  $('#gaEnd').innerHTML=(log.length?`<details class="box fold"><summary><h3>Dias fechados</h3></summary><div style="height:12px"></div>${log.map(x=>{const v=x.gain+x.bonus-x.loss-x.brk;return `<div class="gaD"><span><b>${WD[pd(x.d).getDay()]}, ${dm(x.d)}</b><small>${x.dn} de ${x.n} feitos${x.bonus?' · combo +'+nf(x.bonus):''}${x.brk?' · sequência quebrada':''}${x.used?' · estepe usado':''}</small></span><em>${v<0?'−':'+'}${nf(Math.abs(v))}<small>ficou em ${nf(x.total)}</small></em></div>`}).join('')}</details>`:'')
-  +`<details class="box fold"><summary><h3>Como funcionam os pontos</h3></summary><div style="height:12px"></div><ul class="gaR"><li>Um dia completo vale <b>100 pontos</b>, divididos entre os itens do dia. Compromisso de um dia só vale o dobro de um item da rotina.</li><li>O treino perfeito na <b>Academia</b> vale <b>50</b> desses 100, e os outros itens do dia dividem o resto. Conta a intensidade × quanto você concluiu: com 80% e 50%, leva 40% (20 pontos). O que faltar para 100% tira metade do que valeria (aqui, 15), mas treino parcial não quebra a sequência.</li><li>O que não for feito tira <b>metade</b> do que valeria.</li><li>Rotina completa em dias seguidos dá <b>combo</b>: 7 dias, +200; 15, +400; 30, +1.000; 60, +1.500; 90, +2.000. Depois, +2.000 a cada 30 dias.</li><li>Faltar um item da rotina quebra a sequência e tira mais <b>50</b>. Compromisso avulso não quebra: só ganha ou perde os pontos dele.</li><li>Uma vez por mês, o <b>estepe</b> salva sozinho uma sequência de 3 dias ou mais.</li><li>O dia fecha no <b>fim do dia seguinte</b>. Até lá, dá para marcar o que esqueceu.</li><li>Os pontos não são gastos. Se caírem, os carros acima deles ficam bloqueados até você recuperar.</li><li>Dia sem rotina não conta para a sequência. Itens anuais, como aniversários, não valem pontos, e você pode mudar isso ao editar cada item.</li></ul></details>`;
+  +`<details class="box fold"><summary><h3>Como funcionam os pontos</h3></summary><div style="height:12px"></div><ul class="gaR"><li>Cada item tem um <b>valor fixo</b>, não importa quantas coisas o dia tenha: item da rotina vale <b>10</b> e compromisso de um dia só vale <b>20</b>. Você pode mudar o valor ao editar cada item.</li><li>O treino perfeito na <b>Academia</b> vale <b>50</b>. Conta a intensidade × quanto você concluiu: com 80% e 50%, leva 40% (20 pontos). O que faltar para 100% tira metade do que valeria (aqui, 15), mas treino parcial não quebra a sequência.</li><li>O que não for feito tira <b>metade</b> do que valeria.</li><li>Rotina completa em dias seguidos dá <b>combo</b>: 7 dias, +200; 15, +400; 30, +1.000; 60, +1.500; 90, +2.000. Depois, +2.000 a cada 30 dias.</li><li>Faltar um item da rotina quebra a sequência e tira mais <b>50</b>. Compromisso avulso não quebra: só ganha ou perde os pontos dele.</li><li>Uma vez por mês, o <b>estepe</b> salva sozinho uma sequência de 3 dias ou mais.</li><li>O dia fecha no <b>fim do dia seguinte</b>. Até lá, dá para marcar o que esqueceu.</li><li>Os pontos não são gastos. Se caírem, os carros acima deles ficam bloqueados até você recuperar.</li><li>Dia sem rotina não conta para a sequência. Itens anuais, como aniversários, não valem pontos, e você pode mudar isso ao editar cada item.</li></ul></details>`;
  document.querySelectorAll('#gaSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===gaTab));
  gaList(c.live);
 }
@@ -1599,6 +1602,7 @@ $('#fCat').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.id}" style="
 $('#fDays').innerHTML=[1,2,3,4,5,6,0].map(w=>`<button type="button" data-w="${w}" aria-label="${WD[w]}">${WL[w]}</button>`).join('');
 $('#fFreq').innerHTML=FREQ.map(([k,n])=>`<button type="button" data-f="${k}">${n}</button>`).join('');
 function paintSheet(){
+ $('#wrapVal').hidden=!!(editing&&editing.gym)||!(fpt??fk!=='yearly');$('#fVal').placeholder=ptBase(fk);
  {const v=fpt??fk!=='yearly';$('#fPt').classList.toggle('on',v);$('#fPt').setAttribute('aria-checked',v)}
  $('#fDateLbl').textContent=fk==='once'?'Dia':fk==='yearly'?'Data (repete todo ano)':'Começa em';
  $('#wrapFreq').hidden=fk==='once';$('#wrapLane').hidden=fk==='once'||!!(editing&&editing.gym);$('#wrapKind').hidden=!!(editing&&editing.gym);
@@ -1614,7 +1618,7 @@ function openSheet(item,preset={}){
  editing=item||null;fpt=item&&item.pt!=null?item.pt:null;
  const i=item||{title:'',kind:'once',date:sel,days:[pd(sel).getDay()],start:'',end:'',cat:'pessoal',notes:'',...preset};
  $('#shTitle').textContent=item?'Editar':'Novo item';
- $('#fTitle').value=i.title;$('#fDate').value=i.date||sel;$('#fStart').value=i.start;$('#fEnd').value=i.end;$('#fNotes').value=i.notes;
+ $('#fTitle').value=i.title;$('#fDate').value=i.date||sel;$('#fStart').value=i.start;$('#fEnd').value=i.end;$('#fNotes').value=i.notes;$('#fVal').value=i.val||'';
  fatt=(i.att||[]).filter(a=>nodeOf(a));paintAtt();flane=i.lane||null;if(i.kind!=='once')lastRep=i.kind;fk=i.kind;fdays=[...(i.days&&i.days.length?i.days:i.gym?[]:[pd(sel).getDay()])];fcat=i.cat;endTouched=false;lastStart=i.start||'';
  $('#fDel').hidden=!item;$('#fDel').textContent=item&&item.gym?'Tirar de um dia':'Excluir';$('#fNote').hidden=!(item&&isRep(item));
  paintSheet();$('#sheet').scrollTop=0;$('#sheet').classList.add('on');$('#scrim').classList.add('on');
@@ -1647,6 +1651,7 @@ $('#sheet').onsubmit=e=>{
  if(fk==='routine'&&!fdays.length){toast('Escolha pelo menos um dia da semana');return}
  let st=$('#fStart').value,en=$('#fEnd').value;if(en&&!st)en='';if(st&&en&&mins(en)<=mins(st))en='';
  const data={title,kind:fk,date:fk!=='routine'?($('#fDate').value||sel):'',days:fk==='routine'?fdays.sort():[],start:st,end:en,cat:fcat,notes:$('#fNotes').value.trim(),att:fatt.slice(),lane:fk==='once'||!flane||flane===(fk==='routine'?'rt':'ag')?'':flane};if(fpt!=null)data.pt=fpt;
+ if(!(editing&&editing.gym)){const v=Math.round(+$('#fVal').value);data.val=v>0?Math.min(v,1000):0}/* 0 = valor padrão */
  snap();
  if(editing){if(editing.gym&&!editing.days.length)editing.created=Date.now();/* só cobra a partir do dia em que os dias foram escolhidos */
   Object.assign(editing,data);delete editing.sample;toast('Alterações salvas')}
