@@ -1491,7 +1491,7 @@ International LT 625|565|6 cilindros 15.0 Td|2016-2026|149900||259848698869a3|e|
 International MV|360|6 cilindros Td|2018-2026|104900||34576774565638|d|bau|International
 Isuzu Giga|520|6 cilindros Td|2015-2026|159500||26985a698879a3|e|cav|Isuzu
 Iveco Eurocargo|320|6 cilindros Td|2015-2026|70000|e|34577774565538|d|bau|Iveco
-Iveco Evadys|400|6 cilindros Td|2016-2026|267000|h|13a8486a3877a3|b|bus|Iveco
+Iveco Evadys|400|6 cilindros Td|2016-2026|267000||13a8486a3877a3|b|bus|Iveco
 Iveco S-Way|580|6 cilindros 13 Td|2019-2026|142200||25985869887aa3|e|cav|Iveco
 Iveco T-Way|540|6 cilindros 13 Td|2021-2026|130000|e|95675845a76944|o|bas|Iveco
 Iveco X-Way|580|6 cilindros 13 Td|2017-2026|101500||95675845a76a44|o|bas|Iveco
@@ -1506,15 +1506,15 @@ Mack Granite|540|6 cilindros 13 Td|2026-2027|200000|e|a6674845a78944|o|bicb|Mack
 Mack Pinnacle|505|6 cilindros 13 Td|2006-2026|148000|e|369848698878a3|e|bic|Mack
 Mack Pioneer|540|6 cilindros 13 Td|2025-2026|185000|e|369848698889a3|e|bic|Mack
 MAN Lion's Coach|520|6 cilindros Td|2017-2026|369000||14a8386a3899a3|b|bus|MAN
-MAN TGL|250|Diesel turbo Td|2020-2026|64000|eh|35576774565438|d|bau|MAN
+MAN TGL|250|Diesel turbo Td|2020-2026|64000|e|35576774565438|d|bau|MAN
 MAN TGM|320|6 cilindros Td|2020-2026|81100||35576774566538|d|bau|MAN
 MAN TGS|560|6 cilindros Td|2020-2026|150000|e|96674845a77944|o|bas|MAN
 MAN TGX|640|6 cilindros 15.2 Td|2020-2026|180000|e|26984869889aa3|e|cav|MAN
 Mercedes-Benz Actros L|625|6 cilindros Td|2021-2026|158000|e|2699486989aaa3|e|cav|Mercedes-Benz
 Mercedes-Benz Actros L ProCabin|625|6 cilindros Td|2024-2026|165700||269948798aaaa3|e|cav|Mercedes-Benz
 Mercedes-Benz Arocs|625|6 cilindros Td|2013-2026|141100||96684845a88a44|o|bas|Mercedes-Benz
-Mercedes-Benz Atego|299|6 cilindros Td|2013-2026|113100|h|35586774576538|d|bau|Mercedes-Benz
-Mercedes-Benz Tourismo|456|6 cilindros Td|2017-2026|449300|h|14a9386a3998a3|b|bus|Mercedes-Benz
+Mercedes-Benz Atego|299|6 cilindros Td|2013-2026|113100||35586774576538|d|bau|Mercedes-Benz
+Mercedes-Benz Tourismo|456|6 cilindros Td|2017-2026|449300||14a9386a3998a3|b|bus|Mercedes-Benz
 Mitsubishi Fuso Super Great|530|6 cilindros 12.8 Td|2023-2026|173900||269859698879a3|e|cav|Mitsubishi Fuso
 Peterbilt 567|605|6 cilindros 15.0 Td|2013-2026|183900||98674945a78a44|o|bicb|Peterbilt
 Peterbilt 579|605|6 cilindros 15.0 Td|2012-2026|196777||28984969888aa3|e|bic|Peterbilt
