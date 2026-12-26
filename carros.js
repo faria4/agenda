@@ -1532,7 +1532,7 @@ Scania S-560 Dynamic|560|6 cilindros 13 Td|2026-2026|202000|e|2798497989a9a3|e|c
 Scania S-770 V8|770|V.8 16.4 Td|2020-2026|261500||48983939a8aa92|p|cav|Scania
 Scania Touring|500|6 cilindros 13 Td|2009-2026|277100||15a8396a3898a3|b|bus|Scania
 Volkswagen Constellation|540|6 cilindros Td|2005-2026|148900||269868698869a3|e|cav|Volkswagen
-Volkswagen Delivery 11.180|175|Diesel turbo Td|2017-2026|73500||35578774564338|d|bau|Volkswagen
+Volkswagen Delivery 14.180|175|Diesel turbo Td|2017-2026|78600||35578774564338|d|bau|Volkswagen
 Volkswagen Meteor|540|6 cilindros 13 Td|2020-2026|158800||269868698879a3|e|cav|Volkswagen
 Volvo 9800|500|6 cilindros 13 Td|2018-2026|420000|e|15a9386a3898a3|b|bus|Volvo
 Volvo FE-350|350|6 cilindros Td|2013-2026|110000|e|36586774566638|d|bau|Volvo
